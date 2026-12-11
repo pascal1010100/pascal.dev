@@ -1,41 +1,16 @@
 import type { ReactNode } from "react";
 import type { Metadata } from "next";
-import Link from "next/link";
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
-import { ThemeProvider } from "@/components/ThemeProvider";
 import { BASE_URL } from "@/lib/constants";
 import "./globals.css";
 import styles from "./lab.module.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
-  title: "Pascal.dev — Lienzo digital vivo",
-  description: "Laboratorio de aplicaciones inmersivas, arte computacional e ingeniería de experiencias.",
+  title: "Pascal.dev — Creative Studio",
+  description: "Un lienzo vivo para crear y transformar aplicaciones inmersivas con arte computacional.",
 };
-
 export default function RootLayout({ children }: { children: ReactNode }) {
-  return (
-    <html lang="es" suppressHydrationWarning>
-      <body className={`${GeistSans.variable} ${GeistMono.variable} antialiased bg-background text-foreground font-sans`} suppressHydrationWarning>
-        <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
-          <a href="#content" className={styles.skip}>Saltar al contenido</a>
-          <div className="flex min-h-screen flex-col">
-            <header className={styles.masthead}>
-              <Link href="/" className={styles.wordmark} aria-label="Pascal.dev, inicio">Pascal<span>.dev</span></Link>
-              <nav aria-label="Navegación principal">
-                <Link href="/">Lienzo</Link>
-                <Link href="/archivo">Archivo</Link>
-              </nav>
-            </header>
-            <main id="content" className="flex-grow" tabIndex={-1}>{children}</main>
-            <footer className={styles.footer}>
-              <Link href="/">Laboratorio Pascal.dev</Link>
-              <Link href="/archivo/indice">Investigaciones</Link>
-            </footer>
-          </div>
-        </ThemeProvider>
-      </body>
-    </html>
-  );
+  return <html lang="es" className="dark"><body className={`${GeistSans.variable} ${GeistMono.variable} antialiased font-sans`}><a href="#content" className={styles.skip}>Saltar al contenido</a><main id="content" tabIndex={-1}>{children}</main></body></html>;
 }
