@@ -1,21 +1,37 @@
-# Laboratorio de diseño · Pascal.dev
+# Pascal.dev · Laboratorio de ingeniería creativa
 
-Un sitio para probar cómo una idea de diseño cambia lo que alguien percibe, entiende o puede hacer en la web. Cada experimento formula una pregunta, ofrece un gesto para investigarla y explica qué cambia en la pieza.
+Investigación independiente donde arte, ciencia, diseño, tecnología e ingeniería convergen. Aprender construyendo, comprender mecanismos, comparar alternativas y transformar descubrimientos en capacidades propias de Pascal.dev.
+
+## Documentación
+
+- [PRODUCT.md](PRODUCT.md): propósito, esencia, público y alcance.
+- [DESIGN.md](DESIGN.md): dirección artística y contratos de experiencia.
+- [Modelo de investigación](docs/RESEARCH-MODEL.md): disciplinas, evolución y prioridades.
+- [Contrato de experimentos](docs/EXPERIMENT-CONTRACT.md): ficha, pruebas y evidencia.
+- [AGENTS.md](AGENTS.md): instrucciones operativas.
+
+## Rutas actuales
 
 | Ruta | Experiencia |
 | --- | --- |
-| `/` | Portada e índice de experimentos |
-| `/laboratorio` | Pliegue. Compara color por fibra y luz rasante sobre la misma geometría |
-| `/laboratorio/contrapeso` | Contrapeso. Desplaza el énfasis de una frase con tipografía variable |
-| `/archivo` | Mesa de pruebas, guías, estrategias y recursos de la etapa editorial |
+| / | Portada e índice de experimentos |
+| /laboratorio | Pliegue. Compara color por fibra y luz rasante sobre la misma geometría |
+| /laboratorio/contrapeso | Contrapeso. Desplaza el énfasis de una frase con tipografía variable |
+| /laboratorio/estudio | Estudio 01: geometría, SVG y Canvas 2D |
+| /archivo | Mesa de pruebas, guías, estrategias y recursos de la etapa editorial |
 
-## Ejecutar en Rex
+El primer playground combina investigación e ingeniería en /laboratorio/estudio. La arquitectura completa de cuatro espacios sigue en evolución.
 
-En Desarrollo, inicia Next.js con `corepack pnpm dev` y abre la URL que muestra la terminal. En Calidad, comprueba el recorrido desde la portada hasta cada pieza, los controles con teclado y tacto, el reflujo y el movimiento reducido.
+## Trabajo en la nube y entorno opcional local
+
+GitHub es la base versionada; GitHub Actions verifica cambios y Vercel genera previews de ramas. Usar el commit exacto para la evaluación y no publicar en producción sin autorización. El portafolio vive en otro repositorio.
+
+Node.js 24.x y pnpm 10.18.2 (declarado en package.json). Usar solo pnpm.
 
 ```sh
-corepack pnpm exec tsc --noEmit
-corepack pnpm build
+corepack pnpm install --frozen-lockfile
+corepack pnpm check
+corepack pnpm dev
 ```
 
-[PRODUCT.md](PRODUCT.md) describe el propósito. [DESIGN.md](DESIGN.md) registra el sistema común y las decisiones de cada pieza.
+En Rex, si se usa localmente, separar Desarrollo y Calidad. Comprobar recorrido, teclado, tacto, reflow y movimiento reducido. La ruta /contacto es heredada y no tiene servicio de envío activo; no usarla para captar datos reales.

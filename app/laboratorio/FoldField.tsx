@@ -108,7 +108,7 @@ export default function FoldField() {
 
       <section className={styles.notes} aria-labelledby="fold-note">
         <h2 id="fold-note">La figura se queda quieta.</h2>
-        <p>En Color por fibra, cada línea conserva su color. En Luz rasante, arrastra sobre la figura o usa el control de ángulo. Los reflejos revelan dónde cambia la orientación de la superficie.</p>
+        <p>En Color por fibra, cada línea conserva su color. En Luz rasante, arrastra sobre la figura o usa el control de ángulo. Los reflejos revelan dónde cambia la orientación de la superficie. <Link href="/laboratorio/estudio" className="underline underline-offset-4">Abrir estudio de geometría y renderizado ↗</Link></p>
       </section>
     </article>
   );

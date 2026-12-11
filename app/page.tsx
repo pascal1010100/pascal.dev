@@ -42,6 +42,11 @@ export default function Home() {
           </li>
         </ol>
       </section>
+      <section className={styles.collection} aria-labelledby="research-title">
+        <h2 id="research-title">Investigación</h2>
+        <p className={styles.researchLead}>La obra abre una pregunta. El estudio permite investigar cómo funciona.</p>
+        <Link className={styles.researchLink} href="/laboratorio/estudio"><div><span>01 / Forma y materia</span><h3>Una forma. Dos medios.</h3><p>Explora Pliegue y compara SVG con Canvas 2D.</p></div><ArrowUpRight aria-hidden="true" /></Link>
+      </section>
     </div>
   );
 }
