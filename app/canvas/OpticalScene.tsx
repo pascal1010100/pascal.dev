@@ -15,7 +15,7 @@ export default function OpticalScene({frame,ambient}:{frame:MotionTarget;ambient
  useEffect(()=>{target.current=frame;running.current=ambient;invalidate.current();},[frame,ambient]);
  useEffect(()=>{
   if(!host.current)return;const el:HTMLDivElement=host.current;
-  let active=true,visible=true,raf=0,last=0,clock=0,drawn=false;
+  let active=true,visible=true,raf=0,last=0,clock=0,drawn=false,quality=.82,slow=0,fast=0;
   let engine:Awaited<ReturnType<typeof import("../membrane/renderer")["createMembrane"]>>|null=null;
   let canvas:HTMLCanvasElement|null=null;
   const mq=window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -26,12 +26,17 @@ export default function OpticalScene({frame,ambient}:{frame:MotionTarget;ambient
   function draw(now:number){
    raf=0;if(!active||!engine||!visible||document.hidden)return;
    const moving=running.current&&!mq.matches;
-   if(moving&&last&&now-last<31){queue();return;}
+   if(moving&&last&&now-last<(quality<.65?31:15)){queue();return;}
+   const interval=last?now-last:16.7;
+   if(moving&&last){if(interval>45){slow++;fast=0;}else if(interval<23){fast++;slow=0;}else{slow=0;fast=0;}
+    if(slow>=8){quality=Math.max(.52,quality-.1);slow=0;}
+    if(fast>=120){quality=Math.min(.95,quality+.05);fast=0;}
+   }
    const dt=last?Math.min(.1,(now-last)/1000):1/60;last=now;
    current=stepMotion(current,target.current,dt,!moving);
    if(moving)clock+=dt;
-   const f={scene:current.scene.value,material:current.material.value,form:current.form.value,camera:current.camera.value,zoom:current.zoom.value,x:current.x.value,y:current.y.value,time:mq.matches?0:clock,finish:"glacier",tension:.32+.13*Math.sin(clock*.7)};
-   try{if(engine.draw(f)){if(!drawn){drawn=true;canvas?.setAttribute("data-ready","true");setReady(true);}}}catch{fail();return;}
+   const f={scene:current.scene.value,material:current.material.value,form:current.form.value,camera:current.camera.value,zoom:current.zoom.value,x:current.x.value,y:current.y.value,time:mq.matches?0:clock,finish:"glacier",tension:.32+.065*Math.sin(clock*.55),quality:moving?quality:1};
+   try{if(engine.draw(f)){if(!drawn){drawn=true;canvas?.setAttribute("data-ready","true");setReady(true);}canvas?.setAttribute("data-quality",quality.toFixed(2));}}catch{fail();return;}
    if(moving||!isSettled(current,target.current))queue();else last=0;
   }
   invalidate.current=queue;

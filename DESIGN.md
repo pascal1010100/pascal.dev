@@ -50,3 +50,7 @@ Cámara óptica de luz fría, malla translúcida, líneas físicas de fondo y co
 ## 012 — Simbiosis óptica
 
 La materialidad transmisiva se integra en el lienzo existente. Trayectorias tridimensionales detrás del objeto, luz contextual y cámara compartida. La navegación, contenido y Atlas permanecen integrados; no un nuevo hero independiente.
+
+## 013 — Continuidad sensorial
+
+Refinamiento a partir de capturas 012: coherencia de atmósfera, jerarquía, gestos y composición móvil. [Investigación](docs/research/13-CONTINUIDAD-SENSORIAL.md).

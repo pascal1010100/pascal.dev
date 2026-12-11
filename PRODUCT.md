@@ -58,3 +58,7 @@ La portada se convierte en Membrana translúcida; /lienzo conserva la experienci
 ## 012
 
 Recuperar la aplicación espacial completa como portada. Un único motor óptico activo, escena continua, metamorfosis, cámara contextual y Atlas. /lienzo conserva 010; /membrana conserva 011. [Investigación](docs/research/12-SIMBIOSIS-OPTICA.md).
+
+## 013
+
+Priorizar percepción, continuidad y fluidez sobre incorporación de nuevas tecnologías.

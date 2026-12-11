@@ -100,18 +100,7 @@ export default function LivingCanvas({optical=false}:{optical?:boolean}) {
     patch({ x: clampInput((clientX-r.left)/r.width*2-1), y: clampInput(1-(clientY-r.top)/r.height*2) });
   }
 
-  return <MotionConfig reducedMotion="user"><div data-living-canvas data-engine={optical?"optical":"field"} data-motion={animate?"live":"still"} className={styles.canvasRoot} data-mode={state.mode} data-material={displayed.material} data-composition={state.composition} data-form={displayed.form} data-collection={collectionOpen?"open":"closed"}>
-    <section className={styles.shell} aria-label="Laboratorio de aplicaciones inmersivas Pascal.dev">
-      <header className={styles.topline}>
-        <div className={styles.brand}><span className={styles.signal}/><span>Pascal<span className={styles.brandDot}>.</span>dev</span><span className={styles.brandSub}> / LAB</span></div>
-        <div className={styles.headerActions}><span className={styles.edition}>{optical?"ESTUDIO / 012":"ESTUDIO / 001"}</span>{optical&&<Link href="/lienzo" className={styles.compareLink}>Campo original</Link>}<button type="button" className={styles.motionButton} disabled={!!reduced} aria-label={animate?"Pausar movimiento":"Activar movimiento"} title={reduced?"Movimiento reducido por el sistema":undefined} onClick={()=>setAmbient(v=>!v)}>{animate?<Pause size={16}/>:<Play size={16}/>}<span>{animate?"En movimiento":"En reposo"}</span></button><button type="button" ref={collectionTrigger} aria-expanded={collectionOpen} aria-controls="spatial-collection" onClick={toggleCollection} className={styles.libraryButton}><Bookmark size={16} aria-hidden="true"/> Atlas <span>{variations.length.toString().padStart(2,"0")}</span></button></div>
-      </header>
-      <div className={styles.workspace} data-spatial-stage>
-        <div className={styles.stageIndex} aria-hidden="true">{collectionOpen?"ATLAS":scene.index}<span>{collectionOpen?(optical?" / 012":" / 010"):"/ 03"}</span></div>
-        {collectionOpen?<SpatialCollection entries={entries} selected={selected} onSelect={setSelected} onApply={applyComposition} onClose={closeCollection} onSave={save} onDelete={id=>{if(selected==="personal:"+id)setSelected(null);store(variations.filter(v=>v.id!==id));setMessage("Composición eliminada.");}} onExport={exportState} ready={storageReady} storageOk={storageOk} message={message} animate={animate}/>:<motion.div className={styles.statement} layout={animate?"position":false} layoutDependency={layoutKey} transition={{layout:layoutSpring}}>
-          <motion.span key={scene.index} className={styles.eyebrow} initial={animate?{opacity:0,y:7}:false} animate={{opacity:1,y:0}} transition={{duration:.3}}>{scene.index} — {optical&&state.mode==="materia"?"TSL · transmisión y luz":scene.note}</motion.span>
-          <KineticTitle key={state.mode} text={state.mode==="espacio"?state.title||initialState.title:scene.title} animate={animate}/>
-          <motion.p key={state.mode+"-description"} initial={animate?{opacity:0,y:12}:false} animate={{opacity:1,y:0}} transition={{duration:animate ? .55 : 0,delay:animate ? choreography.descriptionDelay : 0,ease:[.22,1,.36,1]}}>{state.mode==="espacio"?state.description||initialState.description:scene.description}</motion.p>
+  const controls=(
           <motion.div key={state.mode+"-tools"} className={styles.toolRail} initial={animate?{opacity:0,y:10}:false} animate={{opacity:1,y:0}} transition={{duration:animate ? .45 : 0,delay:animate ? choreography.toolDelay : 0,ease:[.22,1,.36,1]}}>
           {state.mode==="forma"&&<div className={styles.formControls}>
             <fieldset className={styles.materials}><legend>Geometría</legend>{forms.map((f,i)=><button key={f.id} type="button" aria-pressed={state.form===f.id} onClick={()=>patch({form:f.id})}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">{i===0?<path d="M12 3C18 1 23 10 19 16S6 24 4 15 6 4 12 3ZM12 8C8 8 8 15 12 16S17 10 12 8Z"/>:i===1?<path d="M12 3C19 0 23 9 19 13C23 20 14 23 10 19C3 23 0 14 5 10C2 3 8 1 12 3Z"/>:<path d="M2 12C4 3 18 2 22 10C24 18 8 22 2 12ZM7 12C8 7 17 7 17 12S10 17 7 12Z"/>}</svg>{f.name}</button>)}</fieldset>
@@ -121,6 +110,20 @@ export default function LivingCanvas({optical=false}:{optical?:boolean}) {
           {state.mode==="materia"&&<fieldset className={styles.materials}><legend>Superficie óptica</legend>{materials.map(m=><button key={m.id} type="button" aria-pressed={state.material===m.id} onClick={()=>patch({material:m.id})}><span style={{background:m.color}} aria-hidden="true"/>{m.name}</button>)}<span className={styles.materialCharacter} aria-live="polite">{optical?["Vidrio mineral · transmisión fría","Ámbar cobrizo · transmisión cálida","Ópalo · iridiscencia angular"][materialIndex(state.material)]:materials[materialIndex(state.material)].character}</span></fieldset>}
           {state.mode==="espacio"&&<div className={styles.compositionControls}><fieldset className={styles.materials}><legend>Composición</legend>{compositions.map(c=><button key={c.id} type="button" aria-pressed={state.composition===c.id} onClick={()=>patch({composition:c.id})}>{c.name}</button>)}</fieldset><button type="button" className={styles.next} onClick={e=>openPanel("edit",e.currentTarget)}><Pencil size={16} aria-hidden="true"/> Editar contenido</button></div>}
           </motion.div>
+  );
+  return <MotionConfig reducedMotion="user"><div data-living-canvas data-engine={optical?"optical":"field"} data-motion={animate?"live":"still"} className={styles.canvasRoot} data-mode={state.mode} data-material={displayed.material} data-composition={state.composition} data-form={displayed.form} data-collection={collectionOpen?"open":"closed"}>
+    <section className={styles.shell} aria-label="Laboratorio de aplicaciones inmersivas Pascal.dev">
+      <header className={styles.topline}>
+        <div className={styles.brand}><span className={styles.signal}/><span>Pascal<span className={styles.brandDot}>.</span>dev</span><span className={styles.brandSub}> / LAB</span></div>
+        <div className={styles.headerActions}><span className={styles.edition}>{optical?"ESTUDIO / 013":"ESTUDIO / 001"}</span>{optical&&<Link href="/lienzo" className={styles.compareLink}>Campo original</Link>}<button type="button" className={styles.motionButton} disabled={!!reduced} aria-label={animate?"Pausar movimiento":"Activar movimiento"} title={reduced?"Movimiento reducido por el sistema":undefined} onClick={()=>setAmbient(v=>!v)}>{animate?<Pause size={16}/>:<Play size={16}/>}<span>{animate?"En movimiento":"En reposo"}</span></button><button type="button" ref={collectionTrigger} aria-expanded={collectionOpen} aria-controls="spatial-collection" onClick={toggleCollection} className={styles.libraryButton}><Bookmark size={16} aria-hidden="true"/> Atlas <span>{variations.length.toString().padStart(2,"0")}</span></button></div>
+      </header>
+      <div className={styles.workspace} data-spatial-stage>
+        <div className={styles.stageIndex} aria-hidden="true">{collectionOpen?"ATLAS":scene.index}<span>{collectionOpen?(optical?" / 013":" / 010"):"/ 03"}</span></div>
+        {collectionOpen?<SpatialCollection entries={entries} selected={selected} onSelect={setSelected} onApply={applyComposition} onClose={closeCollection} onSave={save} onDelete={id=>{if(selected==="personal:"+id)setSelected(null);store(variations.filter(v=>v.id!==id));setMessage("Composición eliminada.");}} onExport={exportState} ready={storageReady} storageOk={storageOk} message={message} animate={animate}/>:<motion.div className={styles.statement} layout={animate?"position":false} layoutDependency={layoutKey} transition={{layout:layoutSpring}}>
+          <motion.span key={scene.index} className={styles.eyebrow} initial={animate?{opacity:0,y:7}:false} animate={{opacity:1,y:0}} transition={{duration:.3}}>{scene.index} — {optical&&state.mode==="materia"?"TSL · transmisión y luz":scene.note}</motion.span>
+          <KineticTitle key={state.mode} text={state.mode==="espacio"?state.title||initialState.title:scene.title} animate={animate}/>
+          <motion.p key={state.mode+"-description"} initial={animate?{opacity:0,y:12}:false} animate={{opacity:1,y:0}} transition={{duration:animate ? .55 : 0,delay:animate ? choreography.descriptionDelay : 0,ease:[.22,1,.36,1]}}>{state.mode==="espacio"?state.description||initialState.description:scene.description}</motion.p>
+          {!optical&&controls}
         </motion.div>}
         <div className={styles.visual} role="group" aria-label={collectionOpen?"Vista previa de la composición":"Escultura interactiva; usa las flechas para orientar"} tabIndex={collectionOpen?-1:0}
           onPointerMove={e=>{if(e.pointerType!=="mouse"&&e.buttons===0)return;point(e.clientX,e.clientY,e.currentTarget);}}
@@ -130,12 +133,13 @@ export default function LivingCanvas({optical=false}:{optical?:boolean}) {
           {optical?<OpticalScene frame={frame} ambient={ambient&&!panel}/>:<LivingScene frame={frame} ambient={ambient&&!panel}/>}
           <div className={styles.visualHint}>{collectionOpen?(selected?"VISTA PREVIA / SIN APLICAR":"COMPOSICIÓN ACTUAL"):"Cursor · tacto · flechas"}</div>
         </div>
+        {optical&&!collectionOpen&&<div className={styles.opticalTools}>{controls}</div>}
       </div>
       <div className={styles.dock}>
         <nav aria-label="Capítulos del lienzo" className={styles.sceneNav}>{scenes.map(s=><button key={s.id} aria-pressed={state.mode===s.id} onClick={()=>select(s.id)}><span>{s.index}</span><span className={styles.chapterText}>{s.name}<small>{chapterDescriptions[s.id]}</small></span>{state.mode===s.id&&<motion.span className={styles.indicator} layoutId={animate?"active-scene":undefined} transition={layoutSpring}/>}</button>)}</nav>
         <button className={styles.reset} onClick={()=>{setCollectionOpen(false);setSelected(null);navigate("forma");setState(initialState);setMessage("");}} aria-label="Restablecer lienzo"><RotateCcw aria-hidden="true" size={17}/><span>Restablecer</span></button>
       </div>
-      <div className={styles.bottomline}><span>LABORATORIO DE APLICACIONES INMERSIVAS</span><span>{optical?"012 — SIMBIOSIS ÓPTICA":"010 — CAMPO COMPUTACIONAL"}</span></div>
+      <div className={styles.bottomline}><span>LABORATORIO DE APLICACIONES INMERSIVAS</span><span>{optical?"013 — CONTINUIDAD SENSORIAL":"010 — CAMPO COMPUTACIONAL"}</span></div>
     </section>
     <dialog className={styles.dialog} ref={dialog} aria-labelledby="panel-title" onCancel={e=>{e.preventDefault();closePanel();}} onClose={()=>{setPanel(null);panelTrigger.current?.focus();}} onClick={e=>{if(e.target===e.currentTarget)closePanel();}}>
       <div className={styles.panelInner}>
