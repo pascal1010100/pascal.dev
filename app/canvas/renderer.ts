@@ -1,7 +1,7 @@
 import { vertexSource, fragmentSource } from "./shader";
 import { opticalProfile } from "./optics";
 
-export type SceneFrame = { scene: number; material: number; form: number; x: number; y: number; time: number; quality: number };
+export type SceneFrame = { scene: number; material: number; form: number; camera: number; zoom: number; x: number; y: number; time: number; quality: number };
 export type Renderer = { draw: (frame: SceneFrame) => boolean; dispose: () => void };
 
 export function createRenderer(canvas: HTMLCanvasElement): Renderer | null {
@@ -28,7 +28,7 @@ export function createRenderer(canvas: HTMLCanvasElement): Renderer | null {
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,3,-1,-1,3]), gl.STATIC_DRAW);
   const position=gl.getAttribLocation(program,"aPosition");
   gl.enableVertexAttribArray(position); gl.vertexAttribPointer(position,2,gl.FLOAT,false,0,0);
-  const uniforms = { resolution: gl.getUniformLocation(program,"uResolution"), gesture: gl.getUniformLocation(program,"uGesture"), scene: gl.getUniformLocation(program,"uScene"), material: gl.getUniformLocation(program,"uMaterial"), time: gl.getUniformLocation(program,"uTime"), optics: gl.getUniformLocation(program,"uOptics"), form: gl.getUniformLocation(program,"uForm") };
+  const uniforms = { resolution: gl.getUniformLocation(program,"uResolution"), gesture: gl.getUniformLocation(program,"uGesture"), scene: gl.getUniformLocation(program,"uScene"), material: gl.getUniformLocation(program,"uMaterial"), time: gl.getUniformLocation(program,"uTime"), optics: gl.getUniformLocation(program,"uOptics"), form: gl.getUniformLocation(program,"uForm"), camera: gl.getUniformLocation(program,"uCamera") };
   return {
     draw(frame) {
       if (gl.isContextLost()) return false;
@@ -46,6 +46,8 @@ export function createRenderer(canvas: HTMLCanvasElement): Renderer | null {
       gl.uniform1f(uniforms.material,Math.max(0,Math.min(2,frame.material)));
       gl.uniform1f(uniforms.time,frame.time);
       gl.uniform1f(uniforms.form,Math.max(0,Math.min(2,frame.form)));
+      const compact=window.matchMedia('(max-width: 900px)').matches;
+      gl.uniform2f(uniforms.camera,compact?.5:Math.max(.25,Math.min(.75,frame.camera)),compact?Math.min(1.05,frame.zoom):Math.max(.85,Math.min(1.4,frame.zoom)));
       const optics = opticalProfile(frame.material);
       gl.uniform4f(uniforms.optics,optics.roughness,optics.metallic,optics.iridescence,optics.coat);
       gl.drawArrays(gl.TRIANGLES,0,3);

@@ -34,3 +34,7 @@ Materialidad óptica diferenciada e iluminación procedural como capacidades del
 ## Dirección 006
 
 Metamorfosis de campos implícitos con forma, materia y espacio independientes dentro de una escena persistente. [Investigación](docs/research/06-METAMORFOSIS.md).
+
+## Dirección 007
+
+Capítulos de una escena de tamaño completo, cámara contextual y navegación con historial. [Investigación](docs/research/07-ARQUITECTURA-ESPACIAL.md).

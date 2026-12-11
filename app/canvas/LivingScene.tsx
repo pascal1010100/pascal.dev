@@ -38,7 +38,7 @@ export default function LivingScene({ frame, ambient }: { frame: MotionTarget; a
       if (moving) time = (time + dt) % (Math.PI * 200);
       const settled = isSettled(current, next);
       try {
-        const ok = renderer.draw({ scene: current.scene.value, material: current.material.value, form: current.form.value, x: current.x.value, y: current.y.value, time: reduced.matches ? 0 : time, quality: moving ? .55 : 1 });
+        const ok = renderer.draw({ scene: current.scene.value, material: current.material.value, form: current.form.value, camera: current.camera.value, zoom: current.zoom.value, x: current.x.value, y: current.y.value, time: reduced.matches ? 0 : time, quality: moving ? .55 : 1 });
         report(ok);
         if (!ok) { stop(); return; }
       } catch { report(false); stop(); return; }
@@ -73,7 +73,7 @@ export default function LivingScene({ frame, ambient }: { frame: MotionTarget; a
     };
   }, [generation]);
   return <div className={styles.sceneSurface}>
-    <div aria-hidden="true" className={styles.halo}/>
+    <div aria-hidden="true" className={styles.depthGrid}/><div aria-hidden="true" className={styles.halo}/>
     <div aria-hidden="true" className={styles.orbit}/>
     <div className={styles.fallback} aria-hidden="true" hidden={ready}><FoldPrint/></div>
     <canvas ref={canvas} aria-hidden="true" data-ready={ready}/>

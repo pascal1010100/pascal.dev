@@ -26,3 +26,7 @@ Mineral, Cobre y Perla definen respuesta a la luz y ambiente, no solo color. El 
 ## Metamorfosis 006
 
 El lienzo permite pasar de Pliegue a Núcleo y Membrana con movimiento físico y lente contextual. Conservar composición y controles; no imponer recorrido. Ver [protocolo](docs/research/06-METAMORFOSIS.md).
+
+## Arquitectura espacial 007
+
+La escena ocupa el espacio de trabajo; la cámara reencuadra con la función. Capítulos navegables con historial y acceso directo. En móvil se conserva flujo natural y escena centrada. [Protocolo](docs/research/07-ARQUITECTURA-ESPACIAL.md).

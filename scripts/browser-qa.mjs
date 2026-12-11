@@ -10,6 +10,7 @@ try {
   await page.addInitScript(() => { const original=HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext=function(type,options){return original.call(this,type,type==="webgl"?{...options,preserveDrawingBuffer:true}:options);}; });
   await page.goto(process.env.LAB_URL || "http://127.0.0.1:3000",{waitUntil:"domcontentloaded",timeout:30000});
   await page.getByRole("button",{name:/02 Materia/}).click();
+  const originalCanvas=await page.locator("canvas").elementHandle();
   const canvas=page.locator("canvas[data-ready=true]");
   await canvas.waitFor({state:"visible",timeout:20000});
   const pixels=()=>canvas.evaluate(c=>{const gl=c.getContext("webgl");const data=new Uint8Array(c.width*c.height*4);gl.readPixels(0,0,c.width,c.height,gl.RGBA,gl.UNSIGNED_BYTE,data);let opaque=0,hash=2166136261;for(let i=0;i<data.length;i+=4){if(data[i+3])opaque++;for(let k=0;k<4;k++)hash=Math.imul(hash^data[i+k],16777619);}return {opaque,hash:hash>>>0,error:gl.getError()};});
@@ -37,6 +38,14 @@ try {
   console.log("PASS: tres geometrías con siluetas y píxeles distintos",JSON.stringify([fold,core,ribbon]));
   await page.getByRole("button",{name:/03 Espacio/}).click();
   await page.getByRole("button",{name:"Inmersiva",exact:true}).click();
+  assert.equal(await originalCanvas.evaluate(c=>c===document.querySelector("canvas")),true);
+  assert.equal(new URL(page.url()).hash,"#espacio");
+  await page.goBack();
+  await page.getByRole("button",{name:/01 Forma/}).waitFor();
+  assert.equal(await page.locator("[data-living-canvas]").getAttribute("data-mode"),"forma");
+  await page.goForward();
+  await page.getByRole("button",{name:"Editar contenido"}).waitFor();
+  console.log("PASS: navegación espacial, historial y canvas persistente");
   await page.getByRole("button",{name:"Editar contenido"}).click();
   await page.getByLabel("Título").fill("Una aplicación viva");
   await page.getByRole("button",{name:"Ver composición"}).click();

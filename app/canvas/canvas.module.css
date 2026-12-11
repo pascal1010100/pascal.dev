@@ -165,3 +165,46 @@
 .canvasRoot[data-form=ribbon] .halo{width:min(92%,37rem);border-radius:50%;aspect-ratio:1.5}
 .halo{transition:width .65s cubic-bezier(.22,1,.36,1),aspect-ratio .65s,opacity .4s}
 @media(max-width:760px){.formControls .materials button{font-size:.77rem;padding:.5rem .6rem}.formControls .materials button svg{width:17px}}
+
+/* 007: spatial stage. One canvas occupies the entire desktop scene. */
+.stageIndex{position:absolute;right:1.5rem;top:1rem;z-index:1;color:var(--muted);font-family:var(--font-geist-mono),monospace;font-size:.7rem;letter-spacing:.14em;pointer-events:none}
+.stageIndex span{opacity:.55;margin-left:.5rem}
+.depthGrid{position:absolute;inset:0;opacity:.23;background-image:linear-gradient(var(--rule) 1px,transparent 1px),linear-gradient(90deg,var(--rule) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse at center,#000 0%,transparent 68%);pointer-events:none}
+.chapterText{display:grid;gap:.3rem;text-align:left;line-height:1.15}
+.chapterText small{font-size:.64rem;font-weight:400;color:var(--muted)}
+.sceneNav button{justify-content:flex-start;padding:.75rem clamp(.5rem,2vw,1.4rem)}
+.dock{max-width:70rem;border-radius:0;border-inline:0;background:transparent;padding:.3rem 0}
+.sceneNav button,.indicator,.sceneNav button[aria-pressed=true] .indicator{border-radius:0}
+.sceneNav button[aria-pressed=true] .indicator{border:0;border-bottom:2px solid var(--accent);background:color-mix(in srgb,var(--surface) 60%,transparent)}
+@media(min-width:901px){
+.shell{gap:1rem;padding-inline:clamp(1.5rem,4vw,4rem)}
+.canvasRoot .workspace,.canvasRoot[data-mode=materia] .workspace,.canvasRoot[data-mode=espacio][data-composition] .workspace{grid-template-columns:minmax(0,.43fr) minmax(0,.57fr);isolation:isolate;min-height:clamp(33rem,66vh,56rem);gap:0}
+.canvasRoot .visual,.canvasRoot[data-mode=espacio][data-composition] .visual{position:absolute;inset:0;grid-column:1/-1;grid-row:1;aspect-ratio:auto;min-height:100%;max-height:none;overflow:hidden;background:radial-gradient(ellipse at 69% 51%,var(--wash),transparent 59%);border:0;z-index:0}
+.canvasRoot .sceneSurface,.canvasRoot[data-mode=espacio][data-composition] .sceneSurface{inset:0;filter:none}
+.canvasRoot .halo,.canvasRoot .orbit{left:69%;top:50%;translate:-50% -50%;width:min(39%,32rem)}
+.canvasRoot[data-mode=espacio][data-composition=editorial] .visual{background:radial-gradient(ellipse at 30% 50%,var(--wash),transparent 60%)}
+.canvasRoot[data-mode=espacio][data-composition=editorial] .halo,.canvasRoot[data-mode=espacio][data-composition=editorial] .orbit{left:30%}
+.canvasRoot .statement,.canvasRoot[data-mode=espacio][data-composition] .statement{grid-column:1;grid-row:1;align-self:center;max-width:none;margin:0;padding:clamp(1rem,2.7vw,2.5rem) 0;z-index:3;background:none;border:0;pointer-events:none}
+.canvasRoot .statement :is(button,input,fieldset){pointer-events:auto}
+.canvasRoot .statement h1{font-size:clamp(3.2rem,5.9vw,7rem);line-height:.93;max-width:11ch}
+.canvasRoot[data-mode=materia] .statement h1{font-size:clamp(3rem,5.3vw,6rem)}
+.canvasRoot[data-mode=espacio][data-composition=immersive] .statement{padding:1.4rem;background:color-mix(in srgb,var(--ground) 88%,transparent);border-left:1px solid var(--accent);max-width:94%}
+.canvasRoot[data-mode=espacio][data-composition=immersive] .statement h1{font-size:clamp(2.6rem,4.8vw,5.6rem)}
+.canvasRoot[data-mode=espacio][data-composition=editorial] .workspace{grid-template-columns:minmax(0,.56fr) minmax(0,.44fr)}
+.canvasRoot[data-mode=espacio][data-composition=editorial] .statement{grid-column:2;padding-inline:clamp(1rem,3vw,3rem) 0}
+.canvasRoot[data-mode=espacio][data-composition=editorial] .statement h1{font-size:clamp(2.7rem,4.6vw,5.2rem);line-height:1}
+.visualHint{top:auto;bottom:1rem;right:1rem}
+.renderLabel{left:auto;right:1rem;bottom:2.3rem}
+.axis,.axisEnd{display:none}
+.fallback{inset:0 0 0 38%;width:62%}
+.canvasRoot[data-mode=espacio][data-composition=editorial] .fallback{inset:0 38% 0 0}
+}
+@media(max-width:900px){
+.canvasRoot .workspace,.canvasRoot[data-mode=materia] .workspace,.canvasRoot[data-mode=espacio][data-composition] .workspace{grid-template-columns:minmax(0,1fr);min-height:0;gap:.5rem}
+.canvasRoot .statement,.canvasRoot[data-mode=espacio][data-composition] .statement{grid-column:1;grid-row:auto;max-width:none;padding:.5rem 0;margin:0;background:none;border:0}
+.canvasRoot .visual,.canvasRoot[data-mode=espacio][data-composition] .visual{grid-column:1;grid-row:auto;position:relative;inset:auto;min-height:15rem;aspect-ratio:1.2;max-height:62svh}
+.canvasRoot .sceneSurface,.canvasRoot[data-mode=espacio][data-composition] .sceneSurface{inset:0}
+.stageIndex{display:none}
+.chapterText small{display:none}
+.sceneNav button{justify-content:center;padding:.5rem .2rem;gap:.35rem}
+}

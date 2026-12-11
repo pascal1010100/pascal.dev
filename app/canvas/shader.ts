@@ -11,6 +11,7 @@ uniform float uMaterial;
 uniform float uTime;
 uniform vec4 uOptics;
 uniform float uForm;
+uniform vec2 uCamera;
 mat2 rot(float a){float s=sin(a),c=cos(a);return mat2(c,-s,s,c);}
 vec3 orient(vec3 p){
   p.xz=rot(-.35+uGesture.x*.52+uScene*.22+.17*sin(uTime*.7))*p.xz;
@@ -91,9 +92,9 @@ vec3 illuminate(vec3 n,vec3 v,vec3 l,vec3 radiance,vec3 base,vec3 f0,float rough
 }
 
 void main(){
-  vec2 uv=(gl_FragCoord.xy-.5*uResolution)/min(uResolution.x,uResolution.y);
+  vec2 uv=(gl_FragCoord.xy-vec2(uCamera.x,.5)*uResolution)/min(uResolution.x,uResolution.y);
   float lens=mix(2.6,2.35,sin(clamp(uForm,0.,2.)*1.5707963));
-  vec3 ro=vec3(0.,0.,3.9),rd=normalize(vec3(uv*lens,-2.65));
+  vec3 ro=vec3(0.,0.,3.9),rd=normalize(vec3(uv*lens/uCamera.y,-2.65));
   float t=0.; bool hit=false;
   for(int i=0;i<112;i++){
     float d=field(ro+rd*t);
