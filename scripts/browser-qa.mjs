@@ -1,5 +1,7 @@
 import { createRequire } from "node:module";
 import assert from "node:assert/strict";
+import {mkdirSync} from "node:fs";
+mkdirSync("lab-captures",{recursive:true});
 const require=createRequire(import.meta.url);
 const { chromium }=require(process.env.LAB_PLAYWRIGHT || "playwright");
 const browser=await chromium.launch({headless:true,args:["--no-sandbox","--use-angle=swiftshader","--enable-unsafe-swiftshader"]});
@@ -9,6 +11,8 @@ try {
   // Preserve the GPU buffer only for pixel validation in this test.
   await page.addInitScript(() => { const original=HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext=function(type,options){return original.call(this,type,type==="webgl"?{...options,preserveDrawingBuffer:true}:options);}; });
   await page.goto(process.env.LAB_URL || "http://127.0.0.1:3000",{waitUntil:"domcontentloaded",timeout:30000});
+  await page.locator("canvas[data-ready=true]").waitFor({state:"visible",timeout:20000});
+  await page.screenshot({path:"lab-captures/01-forma.png",fullPage:true});
   await page.getByRole("button",{name:/02 Materia/}).click();
   const originalCanvas=await page.locator("canvas").elementHandle();
   const canvas=page.locator("canvas[data-ready=true]");
@@ -25,6 +29,7 @@ try {
   assert.equal(new Set([mineral.hash,copper.hash,pearl.hash]).size,3);
   console.log('Pixels:',JSON.stringify([mineral,copper,pearl]));
   console.log("PASS: shader WebGL inicializado y cambios visibles de material");
+  await page.screenshot({path:"lab-captures/02-materia.png",fullPage:true});
   await page.getByRole("button",{name:/01 Forma/}).click();
   await page.getByRole("button",{name:"Pliegue",exact:true}).click();
   await page.waitForTimeout(500);const fold=await pixels();
@@ -61,24 +66,36 @@ try {
   await page.getByRole("button",{name:/Atlas/}).click();
   await page.getByLabel("Guardar la composición actual").fill("Mi composición");
   await page.getByRole("button",{name:"Guardar estado actual"}).click();
-  await page.getByRole("button",{name:/Mi composición/}).waitFor();
+  await page.getByRole("button",{name:/^\d+ Mi composición/}).waitFor();
   await page.getByRole("button",{name:/Señal/}).click();
   await page.getByRole("button",{name:"Aplicar composición"}).click();
   await page.getByRole("heading",{name:"Todo comienza con un pulso."}).waitFor();
   await page.reload({waitUntil:"domcontentloaded"});
   await page.getByRole("button",{name:/Atlas/}).click();
-  await page.getByRole("button",{name:/Mi composición/}).click();
+  await page.getByRole("button",{name:/^\d+ Mi composición/}).click();
   await page.getByRole("button",{name:"Aplicar composición"}).click();
   await page.getByRole("heading",{name:"Una aplicación viva"}).waitFor();
   await page.getByRole("button",{name:/Atlas/}).click();
   console.log("PASS: atlas, vista previa reversible, aplicación y persistencia");
+  await page.screenshot({path:"lab-captures/03-atlas.png",fullPage:true});
   for(const width of [390,320]){
     await page.setViewportSize({width,height:780});
     await page.waitForTimeout(150);
     const dimensions=await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth}));
     assert.ok(dimensions.scroll<=dimensions.width+1,JSON.stringify(dimensions));
+    if(width===390)await page.screenshot({path:"lab-captures/04-mobile.png",fullPage:true});
   }
   await page.getByRole("button",{name:"Cerrar atlas"}).click();
+  await page.setViewportSize({width:1280,height:800});
+  await page.emulateMedia({reducedMotion:"no-preference"});
+  await page.getByRole("button",{name:"Pausar movimiento"}).waitFor();
+  await page.getByRole("button",{name:/01 Forma/}).click();
+  await page.getByRole("button",{name:/02 Materia/}).click();
+  await page.getByRole("button",{name:/03 Espacio/}).click();
+  await page.getByRole("button",{name:"Pausar movimiento"}).click();
+  assert.equal(await page.locator("[data-living-canvas]").getAttribute("data-motion"),"still");
+  await page.getByRole("heading",{name:"Una aplicación viva"}).waitFor();
+  console.log("PASS: coreografía interrumpible y pausa");
   assert.deepEqual(errors,[]);
   console.log("PASS: composición, contenido, reflow y sin excepciones JS");
   await page.close();

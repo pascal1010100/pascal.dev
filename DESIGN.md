@@ -34,3 +34,7 @@ La escena ocupa el espacio de trabajo; la cámara reencuadra con la función. Ca
 ## Atlas 008
 
 La colección habita el escenario, reemplaza el modal de variaciones y mantiene un único canvas. Vista previa reversible y composición aplicada son estados distintos. [Protocolo](docs/research/08-ATLAS.md).
+
+## Presencia 009
+
+Un campo de luz y contornos acompaña la cámara, la tipografía entra por palabras y la interfaz se reduce a lo necesario. [Protocolo](docs/research/09-PRESENCIA.md).

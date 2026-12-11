@@ -125,12 +125,16 @@ void main(){
   f0=mix(f0,mix(vec3(.06),film,.42),pearl);
   vec3 reflection=reflect(rd,n);
   vec3 f=fresnel(f0,nv);
-  vec3 col=base*(1.-metallic)*(.15+.16*max(n.y,0.));
+  // Directional stage lighting: subtle contact occlusion and stronger back light.
+  float occ=1.-clamp((.055-field(p+n*.055))*.85,0.,.18);
+  vec3 col=base*(1.-metallic)*(.14+.20*max(n.y,0.))*occ;
   col+=illuminate(n,v,light,vec3(2.8,2.55,2.25),base,f0,roughness,metallic);
   col+=illuminate(n,v,normalize(vec3(.8,-.15,.65)),vec3(.55,.83,1.1),base,f0,roughness,metallic);
   col+=studio(reflection,roughness)*f*(.72+.5*metallic);
   col+=studio(reflection,.17)*fresnel(vec3(.04),nv)*coat*.65;
   col+=film*pearl*pow(1.-nv,1.6)*.18;
+  float rim=pow(1.-nv,2.6)*max(dot(n,normalize(vec3(.7,.35,-.6))),0.);
+  col+=rim*mix(vec3(.24,.52,.42),base,.35)*.40;
   // Soft display mapping and gamma for the procedural linear-light palette.
   col=col/(col+vec3(.65));
   col=pow(max(col,vec3(0.)),vec3(1./2.2));

@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import FoldPrint from "../laboratorio/FoldPrint";
+import Atmosphere from "./Atmosphere";
 import { createRenderer } from "./renderer";
 import type { Renderer } from "./renderer";
 import { createMotion, stepMotion, isSettled } from "./motion";
@@ -73,8 +74,7 @@ export default function LivingScene({ frame, ambient }: { frame: MotionTarget; a
     };
   }, [generation]);
   return <div className={styles.sceneSurface}>
-    <div aria-hidden="true" className={styles.depthGrid}/><div aria-hidden="true" className={styles.halo}/>
-    <div aria-hidden="true" className={styles.orbit}/>
+    <Atmosphere/>
     <div className={styles.fallback} aria-hidden="true" hidden={ready}><FoldPrint/></div>
     <canvas ref={canvas} aria-hidden="true" data-ready={ready}/>
     <span className={styles.renderLabel}>{ready ? "CAMPO PROCEDURAL / GPU" : "VISTA VECTORIAL / ALTERNATIVA"}</span>

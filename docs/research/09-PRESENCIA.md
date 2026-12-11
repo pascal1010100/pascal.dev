@@ -1,0 +1,7 @@
+# 009 — Presencia
+Base: 91a22852b34e62ebd7b3cc7eb5c7179668de5e84. Investigación sobre ritmo, jerarquía y un entorno visual coherente, sin agregar herramientas.
+Referencias: [Podium](https://tympanus.net/codrops/2026/06/23/podium-building-a-website-where-running-becomes-storytelling/) (ritmo y contención), [Motion: text animation](https://motion.dev/docs/text-animation) (secuencia por unidades de texto), [Motion: accesibilidad](https://motion.dev/docs/react-accessibility). No se copia identidad ni se añade dependencia.
+- Tipografía cinética por palabras con máscara, título semántico íntegro, retraso máximo .34 s, descripción y herramientas coordinadas, controles inmediatamente disponibles.
+- Campo de luz y contornos deterministas SVG; el mismo encuadre del shader gobierna su posición. Suelo atmosférico, acento material, iluminación de borde y contacto aproximado. No es volumetría física.
+- Marco visual más silencioso, controles subrayados, sin nuevas funciones. El usuario puede pausar y se respeta reduced motion, SSR determinista.
+- QA: 008 compiló y verificó GPU e historial; el test Atlas falló por selector ambiguo entre recuperar y eliminar. Se corrige selector específico, no se ignora la prueba. Añadir capturas reales de escritorio y móvil al artifact del workflow y probar cambio rápido de capítulos, pausa, persistencia y ausencia de excepciones. No declarar fluidez ni calidad artística por capturas o WebGL software; la evaluación física sigue pendiente.

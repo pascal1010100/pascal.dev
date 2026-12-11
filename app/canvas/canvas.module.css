@@ -248,3 +248,60 @@
 .entryList{max-height:15rem}
 .canvasRoot[data-collection=open] .visual{grid-column:1;grid-row:auto}
 }
+
+/* 009 — PRESENCIA: one cinematic light field, quieter typography and tools. */
+.canvasRoot{--ground:#0e1415;--ink:#edf0e8;--muted:#aebbb6;--rule:#344643;--accent:#b9e4bb;--wash:#253d37;--surface:#1c2a28;background:var(--ground)}
+.canvasRoot[data-mode=materia]{--ground:#151313;--ink:#f0e7e0;--muted:#c5b6ae;--rule:#4b3e3a;--accent:#e9b18c;--wash:#44302b;--surface:#30221e}
+.canvasRoot[data-mode=espacio]{--ground:#11141b;--ink:#eaebf2;--muted:#b2bacb;--rule:#394355;--accent:#c9d3ed;--wash:#30364d;--surface:#222b3b}
+.canvasRoot[data-material=cobre]{--accent:#efb990;--wash:#50372d;--surface:#342923}
+.canvasRoot[data-material=perla]{--accent:#d8ccec;--wash:#423c5a;--surface:#2c293f}
+.shell{gap:clamp(.75rem,1.6vw,1.4rem)}
+.topline{border-bottom:1px solid var(--rule);padding-bottom:.8rem}
+.brand{font-weight:640;letter-spacing:-.045em}
+.signal{box-shadow:none;width:6px;height:6px}
+.headerActions button{border-color:transparent;border-bottom-color:var(--rule);background:none;border-radius:0}
+.headerActions button:hover{border-bottom-color:var(--accent)}
+.stageIndex{letter-spacing:.2em;font-size:.65rem;color:var(--muted)}
+.statement{gap:clamp(.8rem,1.4vw,1.25rem)}
+.kineticTitle{font-variation-settings:"wght" 590;letter-spacing:-.065em!important;line-height:.99!important;text-wrap:balance}
+.wordClip{display:inline-block;vertical-align:bottom;overflow:hidden;max-width:100%;padding-bottom:.12em;margin-bottom:-.12em}
+.wordClip>span{display:inline-block;max-width:100%;overflow-wrap:anywhere}
+.toolRail{width:100%;min-width:0;margin-top:.4rem}
+.toolRail fieldset{border-top:1px solid var(--rule);padding-top:.65rem}
+.toolRail .materials legend{font-family:var(--font-geist-mono),monospace;font-size:.65rem;letter-spacing:.09em;text-transform:uppercase;padding-right:.6rem}
+.toolRail .materials button{border:0;border-bottom:1px solid transparent;min-height:44px;background:none;padding:.45rem .6rem;color:var(--muted)}
+.toolRail .materials button[aria-pressed=true]{color:var(--ink);background:var(--surface);border-bottom-color:var(--accent)}
+.toolRail .materials button:hover{border-bottom-color:var(--accent)}
+.next{font-size:.84rem}
+.atmosphere{position:absolute;inset:0;overflow:hidden;color:var(--accent);pointer-events:none}
+.lightField,.contourField,.groundPlane{position:absolute;left:var(--stage-camera,50%);top:50%;translate:-50% -50%;pointer-events:none}
+.lightField{width:min(90%,64rem);aspect-ratio:1.05;background:radial-gradient(ellipse at 48% 43%,var(--wash),transparent 66%),radial-gradient(ellipse at 61% 55%,color-mix(in srgb,var(--accent) 7%,transparent),transparent 59%);opacity:.88}
+.contourField{width:min(95%,52rem);height:auto;transform:scale(var(--field-zoom,1));opacity:.6;mask-image:radial-gradient(ellipse,#000 0%,#000 33%,transparent 74%)}
+.groundPlane{top:76%;width:min(60%,32rem);height:7%;background:radial-gradient(ellipse,rgba(0,0,0,.58),transparent 72%);opacity:.8}
+.canvasRoot[data-motion=live] .lightField{animation:fieldBreath 14s ease-in-out infinite alternate}
+@keyframes fieldBreath{from{transform:scale(.96);opacity:.75}to{transform:scale(1.06);opacity:1}}
+.canvasRoot .visual,.canvasRoot[data-mode=espacio][data-composition] .visual,.canvasRoot[data-collection=open] .visual{background:none;border:0}
+.dock{border-top:1px solid var(--rule);border-bottom:0;max-width:none}
+.sceneNav button{font-weight:530}
+.sceneNav button[aria-pressed=true] .indicator{background:transparent;border-bottom:1px solid var(--accent)}
+.sceneNav button[aria-pressed=true] .chapterText{color:var(--accent)}
+.bottomline{opacity:.85}
+.collectionHeading h1{font-weight:580;letter-spacing:-.055em}
+.collectionStage .entryRow{border-bottom-color:var(--rule)}
+@media(min-width:901px){
+.canvasRoot .statement h1{font-size:clamp(3rem,5.4vw,6.6rem);max-width:12ch}
+.canvasRoot[data-mode=materia] .statement h1{font-size:clamp(3rem,5vw,6rem)}
+.canvasRoot[data-mode=espacio][data-composition=immersive] .statement{background:linear-gradient(90deg,var(--ground) 38%,transparent);border-left:0;padding:1.1rem 0}
+.canvasRoot[data-mode=espacio][data-composition=editorial] .statement{padding-left:clamp(1rem,3vw,3rem)}
+.toolRail{max-width:35rem}
+.contourField{width:min(66%,52rem)}
+.lightField{width:min(74%,64rem)}
+.canvasRoot[data-collection=open] .collectionStage{background:linear-gradient(90deg,var(--ground) 65%,transparent)}
+}
+@media(max-width:900px){
+.canvasRoot .statement h1{font-size:clamp(2.5rem,9.2vw,4.6rem)}
+.canvasRoot .visual{min-height:17rem}
+.contourField{width:100%;max-width:38rem}
+.lightField{width:100%}
+.toolRail .materials button{font-size:.78rem}
+}

@@ -47,7 +47,12 @@ export function createRenderer(canvas: HTMLCanvasElement): Renderer | null {
       gl.uniform1f(uniforms.time,frame.time);
       gl.uniform1f(uniforms.form,Math.max(0,Math.min(2,frame.form)));
       const compact=window.matchMedia('(max-width: 900px)').matches;
-      gl.uniform2f(uniforms.camera,compact?.5:Math.max(.25,Math.min(.75,frame.camera)),compact?Math.min(1.05,frame.zoom):Math.max(.85,Math.min(1.4,frame.zoom)));
+      const center=compact ? .5 : Math.max(.25,Math.min(.75,frame.camera));
+      const zoom=compact ? Math.min(1.05,frame.zoom) : Math.max(.85,Math.min(1.4,frame.zoom));
+      gl.uniform2f(uniforms.camera,center,zoom);
+      // The ambient light and projected field use the same camera as the object.
+      canvas.parentElement?.style.setProperty("--stage-camera",(center*100).toFixed(2)+"%");
+      canvas.parentElement?.style.setProperty("--field-zoom",zoom.toFixed(3));
       const optics = opticalProfile(frame.material);
       gl.uniform4f(uniforms.optics,optics.roughness,optics.metallic,optics.iridescence,optics.coat);
       gl.drawArrays(gl.TRIANGLES,0,3);
