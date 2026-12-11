@@ -58,7 +58,7 @@ export async function createGpuField(canvas,onLost) {
           const draw=encoder.beginRenderPass({colorAttachments:[{view:context.getCurrentTexture().createView(),clearValue:{r:0,g:0,b:0,a:0},loadOp:"clear",storeOp:"store"}]});
           draw.setPipeline(render);draw.setBindGroup(0,renderGroup);draw.draw(6,count);draw.end();
           device.queue.submit([encoder.finish()]);
-          last=now;previous=signature;canvas.dataset.fieldReady="true";canvas.dataset.particles=String(count);return true;
+          last=now;previous=signature;canvas.dataset.fieldReady="true";canvas.dataset.particles=String(count);canvas.dataset.fieldMaterial=frame.material.toFixed(3);return true;
         }catch{fail();return false;}
       },
       dispose:cleanup

@@ -10,8 +10,11 @@ try {
   const errors=[];page.on("pageerror",e=>errors.push(e.message));
   // Preserve the GPU buffer only for pixel validation in this test.
   await page.addInitScript(() => { const original=HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext=function(type,options){return original.call(this,type,type==="webgl"?{...options,preserveDrawingBuffer:true}:options);}; });
+  await page.addInitScript(()=>Object.defineProperty(navigator,"gpu",{value:undefined,configurable:true}));
   await page.goto(process.env.LAB_URL || "http://127.0.0.1:3000",{waitUntil:"domcontentloaded",timeout:30000});
   await page.locator("canvas[data-ready=true]").waitFor({state:"visible",timeout:20000});
+  assert.equal(await page.locator("[data-field-ready]").getAttribute("data-field-ready"),"false");
+  console.log("PASS: alternativa sin WebGPU");
   await page.screenshot({path:"lab-captures/01-forma.png",fullPage:true});
   await page.getByRole("button",{name:/02 Materia/}).click();
   const originalCanvas=await page.locator("[data-main-canvas]").elementHandle();
@@ -103,3 +106,24 @@ try {
   console.log("PASS: composición, contenido, reflow y sin excepciones JS");
   await page.close();
 } finally {await browser.close();}
+
+const gpuBrowser=await chromium.launch({headless:true,args:["--no-sandbox","--enable-unsafe-webgpu","--enable-unsafe-swiftshader","--use-angle=swiftshader","--enable-features=Vulkan"]});
+try{
+ const page=await gpuBrowser.newPage({viewport:{width:1280,height:800},reducedMotion:"reduce"});
+ const errors=[];page.on("pageerror",e=>errors.push(e.message));
+ await page.goto(process.env.LAB_URL || "http://127.0.0.1:3000",{waitUntil:"domcontentloaded"});
+ const supported=await page.evaluate(async()=>{try{return !!(await navigator.gpu?.requestAdapter({powerPreference:"low-power"}));}catch{return false;}});
+ if(!supported){console.log("SKIP: runner sin adaptador WebGPU; alternativa WebGL comprobada");}
+ else{
+  await page.locator('[data-field-ready=true]').waitFor({state:"visible",timeout:30000});
+  assert.equal(await page.locator('[data-field-ready=true]').getAttribute("data-particles"),"4096");
+  await page.screenshot({path:"lab-captures/05-webgpu.png",fullPage:true});
+  await page.getByRole("button",{name:/02 Materia/}).click();
+  await page.getByRole("button",{name:"Perla",exact:true}).click();
+  await page.waitForFunction(()=>document.querySelector('[data-field-ready=true]')?.getAttribute('data-field-material')==='2.000');
+  await page.setViewportSize({width:390,height:780});
+  await page.waitForFunction(()=>document.querySelector('[data-field-ready=true]')?.getAttribute('data-particles')==='1536');
+  assert.deepEqual(errors,[]);
+  console.log("PASS: WebGPU compute/render, cambio de material y presupuesto móvil");
+ }
+}finally{await gpuBrowser.close();}
