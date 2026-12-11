@@ -25,11 +25,11 @@ export async function createGpuField(canvas,onLost) {
     const usage=Reflect.get(globalThis,"GPUBufferUsage");
     particles=device.createBuffer({size:particleCapacity*16,usage:usage.STORAGE});
     uniform=device.createBuffer({size:48,usage:usage.UNIFORM|usage.COPY_DST});
-    const module=device.createShaderModule({code:fieldShader});
-    const info=await module.getCompilationInfo();
+    const shaderModule=device.createShaderModule({code:fieldShader});
+    const info=await shaderModule.getCompilationInfo();
     if(info.messages.some(m=>m.type==="error")){cleanup();return null;}
-    const compute=await device.createComputePipelineAsync({layout:"auto",compute:{module,entryPoint:"update"}});
-    const render=await device.createRenderPipelineAsync({layout:"auto",vertex:{module,entryPoint:"vertex"},fragment:{module,entryPoint:"fragment",targets:[{format,blend:{color:{srcFactor:"one",dstFactor:"one-minus-src-alpha"},alpha:{srcFactor:"one",dstFactor:"one-minus-src-alpha"}}}]},primitive:{topology:"triangle-list"}});
+    const compute=await device.createComputePipelineAsync({layout:"auto",compute:{module:shaderModule,entryPoint:"update"}});
+    const render=await device.createRenderPipelineAsync({layout:"auto",vertex:{module:shaderModule,entryPoint:"vertex"},fragment:{module:shaderModule,entryPoint:"fragment",targets:[{format,blend:{color:{srcFactor:"one",dstFactor:"one-minus-src-alpha"},alpha:{srcFactor:"one",dstFactor:"one-minus-src-alpha"}}}]},primitive:{topology:"triangle-list"}});
     const computeGroup=device.createBindGroup({layout:compute.getBindGroupLayout(0),entries:[{binding:0,resource:{buffer:uniform}},{binding:1,resource:{buffer:particles}}]});
     const renderGroup=device.createBindGroup({layout:render.getBindGroupLayout(0),entries:[{binding:0,resource:{buffer:uniform}},{binding:2,resource:{buffer:particles}}]});
     let last=-Infinity, previous="", w=0,h=0;
