@@ -14,7 +14,8 @@ Investigación independiente donde arte, ciencia, diseño, tecnología e ingenie
 
 | Ruta | Experiencia |
 | --- | --- |
-| / | Portada e índice de experimentos |
+| / | Lienzo 001: forma, materia y espacio |
+| /archivo/indice | Índice anterior de experimentos |
 | /laboratorio | Pliegue. Compara color por fibra y luz rasante sobre la misma geometría |
 | /laboratorio/contrapeso | Contrapeso. Desplaza el énfasis de una frase con tipografía variable |
 | /laboratorio/estudio | Estudio 01: geometría, SVG y Canvas 2D |
@@ -35,3 +36,5 @@ corepack pnpm dev
 ```
 
 En Rex, si se usa localmente, separar Desarrollo y Calidad. Comprobar recorrido, teclado, tacto, reflow y movimiento reducido. La ruta /contacto es heredada y no tiene servicio de envío activo; no usarla para captar datos reales.
+
+Dirección vigente: [Lienzo vivo v2.0](docs/LIVING-CANVAS.md). Los estudios técnicos se conservan como espacios secundarios.

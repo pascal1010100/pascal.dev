@@ -10,8 +10,8 @@ import styles from "./lab.module.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
-  title: "Pascal.dev — Laboratorio de diseño",
-  description: "Experimentos interactivos de diseño, código creativo e ingeniería de experiencias en la web.",
+  title: "Pascal.dev — Lienzo digital vivo",
+  description: "Laboratorio de aplicaciones inmersivas, arte computacional e ingeniería de experiencias.",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
@@ -24,14 +24,14 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             <header className={styles.masthead}>
               <Link href="/" className={styles.wordmark} aria-label="Pascal.dev, inicio">Pascal<span>.dev</span></Link>
               <nav aria-label="Navegación principal">
-                <Link href="/#experimentos">Experimentos</Link>
+                <Link href="/">Lienzo</Link>
                 <Link href="/archivo">Archivo</Link>
               </nav>
             </header>
             <main id="content" className="flex-grow" tabIndex={-1}>{children}</main>
             <footer className={styles.footer}>
               <Link href="/">Laboratorio Pascal.dev</Link>
-              <Link href="/#experimentos">Ver experimentos</Link>
+              <Link href="/archivo/indice">Investigaciones</Link>
             </footer>
           </div>
         </ThemeProvider>

@@ -6,9 +6,9 @@
 
 web
 
-## Propósito y visión
+## Propósito y visión — dirección v2.0
 
-Un espacio independiente de investigación, aprendizaje y desarrollo creativo de Pascal.dev. Convergen arte, ciencia, diseño, tecnología e ingeniería para comprender cómo las experiencias digitales transforman la percepción, la comprensión y la interacción humana.
+Una aplicación inmersiva y un lienzo digital vivo de Pascal.dev. La propia aplicación es el experimento: arte, composición, navegación, materialidad, interacción y funcionalidad evolucionan juntas. Investigamos cómo las aplicaciones pueden tener una expresión artística propia y adaptarse a distintas necesidades sin perder claridad.
 
 Convertir curiosidad en conocimiento, conocimiento en creación y creación en capacidades propias. El laboratorio explora lo que todavía podemos llegar a hacer; el portafolio profesional, en otro repositorio, demuestra lo que sabemos hacer.
 
@@ -28,6 +28,8 @@ Aspirar a un estudio independiente de investigación y desarrollo digital: excel
 
 ## Arquitectura de producto
 
+El lienzo es la experiencia principal. Los estudios, explicaciones y recursos técnicos existentes son espacios secundarios para apoyar creación y transferencia, no el protagonista. La arquitectura es modular, no un motor universal construido de antemano.
+
 Cuatro espacios complementarios, como dirección acordada; el primer playground se encuentra en /laboratorio/estudio, sin implementar aún cuatro secciones completas:
 
 - Experiencias: obras curadas con intención y lenguaje visual propios.
@@ -39,10 +41,14 @@ Una investigación puede generar varios resultados relacionados; no duplicar el 
 
 ## Alcance actual
 
-Se conserva la portada, Pliegue, Contrapeso y el archivo editorial. Los experimentos comparten acceso, documentación y continuidad, pero no una estética obligatoria. El blog y las estrategias son material heredado; cifras promocionales y resultados requieren evidencia antes de reutilizarse. No presentar ejemplos ficticios como resultados reales.
+La nueva portada es Lienzo 001. La portada anterior se conserva en /archivo/indice; Pliegue, Contrapeso, Estudio 01 y el archivo editorial siguen accesibles. Los experimentos comparten acceso, documentación y continuidad, pero no una estética obligatoria. El blog y las estrategias son material heredado; cifras promocionales y resultados requieren evidencia antes de reutilizarse. No presentar ejemplos ficticios como resultados reales.
 
 El desarrollo puede realizarse en la nube con GitHub, CI y previews de Vercel; el entorno local es opcional. No fusionar ni publicar en producción sin autorización explícita.
 
 ## Éxito y evolución
 
 La etapa actual es experimentación con transición a investigación sistemática. Se progresa por evidencia y no por fechas, cantidad de piezas o herramientas instaladas. Ver [modelo de investigación y madurez](docs/RESEARCH-MODEL.md) y [contrato de experimentos](docs/EXPERIMENT-CONTRACT.md).
+
+## Dirección activa
+
+[Dirección v2.0 — Lienzo vivo](docs/LIVING-CANVAS.md). La primera iteración es exploratoria; no sustituye la revisión humana de arte, utilidad y funcionamiento.

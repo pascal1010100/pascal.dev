@@ -45,3 +45,7 @@ Definir intención, alcance, estados y criterio de éxito; elegir el mecanismo m
 ## Estudio 01
 
 Playground independiente en /laboratorio/estudio: dos vistas equivalentes, parámetros compartidos, estética técnica contenida en verde oscuro y explicación del mecanismo. La obra original conserva su dirección. Protocolo: [01 — Pliegue](docs/research/01-PLIEGUE.md).
+
+## Dirección activa v2.0
+
+El lienzo vivo sustituye la portada como experiencia central. Una misma forma atraviesa tres estados que cambian material, contexto y distribución funcional. La identidad cromática es contextual; los controles se integran en la composición. El índice anterior queda en el archivo. Ver [dirección y protocolo](docs/LIVING-CANVAS.md). Esta decisión prevalece sobre las descripciones históricas de la portada.
