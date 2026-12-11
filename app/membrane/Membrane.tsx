@@ -16,7 +16,8 @@ export default function Membrane(){
  useEffect(()=>{target.current={...target.current,finish,tension};invalidate.current();},[finish,tension]);
  useEffect(()=>{motion.current=!paused&&!reduced;invalidate.current();},[paused,reduced]);
  useEffect(()=>{
- const el=host.current;if(!el)return;
+ if(!host.current)return;
+ const el:HTMLDivElement=host.current;
  let active=true,raf=0,previous=0,visible=true,engine:Awaited<ReturnType<typeof import("./renderer")["createMembrane"]>>|null=null;
  let canvas:HTMLCanvasElement|null=null;
  const mq=window.matchMedia("(prefers-reduced-motion: reduce)");

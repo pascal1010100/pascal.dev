@@ -34,7 +34,7 @@ export async function createMembrane(canvas,forceWebGL=false){
  const indices=[];
  for(let i=0;i<segments;i++)for(let j=0;j<sides;j++){
  const a=i*(sides+1)+j,b=a+sides+1;
- indices.push(a,a+1,b,b,a+1,b+1);
+ indices.push(a,b,a+1,b,b+1,a+1);
  }
  geometry.setIndex(indices);geometry.setAttribute("position",new THREE.BufferAttribute(vertices,3));
  function shape(t){
