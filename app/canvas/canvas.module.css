@@ -208,3 +208,43 @@
 .chapterText small{display:none}
 .sceneNav button{justify-content:center;padding:.5rem .2rem;gap:.35rem}
 }
+
+/* 008 — functional content inside the spatial stage */
+.collectionStage{position:relative;z-index:3;min-width:0;align-self:center;display:grid;gap:.85rem;padding:1rem 0;max-width:34rem}
+.collectionHeading{display:flex;justify-content:space-between;align-items:flex-start;gap:.75rem}
+.collectionHeading h1{font-size:clamp(2rem,4vw,4.3rem);font-weight:650;letter-spacing:-.065em;line-height:.96;margin-top:.55rem;max-width:12ch}
+.collectionClose{width:44px;height:44px;flex-shrink:0;display:grid;place-items:center;border:1px solid var(--rule);color:var(--muted)}
+.collectionIntro,.collectionEmpty{font-size:.82rem;line-height:1.5;color:var(--muted)}
+.entryList{display:grid;gap:.7rem;max-height:17rem;overflow-y:auto;padding-right:.25rem}
+.entryList h2{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between;border-bottom:1px solid var(--rule);padding:.4rem 0}
+.entryRow{display:flex;align-items:center;border-bottom:1px solid var(--rule);min-width:0}
+.entryButton{display:flex;align-items:center;gap:.65rem;flex:1;min-width:0;text-align:left;min-height:52px;padding:.45rem .5rem;transition:background .3s,color .3s}
+.entryButton[aria-pressed=true]{background:var(--surface);color:var(--accent)}
+.entryButton:hover{background:var(--surface)}
+.entryNumber{font-size:.65rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.entrySwatch{width:8px;height:25px;border-radius:8px;flex-shrink:0}
+.entryCopy{flex:1;min-width:0;overflow-wrap:anywhere}
+.entryCopy strong,.entryCopy small{display:block}.entryCopy strong{font-size:.95rem;font-weight:600}.entryCopy small{font-size:.7rem;color:var(--muted)}
+.collectionAction{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:.6rem}
+.collectionAction>span{font-size:.72rem;color:var(--muted)}
+.collectionAction button{padding-inline:.8rem}
+.collectionSave{display:grid;gap:.3rem}.collectionSave label{font-size:.72rem;color:var(--muted)}
+.collectionSave>div{display:flex;gap:.35rem}
+.collectionSave input{min-width:0;flex:1;background:var(--surface);border:1px solid var(--rule);padding:.6rem;color:var(--ink);font-size:.8rem;min-height:44px}
+.collectionSave button{min-width:44px;min-height:44px;display:grid;place-items:center;border:1px solid var(--rule);color:var(--accent)}
+.collectionSave button:disabled{opacity:.45}
+.collectionExport{display:flex;gap:.45rem;align-items:center;color:var(--accent);font-size:.75rem;min-height:44px;justify-self:start}
+.collectionStatus{font-size:.75rem;color:var(--muted);min-height:1em}
+.collectionEmpty{padding:.5rem}
+@media(min-width:901px){
+.canvasRoot[data-collection=open] .workspace{grid-template-columns:minmax(0,.46fr) minmax(0,.54fr)}
+.canvasRoot[data-collection=open] .collectionStage{grid-column:1;grid-row:1;padding-right:clamp(1rem,3vw,2.4rem);background:linear-gradient(90deg,var(--ground) 65%,transparent)}
+.canvasRoot[data-collection=open] .visual{background:radial-gradient(ellipse at 74% 50%,var(--wash),transparent 58%);cursor:default}
+.canvasRoot[data-collection=open] .halo,.canvasRoot[data-collection=open] .orbit{left:74%}
+.canvasRoot[data-collection=open] .fallback{inset:0 0 0 42%;width:58%}
+}
+@media(max-width:900px){
+.collectionStage{max-width:none;grid-column:1;grid-row:auto}
+.entryList{max-height:15rem}
+.canvasRoot[data-collection=open] .visual{grid-column:1;grid-row:auto}
+}

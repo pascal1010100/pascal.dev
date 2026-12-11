@@ -50,12 +50,35 @@ try {
   await page.getByLabel("Título").fill("Una aplicación viva");
   await page.getByRole("button",{name:"Ver composición"}).click();
   await page.getByRole("heading",{name:"Una aplicación viva"}).waitFor();
+  await page.getByRole("button",{name:/Atlas/}).click();
+  await page.getByRole("heading",{name:"Atlas de experiencias."}).waitFor();
+  await page.getByRole("button",{name:/Señal/}).click();
+  assert.equal(await page.locator("[data-living-canvas]").getAttribute("data-form"),"core");
+  assert.equal(await originalCanvas.evaluate(c=>c===document.querySelector("canvas")),true);
+  await page.getByRole("button",{name:"Cerrar atlas"}).click();
+  await page.getByRole("heading",{name:"Una aplicación viva"}).waitFor();
+  assert.equal(await page.locator("[data-living-canvas]").getAttribute("data-form"),"ribbon");
+  await page.getByRole("button",{name:/Atlas/}).click();
+  await page.getByLabel("Guardar la composición actual").fill("Mi composición");
+  await page.getByRole("button",{name:"Guardar estado actual"}).click();
+  await page.getByRole("button",{name:/Mi composición/}).waitFor();
+  await page.getByRole("button",{name:/Señal/}).click();
+  await page.getByRole("button",{name:"Aplicar composición"}).click();
+  await page.getByRole("heading",{name:"Todo comienza con un pulso."}).waitFor();
+  await page.reload({waitUntil:"domcontentloaded"});
+  await page.getByRole("button",{name:/Atlas/}).click();
+  await page.getByRole("button",{name:/Mi composición/}).click();
+  await page.getByRole("button",{name:"Aplicar composición"}).click();
+  await page.getByRole("heading",{name:"Una aplicación viva"}).waitFor();
+  await page.getByRole("button",{name:/Atlas/}).click();
+  console.log("PASS: atlas, vista previa reversible, aplicación y persistencia");
   for(const width of [390,320]){
     await page.setViewportSize({width,height:780});
     await page.waitForTimeout(150);
     const dimensions=await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth}));
     assert.ok(dimensions.scroll<=dimensions.width+1,JSON.stringify(dimensions));
   }
+  await page.getByRole("button",{name:"Cerrar atlas"}).click();
   assert.deepEqual(errors,[]);
   console.log("PASS: composición, contenido, reflow y sin excepciones JS");
   await page.close();

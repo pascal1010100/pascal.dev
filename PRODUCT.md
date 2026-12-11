@@ -38,3 +38,7 @@ Metamorfosis de campos implícitos con forma, materia y espacio independientes d
 ## Dirección 007
 
 Capítulos de una escena de tamaño completo, cámara contextual y navegación con historial. [Investigación](docs/research/07-ARQUITECTURA-ESPACIAL.md).
+
+## Dirección 008
+
+Atlas espacial: previsualizar y aplicar composiciones sin perder el borrador; creaciones personales integradas en la escena. [Investigación](docs/research/08-ATLAS.md).

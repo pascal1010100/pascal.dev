@@ -30,3 +30,7 @@ El lienzo permite pasar de Pliegue a Núcleo y Membrana con movimiento físico y
 ## Arquitectura espacial 007
 
 La escena ocupa el espacio de trabajo; la cámara reencuadra con la función. Capítulos navegables con historial y acceso directo. En móvil se conserva flujo natural y escena centrada. [Protocolo](docs/research/07-ARQUITECTURA-ESPACIAL.md).
+
+## Atlas 008
+
+La colección habita el escenario, reemplaza el modal de variaciones y mantiene un único canvas. Vista previa reversible y composición aplicada son estados distintos. [Protocolo](docs/research/08-ATLAS.md).
