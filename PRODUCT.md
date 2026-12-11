@@ -62,3 +62,7 @@ Recuperar la aplicación espacial completa como portada. Un único motor óptico
 ## 013
 
 Priorizar percepción, continuidad y fluidez sobre incorporación de nuevas tecnologías.
+
+## 014 — Origen
+
+013 rechazada como dirección artística. Recuperar sombreado original 001, escena centrada, contenido y herramientas periféricos. Conservar las investigaciones anteriores. La aprobación artística requiere revisión humana.
