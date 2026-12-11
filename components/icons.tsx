@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { LucideProps, icons as lucideIcons, LucideIcon } from 'lucide-react';
+import { LucideProps, icons as lucideIcons } from 'lucide-react';
 
 // Re-export all Lucide icons
 export * from 'lucide-react';

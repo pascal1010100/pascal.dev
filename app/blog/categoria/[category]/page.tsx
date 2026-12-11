@@ -1,6 +1,6 @@
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { blogPosts } from '@/data/blog';
+import { getAllBlogPosts } from '@/lib/mdx';
 import { BlogCard } from '@/components/blog/BlogCard';
 import { Pagination } from '@/components/blog/Pagination';
 
@@ -25,7 +25,7 @@ export default async function CategoryPage({ params, searchParams }: Props) {
   const currentPage = parseInt(page as string, 10) || 1;
   const decodedCategory = decodeURIComponent(category);
   
-  const postsInCategory = blogPosts.filter(
+  const postsInCategory = getAllBlogPosts().filter(
     (post) => post.category.toLowerCase() === decodedCategory.toLowerCase()
   );
 
@@ -73,7 +73,7 @@ export default async function CategoryPage({ params, searchParams }: Props) {
 
 export async function generateStaticParams() {
   const categories = Array.from(
-    new Set(blogPosts.map((post) => post.category.toLowerCase()))
+    new Set(getAllBlogPosts().map((post) => post.category.toLowerCase()))
   );
   
   return categories.map((category) => ({

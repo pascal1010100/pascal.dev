@@ -1,7 +1,9 @@
-import { blogPosts } from '@/data/blog';
+import { getAllBlogPosts } from '@/lib/mdx';
 import { BASE_URL } from '@/lib/constants';
 
 export async function GET() {
+  const blogPosts = getAllBlogPosts();
+
   const rss = `<?xml version="1.0" encoding="UTF-8" ?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
@@ -13,7 +15,7 @@ export async function GET() {
     <atom:link href="${BASE_URL}/blog/rss.xml" rel="self" type="application/rss+xml" />
     
     ${blogPosts
-      .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
+      .sort((a: any, b: any) => new Date(b.date).getTime() - new Date(a.date).getTime())
       .map(
         (post) => `
       <item>
@@ -24,8 +26,8 @@ export async function GET() {
         <guid>${BASE_URL}/blog/${post.slug}</guid>
         <category>${escapeXml(post.category)}</category>
         ${(post.tags || [])
-          .map((tag) => `<category>${escapeXml(tag)}</category>`)
-          .join('\n          ')}
+            .map((tag) => `<category>${escapeXml(tag)}</category>`)
+            .join('\n          ')}
       </item>
     `
       )

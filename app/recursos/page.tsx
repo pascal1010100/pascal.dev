@@ -20,15 +20,64 @@ interface Resource {
 const resources: Resource[] = [
   {
     id: '1',
-    title: 'Recurso de Ejemplo',
-    description: 'Descripción del recurso de ejemplo',
-    url: '#',
+    title: 'Visual Studio Code',
+    description: 'El editor de código más popular para desarrollo web, con miles de extensiones.',
+    url: 'https://code.visualstudio.com/',
     category: 'herramientas',
-    tags: ['frontend', 'productividad'],
+    tags: ['editor', 'microsoft', 'gratis'],
     featured: true,
     createdAt: '2023-01-01'
   },
-  // Agrega más recursos aquí
+  {
+    id: '2',
+    title: 'Tailwind CSS',
+    description: 'Framework de CSS utilitario para construir interfaces modernas rápidamente.',
+    url: 'https://tailwindcss.com/',
+    category: 'librerias',
+    tags: ['css', 'frontend', 'ui'],
+    featured: true,
+    createdAt: '2023-01-02'
+  },
+  {
+    id: '3',
+    title: 'Next.js Documentation',
+    description: 'Documentación oficial del framework de React para producción.',
+    url: 'https://nextjs.org/docs',
+    category: 'tutoriales',
+    tags: ['react', 'nextjs', 'fullstack'],
+    featured: false,
+    createdAt: '2023-01-03'
+  },
+  {
+    id: '4',
+    title: 'Lucide Icons',
+    description: 'Hermosa librería de iconos vectoriales open source para tus proyectos.',
+    url: 'https://lucide.dev/',
+    category: 'plantillas', // Usando 'plantillas' como categoría visual para assets
+    tags: ['iconos', 'svg', 'diseño'],
+    featured: false,
+    createdAt: '2023-01-04'
+  },
+  {
+    id: '5',
+    title: 'Guía de Arquitectura React',
+    description: 'Best practices y patrones para escalar aplicaciones React.',
+    url: 'https://react.dev/learn',
+    category: 'guias',
+    tags: ['react', 'arquitectura', 'senior'],
+    featured: true,
+    createdAt: '2023-01-05'
+  },
+  {
+    id: '6',
+    title: 'Framer Motion',
+    description: 'Librería de animaciones lista para producción para React.',
+    url: 'https://www.framer.com/motion/',
+    category: 'librerias',
+    tags: ['animaciòn', 'react', 'ux'],
+    featured: true,
+    createdAt: '2023-01-06'
+  }
 ];
 
 export const metadata: Metadata = {
@@ -60,7 +109,7 @@ function RecursosSkeleton() {
         <div className="h-12 bg-muted rounded-lg w-3/4 mx-auto mb-4 animate-pulse"></div>
         <div className="h-6 bg-muted rounded w-1/2 mx-auto"></div>
       </div>
-      
+
       {/* Search and Filters Skeleton */}
       <div className="mb-8 space-y-4">
         <div className="h-12 bg-muted rounded-lg w-full animate-pulse"></div>

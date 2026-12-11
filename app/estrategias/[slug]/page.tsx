@@ -1,5 +1,4 @@
 import { notFound } from "next/navigation";
-import { estrategias } from "@/data/estrategias";
 import Image from "next/image";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -9,6 +8,9 @@ import { Share2, Clock, BookOpen, ArrowRight, MessageSquare, Tag, Zap, CheckCirc
 import Link from "next/link";
 import { format } from "date-fns";
 import { es } from "date-fns/locale";
+import { getStrategyBySlug, getAllStrategies } from "@/lib/mdx";
+import { MDXRemote } from "next-mdx-remote/rsc";
+import MdxComponents from "@/components/MdxComponents";
 
 // Mapeo de categorías a colores
 const categoryColors: Record<string, string> = {
@@ -98,22 +100,19 @@ interface Params {
   slug: string;
 }
 
+import { JsonLd } from "@/components/seo/JsonLd";
+import { ReadingProgress } from "@/components/ui/reading-progress";
+
 export default async function Page({ params }: { params: Promise<Params> }) {
   const { slug } = await params;
-  const estrategia = estrategias.find((item) => item.slug === slug);
+  const estrategia = getStrategyBySlug(slug);
 
   if (!estrategia) return notFound();
 
-  const sections = [
-    { id: 'introduccion', title: 'Introducción' },
-    { id: 'caracteristicas', title: 'Características Clave' },
-    { id: 'herramientas', title: 'Herramientas Recomendadas' },
-    { id: 'ingresos', title: 'Potencial de Ingresos' },
-    { id: 'implementacion', title: 'Cómo Empezar' },
-  ];
+  const allStrategies = getAllStrategies();
 
   // Generar recursos relacionados basados en la categoría
-  const relatedResources = estrategias
+  const relatedResources = allStrategies
     .filter(e => e.slug !== slug && e.category === estrategia.category)
     .slice(0, 2)
     .map(e => ({
@@ -122,8 +121,18 @@ export default async function Page({ params }: { params: Promise<Params> }) {
       href: `/estrategias/${e.slug}`
     }));
 
+  const sections = [
+    { id: 'introduccion', title: 'Contenido Principal' },
+    ...(estrategia.features && estrategia.features.length > 0 ? [{ id: 'caracteristicas', title: 'Características Clave' }] : []),
+    ...(estrategia.automationTools && estrategia.automationTools.length > 0 ? [{ id: 'herramientas', title: 'Herramientas Recomendadas' }] : []),
+    ...(estrategia.revenuePotential ? [{ id: 'ingresos', title: 'Potencial de Ingresos' }] : []),
+    { id: 'implementacion', title: 'Cómo Empezar' },
+  ];
+
   return (
     <div className="min-h-screen bg-background">
+      <JsonLd post={estrategia} url={`https://pascal.dev/estrategias/${slug}`} />
+      <ReadingProgress />
       {/* Hero Section */}
       <section className="relative pt-24 pb-16 px-4 sm:px-6 bg-gradient-to-b from-primary/5 to-background">
         <div className="max-w-5xl mx-auto">
@@ -191,17 +200,7 @@ export default async function Page({ params }: { params: Promise<Params> }) {
             <div className="prose prose-lg dark:prose-invert max-w-none">
               {/* Introducción */}
               <section id="introduccion" className="scroll-mt-24">
-                <h2 className="text-3xl font-bold mt-12 mb-6 pb-2 border-b border-border/30">
-                  {estrategia.title}
-                </h2>
-                <p className="text-lg leading-relaxed">
-                  {estrategia.description}
-                </p>
-                {estrategia.content && (
-                  <p className="text-lg leading-relaxed mt-4">
-                    {estrategia.content}
-                  </p>
-                )}
+                <MDXRemote source={estrategia.content} components={MdxComponents} />
               </section>
 
               {/* Características clave */}
@@ -425,7 +424,7 @@ export default async function Page({ params }: { params: Promise<Params> }) {
                   Conclusión
                 </h2>
                 <p className="text-lg leading-relaxed">
-                  La automatización de blogs con IA ya no es una opción, sino una necesidad para mantenerse competitivo en el mundo digital. 
+                  La automatización de blogs con IA ya no es una opción, sino una necesidad para mantenerse competitivo en el mundo digital.
                   Al implementar las estrategias y herramientas mencionadas, podrás escalar tu presencia en línea, ahorrar tiempo valioso y enfocarte en lo que realmente importa: hacer crecer tu negocio.
                 </p>
               </section>
@@ -566,7 +565,7 @@ export default async function Page({ params }: { params: Promise<Params> }) {
         <div className="max-w-7xl mx-auto">
           <h2 className="text-2xl font-bold mb-8 text-center">Artículos Relacionados</h2>
           <div className="grid md:grid-cols-3 gap-6">
-            {estrategias
+            {allStrategies
               .filter((item) => item.slug !== slug)
               .slice(0, 3)
               .map((item) => (

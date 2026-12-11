@@ -18,9 +18,8 @@ const config: Config = {
     },
     extend: {
       fontFamily: {
-        sans: ['var(--font-sans)', ...fontFamily.sans],
-        display: ['var(--font-display)', ...fontFamily.sans],
-        mono: ['var(--font-mono)', ...fontFamily.mono],
+        sans: ['var(--font-geist-sans)', ...fontFamily.sans],
+        mono: ['var(--font-geist-mono)', ...fontFamily.mono],
       },
       colors: {
         border: 'hsl(var(--border))',
@@ -81,6 +80,33 @@ const config: Config = {
         md: 'calc(var(--radius) - 2px)',
         sm: 'calc(var(--radius) - 4px)',
       },
+
+      animation: {
+        'accordion-down': 'accordion-down 0.2s ease-out',
+        'accordion-up': 'accordion-up 0.2s ease-out',
+        'fade-in': 'fade-in 0.3s ease-out',
+        'fade-up': 'fade-up 0.3s ease-out',
+        'fade-down': 'fade-down 0.3s ease-out',
+        'fade-left': 'fade-left 0.3s ease-out',
+        'fade-right': 'fade-right 0.3s ease-out',
+        'pulse-slow': 'pulse-slow 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+        'border-spin': 'border-spin 3s linear infinite',
+      },
+      boxShadow: {
+        'glow': '0 0 15px rgba(59, 130, 246, 0.5)',
+        'glow-sm': '0 0 10px rgba(59, 130, 246, 0.3)',
+        'glow-lg': '0 0 25px rgba(59, 130, 246, 0.7)',
+        'inner-glow': 'inset 0 0 10px rgba(59, 130, 246, 0.3)',
+        'neon': '0 0 5px #fff, 0 0 10px #fff, 0 0 15px #3b82f6, 0 0 20px #3b82f6',
+      },
+      transitionProperty: {
+        'height': 'height',
+        'spacing': 'margin, padding',
+        'opacity': 'opacity',
+        'transform': 'transform',
+        'colors': 'color, background-color, border-color, text-decoration-color, fill, stroke',
+        'all': 'all',
+      },
       keyframes: {
         'accordion-down': {
           from: { height: '0' },
@@ -114,34 +140,14 @@ const config: Config = {
           '0%, 100%': { opacity: '1' },
           '50%': { opacity: '0.5' },
         },
-      },
-      animation: {
-        'accordion-down': 'accordion-down 0.2s ease-out',
-        'accordion-up': 'accordion-up 0.2s ease-out',
-        'fade-in': 'fade-in 0.3s ease-out',
-        'fade-up': 'fade-up 0.3s ease-out',
-        'fade-down': 'fade-down 0.3s ease-out',
-        'fade-left': 'fade-left 0.3s ease-out',
-        'fade-right': 'fade-right 0.3s ease-out',
-        'pulse-slow': 'pulse-slow 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-      },
-      boxShadow: {
-        'glow': '0 0 15px rgba(59, 130, 246, 0.5)',
-        'glow-sm': '0 0 10px rgba(59, 130, 246, 0.3)',
-        'glow-lg': '0 0 25px rgba(59, 130, 246, 0.7)',
-        'inner-glow': 'inset 0 0 10px rgba(59, 130, 246, 0.3)',
-        'neon': '0 0 5px #fff, 0 0 10px #fff, 0 0 15px #3b82f6, 0 0 20px #3b82f6',
-      },
-      transitionProperty: {
-        'height': 'height',
-        'spacing': 'margin, padding',
-        'opacity': 'opacity',
-        'transform': 'transform',
-        'colors': 'color, background-color, border-color, text-decoration-color, fill, stroke',
-        'all': 'all',
+        'border-spin': {
+          '0%': { backgroundPosition: '0% 50%' },
+          '100%': { backgroundPosition: '100% 50%' },
+        },
       },
     },
   },
+
   plugins: [require('tailwindcss-animate')],
 };
 

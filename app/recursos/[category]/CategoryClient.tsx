@@ -23,7 +23,6 @@ interface CategoryClientProps {
 export default function CategoryClient({
   params,
   searchParams,
-  category: categoryData,
   allTags,
   paginatedResources,
   totalPages,

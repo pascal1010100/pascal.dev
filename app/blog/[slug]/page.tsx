@@ -2,10 +2,13 @@ import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
-import { blogPosts } from "@/data/blog";
+import { getBlogPostBySlug, getAllBlogPosts } from "@/lib/mdx";
 import { CategoryBadge } from "@/components/blog/CategoryBadge";
 import { TagBadge } from "@/components/blog/TagBadge";
 import { Prose } from "@/components/blog/Prose";
+import { MDXRemote } from "next-mdx-remote/rsc";
+import MdxComponents from "@/components/MdxComponents";
+import { JsonLd } from "@/components/seo/JsonLd";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -13,7 +16,7 @@ type Props = {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const post = blogPosts.find((p) => p.slug === slug);
+  const post = getBlogPostBySlug(slug);
 
   if (!post) {
     return {
@@ -29,7 +32,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description: post.description,
       type: 'article',
       publishedTime: post.date,
-      authors: [post.author.name],
+      authors: [post.author],
       images: [
         {
           url: post.image,
@@ -50,16 +53,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function BlogPostPage({ params }: Props) {
   const { slug } = await params;
-  const post = blogPosts.find((p) => p.slug === slug);
+  const post = getBlogPostBySlug(slug);
 
   if (!post) return notFound();
 
-  const relatedPosts = blogPosts
+  const allPosts = getAllBlogPosts();
+  const relatedPosts = allPosts
     .filter((p) => p.slug !== slug && p.category === post.category)
     .slice(0, 2);
 
   return (
     <main className="bg-background text-foreground">
+      <JsonLd post={post} url={`https://pascal.dev/blog/${slug}`} />
       <article className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
         {/* Encabezado */}
         <header className="space-y-6">
@@ -89,15 +94,15 @@ export default async function BlogPostPage({ params }: Props) {
             <div className="flex items-center space-x-2">
               <span className="h-10 w-10 overflow-hidden rounded-full bg-gray-800">
                 <Image
-                  src={post.author.avatar}
-                  alt={post.author.name}
+                  src={post.authorAvatar || "/images/team/pascal.jpg"}
+                  alt={post.author}
                   width={40}
                   height={40}
                   className="h-full w-full object-cover"
                 />
               </span>
               <div>
-                <p className="text-sm font-medium">{post.author.name}</p>
+                <p className="text-sm font-medium">{post.author}</p>
                 <p className="text-xs text-muted-foreground">
                   {post.readTime} de lectura
                 </p>
@@ -120,7 +125,7 @@ export default async function BlogPostPage({ params }: Props) {
 
         {/* Contenido */}
         <Prose className="my-12">
-          <div dangerouslySetInnerHTML={{ __html: post.content }} />
+          <MDXRemote source={post.content} components={MdxComponents} />
         </Prose>
 
         {/* Etiquetas */}
@@ -189,7 +194,8 @@ export default async function BlogPostPage({ params }: Props) {
 }
 
 export async function generateStaticParams() {
-  return blogPosts.map((post) => ({
+  const posts = getAllBlogPosts();
+  return posts.map((post) => ({
     slug: post.slug,
   }));
 }

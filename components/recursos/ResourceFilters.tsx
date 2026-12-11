@@ -30,7 +30,7 @@ export function ResourceFilters({
   const searchParams = useSearchParams();
   
   const [searchQuery, setSearchQuery] = React.useState(initialSearchQuery);
-  const [isSearching, setIsSearching] = React.useState(false);
+  const isSearching = false;
   
   // Actualizar la URL cuando cambian los filtros
   const updateFilters = (updates: { category?: string; q?: string }) => {
@@ -159,7 +159,7 @@ export function ResourceFilters({
             )}
             {searchQuery && (
               <span className="font-medium text-foreground">
-                Búsqueda: "{searchQuery}"
+                Búsqueda: «{searchQuery}»
               </span>
             )}
           </span>

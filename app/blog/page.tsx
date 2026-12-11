@@ -1,6 +1,6 @@
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { blogPosts } from "@/data/blog";
+import { getAllBlogPosts } from "@/lib/mdx";
 import { BlogCard } from "@/components/blog/BlogCard";
 import { Pagination } from "@/components/blog/Pagination";
 
@@ -19,17 +19,19 @@ const POSTS_PER_PAGE = 6;
 export default async function BlogPage({
   searchParams,
 }: {
-  searchParams: { [key: string]: string | string[] | undefined };
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 }) {
-  const page = typeof searchParams.page === 'string' ? parseInt(searchParams.page) || 1 : 1;
-  
+  const resolvedSearchParams = await searchParams;
+  const page = typeof resolvedSearchParams?.page === 'string' ? parseInt(resolvedSearchParams.page) || 1 : 1;
+  const blogPosts = getAllBlogPosts();
+
   if (isNaN(page) || page < 1) {
     return notFound();
   }
 
   const totalPosts = blogPosts.length;
   const totalPages = Math.ceil(totalPosts / POSTS_PER_PAGE);
-  
+
   if (page > totalPages && totalPages > 0) {
     return notFound();
   }
@@ -76,6 +78,7 @@ export default async function BlogPage({
 }
 
 export async function generateStaticParams() {
+  const blogPosts = getAllBlogPosts();
   const totalPages = Math.ceil(blogPosts.length / POSTS_PER_PAGE);
   return Array.from({ length: totalPages }, (_, i) => ({
     page: (i + 1).toString(),

@@ -1,6 +1,6 @@
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { blogPosts } from '@/data/blog';
+import { getAllBlogPosts } from '@/lib/mdx';
 import { BlogCard } from '@/components/blog/BlogCard';
 import { Pagination } from '@/components/blog/Pagination';
 
@@ -25,7 +25,7 @@ export default async function TagPage({ params, searchParams }: Props) {
   const currentPage = parseInt(page as string, 10) || 1;
   const decodedTag = decodeURIComponent(tag);
   
-  const postsWithTag = blogPosts.filter(
+  const postsWithTag = getAllBlogPosts().filter(
     (post) => post.tags?.some((t) => t.toLowerCase() === decodedTag.toLowerCase())
   );
 
@@ -73,7 +73,7 @@ export default async function TagPage({ params, searchParams }: Props) {
 
 export async function generateStaticParams() {
   const tags = Array.from(
-    new Set(blogPosts.flatMap((post) => post.tags || []))
+    new Set(getAllBlogPosts().flatMap((post) => post.tags || []))
   );
   
   return tags.map((tag) => ({

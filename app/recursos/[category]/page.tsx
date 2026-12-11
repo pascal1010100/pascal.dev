@@ -42,17 +42,17 @@ const categories: Record<string, Category> = {
 type CategoryKey = keyof typeof categories;
 
 interface PageProps {
-  params: { category: string };
-  searchParams: { [key: string]: string | string[] | undefined };
+  params: Promise<{ category: string }>;
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 }
 
 // Función para generar metadatos dinámicos
 export async function generateMetadata({
   params,
 }: {
-  params: { category: string };
+  params: Promise<{ category: string }>;
 }): Promise<Metadata> {
-  const category = categories[params.category as CategoryKey];
+  const category = categories[(await params).category as CategoryKey];
   
   if (!category) {
     return {
@@ -112,8 +112,9 @@ function CategorySkeleton() {
 }
 
 // Página de categoría de recursos
-export default function ResourceCategoryPage({ params, searchParams }: PageProps) {
-  const category = categories[params.category as CategoryKey];
+export default async function ResourceCategoryPage({ params, searchParams: searchParamsPromise }: PageProps) {
+  const searchParams = await searchParamsPromise;
+  const category = categories[(await params).category as CategoryKey];
   
   // Si la categoría no existe, mostramos un 404
   if (!category) {
@@ -160,7 +161,7 @@ export default function ResourceCategoryPage({ params, searchParams }: PageProps
 
       <Suspense fallback={<CategorySkeleton />}>
         <CategoryClient 
-          params={params}
+          params={await params}
           searchParams={searchParams}
           category={category}
           allTags={allTags}

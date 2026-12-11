@@ -1,7 +1,8 @@
-import { blogPosts } from '@/data/blog';
+import { getAllBlogPosts } from '@/lib/mdx';
 import { BASE_URL } from '@/lib/constants';
 
 export async function GET() {
+  const blogPosts = getAllBlogPosts();
   const now = new Date().toISOString();
   
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
@@ -19,6 +20,8 @@ export async function GET() {
     <priority>1.0</priority>
   </url>
   
+  ${['/laboratorio', '/laboratorio/contrapeso', '/archivo'].map(path => `<url><loc>${BASE_URL}${path}</loc></url>`).join('')}
+
   <!-- Blog index -->
   <url>
     <loc>${BASE_URL}/blog</loc>
