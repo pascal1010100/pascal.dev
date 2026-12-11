@@ -1,4 +1,4 @@
-# Pascal.dev · Creative Studio
+# Pascal.dev · Laboratorio de aplicaciones inmersivas
 
 Un lienzo digital vivo de arte computacional y aplicaciones inmersivas.
 

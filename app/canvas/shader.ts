@@ -8,10 +8,11 @@ uniform vec2 uResolution;
 uniform vec2 uGesture;
 uniform float uScene;
 uniform float uMaterial;
+uniform float uTime;
 mat2 rot(float a){float s=sin(a),c=cos(a);return mat2(c,-s,s,c);}
 vec3 orient(vec3 p){
-  p.xz=rot(-.35+uGesture.x*.52+uScene*.22)*p.xz;
-  p.yz=rot(.32+uGesture.y*.38)*p.yz;
+  p.xz=rot(-.35+uGesture.x*.52+uScene*.22+.17*sin(uTime*.7))*p.xz;
+  p.yz=rot(.32+uGesture.y*.38+.10*sin(uTime*.5))*p.yz;
   p.xy=rot(-.32+uScene*.22)*p.xy;
   return p;
 }
@@ -19,8 +20,8 @@ float field(vec3 p){
   p=orient(p);
   float a=atan(p.y,p.x);
   float r=length(p.xy);
-  float wave=3.*a+.25+uScene*.75;
-  vec2 q=vec2(r-(.91+.14*cos(wave)),p.z-.19*sin(wave));
+  float wave=3.*a+.25+uScene*.75+.19*sin(uTime*.6);
+  vec2 q=vec2(r-(.91+.14*cos(wave)),p.z-(.19+.035*sin(uTime*.8))*sin(wave));
   q=rot(a*1.5+.55+uScene*.4)*q;
   float flute=.012*sin(42.*a+5.*q.x)*sin(13.*q.y);
   return (length(q/vec2(1.,.39))-.40+flute)*.39;
@@ -42,7 +43,7 @@ void main(){
   if(!hit){gl_FragColor=vec4(0.);return;}
   vec3 p=ro+t*rd,n=normalAt(p),q=orient(p);
   float a=atan(q.y,q.x);
-  vec3 light=normalize(vec3(-.65+uGesture.x*.5,.8,.9));
+  vec3 light=normalize(vec3(-.65+uGesture.x*.5+.28*sin(uTime*.6),.8+.10*sin(uTime*.9),.9));
   float diffuse=max(dot(n,light),0.);
   float rim=pow(1.-max(dot(n,-rd),0.),2.);
   float spec=pow(max(dot(reflect(-light,n),-rd),0.),45.);

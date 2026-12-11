@@ -1,13 +1,17 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowDownRight, Bookmark, Check, Download, Pencil, RotateCcw, X } from "lucide-react";
+import { ArrowDownRight, Bookmark, Check, Download, Pause, Play, Pencil, RotateCcw, X } from "lucide-react";
 import LivingScene from "./LivingScene";
+import { motion, MotionConfig, useReducedMotion } from "framer-motion";
+import { layoutSpring } from "./motion";
 import { clampInput, compositions, initialState, materials, materialIndex, parseVariations, sceneIndex, scenes, storageKey } from "./model";
 import type { CanvasState, SceneId, Variation } from "./model";
 import styles from "./canvas.module.css";
 
 export default function LivingCanvas() {
+  const reduced = useReducedMotion();
+  const [ambient, setAmbient] = useState(true);
   const [state, setState] = useState<CanvasState>(initialState);
   const [variations, setVariations] = useState<Variation[]>([]);
   const [storageReady, setStorageReady] = useState(false);
@@ -31,6 +35,8 @@ export default function LivingCanvas() {
   const patch = (value: Partial<CanvasState>) => setState(previous => ({ ...previous, ...value }));
   const select = (mode: SceneId) => { patch({ mode }); setMessage(""); };
   const scene = scenes[sceneIndex(state.mode)];
+  const layoutKey = state.mode + "/" + state.composition;
+  const animate = ambient && !reduced;
   const frame = { scene: sceneIndex(state.mode), material: materialIndex(state.material), x: state.x, y: state.y };
 
   function store(next: Variation[]) {
@@ -62,35 +68,35 @@ export default function LivingCanvas() {
     patch({ x: clampInput((clientX-r.left)/r.width*2-1), y: clampInput(1-(clientY-r.top)/r.height*2) });
   }
 
-  return <div data-living-canvas className={styles.canvasRoot} data-mode={state.mode} data-material={state.material} data-composition={state.composition}>
-    <section className={styles.shell} aria-label="Estudio creativo Pascal.dev">
+  return <MotionConfig reducedMotion="user"><div data-living-canvas data-motion={animate?"live":"still"} className={styles.canvasRoot} data-mode={state.mode} data-material={state.material} data-composition={state.composition}>
+    <section className={styles.shell} aria-label="Laboratorio de aplicaciones inmersivas Pascal.dev">
       <header className={styles.topline}>
-        <div className={styles.brand}><span className={styles.signal}/><span>Pascal<span className={styles.brandDot}>.</span>dev</span><span className={styles.brandSub}> / STUDIO</span></div>
-        <div className={styles.headerActions}><span className={styles.edition}>LIENZO 001</span><button type="button" onClick={e=>openPanel("saved",e.currentTarget)} className={styles.libraryButton}><Bookmark size={16} aria-hidden="true"/> Variaciones <span>{variations.length.toString().padStart(2,"0")}</span></button></div>
+        <div className={styles.brand}><span className={styles.signal}/><span>Pascal<span className={styles.brandDot}>.</span>dev</span><span className={styles.brandSub}> / LAB</span></div>
+        <div className={styles.headerActions}><span className={styles.edition}>LIENZO 001 / CONTINUIDAD</span><button type="button" className={styles.motionButton} disabled={!!reduced} aria-label={animate?"Pausar movimiento":"Activar movimiento"} title={reduced?"Movimiento reducido por el sistema":undefined} onClick={()=>setAmbient(v=>!v)}>{animate?<Pause size={16}/>:<Play size={16}/>}<span>{animate?"En movimiento":"En reposo"}</span></button><button type="button" onClick={e=>openPanel("saved",e.currentTarget)} className={styles.libraryButton}><Bookmark size={16} aria-hidden="true"/> Variaciones <span>{variations.length.toString().padStart(2,"0")}</span></button></div>
       </header>
       <div className={styles.workspace}>
-        <div className={styles.statement}>
-          <span className={styles.eyebrow}>{scene.index} — {scene.note}</span>
-          <h1>{state.mode==="espacio"?state.title||initialState.title:scene.title}</h1>
-          <p>{state.mode==="espacio"?state.description||initialState.description:scene.description}</p>
+        <motion.div className={styles.statement} layout={animate?"position":false} layoutDependency={layoutKey} transition={{layout:layoutSpring}}>
+          <motion.span key={scene.index} className={styles.eyebrow} initial={animate?{opacity:0,y:7}:false} animate={{opacity:1,y:0}} transition={{duration:.3}}>{scene.index} — {scene.note}</motion.span>
+          <motion.h1 key={state.mode} initial={animate?{opacity:0,y:26}:false} animate={{opacity:1,y:0}} transition={{duration:.55,ease:[.22,1,.36,1]}}>{state.mode==="espacio"?state.title||initialState.title:scene.title}</motion.h1>
+          <motion.p key={state.mode+"-description"} initial={animate?{opacity:0,y:12}:false} animate={{opacity:1,y:0}} transition={{duration:.45,delay:animate?.06:0,ease:[.22,1,.36,1]}}>{state.mode==="espacio"?state.description||initialState.description:scene.description}</motion.p>
           {state.mode==="forma"&&<button className={styles.next} onClick={()=>select("materia")}>Transformar la materia <ArrowDownRight size={20} aria-hidden="true"/></button>}
           {state.mode==="materia"&&<fieldset className={styles.materials}><legend>Acabado</legend>{materials.map(m=><button key={m.id} type="button" aria-pressed={state.material===m.id} onClick={()=>patch({material:m.id})}><span style={{background:m.color}} aria-hidden="true"/>{m.name}</button>)}</fieldset>}
           {state.mode==="espacio"&&<div className={styles.compositionControls}><fieldset className={styles.materials}><legend>Composición</legend>{compositions.map(c=><button key={c.id} type="button" aria-pressed={state.composition===c.id} onClick={()=>patch({composition:c.id})}>{c.name}</button>)}</fieldset><button type="button" className={styles.next} onClick={e=>openPanel("edit",e.currentTarget)}><Pencil size={16} aria-hidden="true"/> Editar contenido</button></div>}
-        </div>
-        <div className={styles.visual} role="group" aria-label="Escultura interactiva; usa las flechas para orientar" tabIndex={0}
+        </motion.div>
+        <motion.div layout={animate?true:false} layoutDependency={layoutKey} transition={{layout:layoutSpring}} className={styles.visual} role="group" aria-label="Escultura interactiva; usa las flechas para orientar" tabIndex={0}
           onPointerMove={e=>{if(e.pointerType!=="mouse"&&e.buttons===0)return;point(e.clientX,e.clientY,e.currentTarget);}}
           onPointerDown={e=>{if(e.isPrimary)point(e.clientX,e.clientY,e.currentTarget);}}
           onKeyDown={e=>{if(!["ArrowLeft","ArrowRight","ArrowUp","ArrowDown","Home"].includes(e.key))return;e.preventDefault();if(e.key==="Home")patch({x:0,y:0});else setState(g=>({...g,x:clampInput(g.x+(e.key==="ArrowRight"?.15:e.key==="ArrowLeft"?-.15:0)),y:clampInput(g.y+(e.key==="ArrowUp"?.15:e.key==="ArrowDown"?-.15:0))}));}}>
           <span className={styles.axis} aria-hidden="true">+</span><span className={styles.axisEnd} aria-hidden="true">+</span>
-          <LivingScene frame={frame}/>
+          <LivingScene frame={frame} ambient={ambient&&!panel}/>
           <div className={styles.visualHint}>Cursor · tacto · flechas</div>
-        </div>
+        </motion.div>
       </div>
       <div className={styles.dock}>
-        <nav aria-label="Herramientas del lienzo" className={styles.sceneNav}>{scenes.map(s=><button key={s.id} aria-pressed={state.mode===s.id} onClick={()=>select(s.id)}><span>{s.index}</span>{s.name}<span className={styles.indicator}/></button>)}</nav>
+        <nav aria-label="Herramientas del lienzo" className={styles.sceneNav}>{scenes.map(s=><button key={s.id} aria-pressed={state.mode===s.id} onClick={()=>select(s.id)}><span>{s.index}</span>{s.name}{state.mode===s.id&&<motion.span className={styles.indicator} layoutId={animate?"active-scene":undefined} transition={layoutSpring}/>}</button>)}</nav>
         <button className={styles.reset} onClick={()=>{setState(initialState);setMessage("");}} aria-label="Restablecer lienzo"><RotateCcw aria-hidden="true" size={17}/><span>Restablecer</span></button>
       </div>
-      <div className={styles.bottomline}><span>ARTE COMPUTACIONAL / APLICACIONES INMERSIVAS</span><span>ESTUDIO EN EVOLUCIÓN</span></div>
+      <div className={styles.bottomline}><span>LABORATORIO DE APLICACIONES INMERSIVAS</span><span>001 — CONTINUIDAD ESPACIAL</span></div>
     </section>
     <dialog className={styles.dialog} ref={dialog} aria-labelledby="panel-title" onCancel={e=>{e.preventDefault();closePanel();}} onClose={()=>{setPanel(null);panelTrigger.current?.focus();}} onClick={e=>{if(e.target===e.currentTarget)closePanel();}}>
       <div className={styles.panelInner}>
@@ -111,5 +117,5 @@ export default function LivingCanvas() {
         <p className={styles.panelMessage} role="status">{message}</p>
       </div>
     </dialog>
-  </div>;
-}
+  </div></MotionConfig>;
+

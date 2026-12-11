@@ -1,4 +1,4 @@
-# Pascal.dev — Creative Studio
+# Pascal.dev — Laboratorio de aplicaciones inmersivas
 
 <!-- impeccable:product-schema 1 -->
 
@@ -22,3 +22,7 @@ La versión aprobada del lienzo 001 se conserva en 079f3186257cd2084ec44ced69698
 
 ## Éxito
 Continuidad y personalidad artística, interacción significativa, utilidad, adaptación móvil, accesibilidad, rendimiento verificable y capacidad de transferir técnicas a otros contextos. El estudio todavía no es un editor universal ni un sistema multiusuario.
+
+## Dirección 004
+
+El movimiento es parte de la arquitectura de experiencia: escena persistente, coreografía interrumpible, materialidad temporal y composición dinámica. Ver [investigación](docs/research/04-CONTINUIDAD.md).

@@ -1,6 +1,6 @@
 import { vertexSource, fragmentSource } from "./shader";
 
-export type SceneFrame = { scene: number; material: number; x: number; y: number };
+export type SceneFrame = { scene: number; material: number; x: number; y: number; time: number; quality: number };
 export type Renderer = { draw: (frame: SceneFrame) => boolean; dispose: () => void };
 
 export function createRenderer(canvas: HTMLCanvasElement): Renderer | null {
@@ -27,14 +27,14 @@ export function createRenderer(canvas: HTMLCanvasElement): Renderer | null {
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,3,-1,-1,3]), gl.STATIC_DRAW);
   const position=gl.getAttribLocation(program,"aPosition");
   gl.enableVertexAttribArray(position); gl.vertexAttribPointer(position,2,gl.FLOAT,false,0,0);
-  const uniforms = { resolution: gl.getUniformLocation(program,"uResolution"), gesture: gl.getUniformLocation(program,"uGesture"), scene: gl.getUniformLocation(program,"uScene"), material: gl.getUniformLocation(program,"uMaterial") };
+  const uniforms = { resolution: gl.getUniformLocation(program,"uResolution"), gesture: gl.getUniformLocation(program,"uGesture"), scene: gl.getUniformLocation(program,"uScene"), material: gl.getUniformLocation(program,"uMaterial"), time: gl.getUniformLocation(program,"uTime") };
   return {
     draw(frame) {
       if (gl.isContextLost()) return false;
-      const b=canvas.getBoundingClientRect();
+      const b={ width:canvas.clientWidth, height:canvas.clientHeight };
       if(!b.width || !b.height) return false;
       const dpr=Math.min(window.devicePixelRatio||1,1.5);
-      const budget=b.width<560?210000:440000;
+      const budget=(b.width<560?210000:440000)*frame.quality;
       const scale=Math.min(dpr,Math.sqrt(budget/(b.width*b.height)));
       const w=Math.max(1,Math.round(b.width*scale)),h=Math.max(1,Math.round(b.height*scale));
       if(canvas.width!==w || canvas.height!==h){canvas.width=w;canvas.height=h;}
@@ -42,7 +42,8 @@ export function createRenderer(canvas: HTMLCanvasElement): Renderer | null {
       gl.uniform2f(uniforms.resolution,w,h);
       gl.uniform2f(uniforms.gesture,frame.x,frame.y);
       gl.uniform1f(uniforms.scene,frame.scene);
-      gl.uniform1f(uniforms.material,frame.material);
+      gl.uniform1f(uniforms.material,Math.max(0,Math.min(2,frame.material)));
+      gl.uniform1f(uniforms.time,frame.time);
       gl.drawArrays(gl.TRIANGLES,0,3);
       return true;
     },

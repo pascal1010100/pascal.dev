@@ -8,7 +8,7 @@ import styles from "./lab.module.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
-  title: "Pascal.dev — Creative Studio",
+  title: "Pascal.dev — Laboratorio de aplicaciones inmersivas",
   description: "Un lienzo vivo para crear y transformar aplicaciones inmersivas con arte computacional.",
 };
 export default function RootLayout({ children }: { children: ReactNode }) {

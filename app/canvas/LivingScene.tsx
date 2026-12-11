@@ -2,66 +2,81 @@
 import { useEffect, useRef, useState } from "react";
 import FoldPrint from "../laboratorio/FoldPrint";
 import { createRenderer } from "./renderer";
-import type { Renderer, SceneFrame } from "./renderer";
+import type { Renderer } from "./renderer";
+import { createMotion, stepMotion, isSettled } from "./motion";
+import type { MotionTarget } from "./motion";
 import styles from "./canvas.module.css";
 
-export default function LivingScene({frame}: {frame: SceneFrame}) {
-  const canvas=useRef<HTMLCanvasElement>(null);
-  const target=useRef(frame);
-  const request=useRef<()=>void>(()=>{});
-  const [ready,setReady]=useState(false);
-  const [generation,setGeneration]=useState(0);
-  useEffect(()=>{target.current=frame;request.current();},[frame]);
-  useEffect(()=>{
-    const el=canvas.current;
-    if(!el)return;
-    let renderer:Renderer|null=null;
-    let raf=0,active=true,visible=true,lost=false;
-    let current={...target.current};
-    const reduced=window.matchMedia("(prefers-reduced-motion: reduce)");
-    const stop=()=>{cancelAnimationFrame(raf);raf=0;};
-    const draw=()=>{
-      raf=0;
-      if(!active||!visible||lost||document.hidden||!renderer)return;
-      const next=target.current;
-      const d=Math.max(Math.abs(next.scene-current.scene),Math.abs(next.material-current.material),Math.abs(next.x-current.x),Math.abs(next.y-current.y));
-      const snap=reduced.matches||d<.003;
-      const f=snap?1:.22;
-      current={scene:current.scene+(next.scene-current.scene)*f,material:current.material+(next.material-current.material)*f,x:current.x+(next.x-current.x)*f,y:current.y+(next.y-current.y)*f};
-      try {setReady(renderer.draw(current));} catch {setReady(false);stop();return;}
-      if(!snap)raf=requestAnimationFrame(draw);
+export default function LivingScene({ frame, ambient }: { frame: MotionTarget; ambient: boolean }) {
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const target = useRef(frame);
+  const atmosphere = useRef(ambient);
+  const request = useRef<() => void>(() => {});
+  const [ready, setReady] = useState(false);
+  const [generation, setGeneration] = useState(0);
+  useEffect(() => { target.current = frame; atmosphere.current = ambient; request.current(); }, [frame, ambient]);
+  useEffect(() => {
+    const el = canvas.current;
+    if (!el) return;
+    let renderer: Renderer | null = null;
+    let raf = 0, active = true, visible = true, lost = false;
+    let current = createMotion(target.current);
+    let previous = 0, lastDraw = 0, time = 0, lastReady = false;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const stop = () => { cancelAnimationFrame(raf); raf = 0; previous = 0; lastDraw = 0; };
+    const report = (value: boolean) => { if (value !== lastReady) { lastReady = value; setReady(value); } };
+    const draw = (now: number) => {
+      raf = 0;
+      if (!active || !visible || lost || document.hidden || !renderer) return;
+      const next = target.current;
+      const moving = atmosphere.current && !reduced.matches;
+      const interval = moving ? 1000 / 30 : 0;
+      if (lastDraw && now - lastDraw < interval - 2) { raf = requestAnimationFrame(draw); return; }
+      const dt = previous ? Math.min(.1, (now - previous) / 1000) : 1/60;
+      previous = now; lastDraw = now;
+      current = stepMotion(current, next, dt, reduced.matches || !atmosphere.current);
+      if (moving) time = (time + dt) % (Math.PI * 200);
+      const settled = isSettled(current, next);
+      try {
+        const ok = renderer.draw({ scene: current.scene.value, material: current.material.value, x: current.x.value, y: current.y.value, time: reduced.matches ? 0 : time, quality: moving ? .55 : 1 });
+        report(ok);
+        if (!ok) { stop(); return; }
+      } catch { report(false); stop(); return; }
+      if (moving || !settled) raf = requestAnimationFrame(draw);
+      else { previous = 0; lastDraw = 0; }
     };
-    const queue=()=>{if(active&&visible&&!lost&&!document.hidden&&!raf)raf=requestAnimationFrame(draw);};
-    request.current=queue;
-    try{renderer=createRenderer(el);}catch{renderer=null;}
-    const resize=typeof ResizeObserver!=="undefined"?new ResizeObserver(queue):null;
+    const queue = () => { if (active && visible && !lost && !document.hidden && !raf) raf = requestAnimationFrame(draw); };
+    request.current = queue;
+    try { renderer = createRenderer(el); } catch { renderer = null; }
+    const resize = typeof ResizeObserver !== "undefined" ? new ResizeObserver(queue) : null;
     resize?.observe(el);
-    const intersection=typeof IntersectionObserver!=="undefined"?new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(visible)queue();else stop();}):null;
+    const intersection = typeof IntersectionObserver !== "undefined" ? new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; if (visible) queue(); else stop(); }) : null;
     intersection?.observe(el);
-    const visibility=()=>{if(document.hidden)stop();else queue();};
-    const onLost=(e:Event)=>{e.preventDefault();lost=true;stop();setReady(false);};
-    const onRestore=()=>setGeneration(g=>g+1);
-    window.addEventListener("resize",queue);
-    document.addEventListener("visibilitychange",visibility);
-    reduced.addEventListener("change",queue);
-    el.addEventListener("webglcontextlost",onLost);
-    el.addEventListener("webglcontextrestored",onRestore);
-    if(renderer)queue();
-    return()=>{
-      active=false;stop();request.current=()=>{};
-      resize?.disconnect();intersection?.disconnect();
-      window.removeEventListener("resize",queue);
-      document.removeEventListener("visibilitychange",visibility);
-      reduced.removeEventListener("change",queue);
-      el.removeEventListener("webglcontextlost",onLost);
-      el.removeEventListener("webglcontextrestored",onRestore);
+    const visibility = () => { if (document.hidden) stop(); else queue(); };
+    const onLost = (e: Event) => { e.preventDefault(); lost = true; stop(); report(false); };
+    const onRestore = () => setGeneration(g => g + 1);
+    window.addEventListener("resize", queue);
+    document.addEventListener("visibilitychange", visibility);
+    reduced.addEventListener("change", queue);
+    el.addEventListener("webglcontextlost", onLost);
+    el.addEventListener("webglcontextrestored", onRestore);
+    if (renderer) queue();
+    return () => {
+      active = false; stop(); request.current = () => {};
+      resize?.disconnect(); intersection?.disconnect();
+      window.removeEventListener("resize", queue);
+      document.removeEventListener("visibilitychange", visibility);
+      reduced.removeEventListener("change", queue);
+      el.removeEventListener("webglcontextlost", onLost);
+      el.removeEventListener("webglcontextrestored", onRestore);
       renderer?.dispose();
     };
-  },[generation]);
+  }, [generation]);
   return <div className={styles.sceneSurface}>
     <div aria-hidden="true" className={styles.halo}/>
+    <div aria-hidden="true" className={styles.orbit}/>
     <div className={styles.fallback} aria-hidden="true" hidden={ready}><FoldPrint/></div>
     <canvas ref={canvas} aria-hidden="true" data-ready={ready}/>
-    <span className={styles.renderLabel}>{ready?"Forma procedural · WebGL":"Vista vectorial · alternativa"}</span>
+    <span className={styles.renderLabel}>{ready ? "CAMPO PROCEDURAL / GPU" : "VISTA VECTORIAL / ALTERNATIVA"}</span>
   </div>;
 }

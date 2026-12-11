@@ -1,4 +1,4 @@
-# Creative Studio — dirección v3
+# Laboratorio de aplicaciones inmersivas — dirección 004
 
 La forma procedural y su dirección cromática aprobadas se mantienen. La interfaz completa comparte sus estados y ocupa el viewport como un espacio de creación. Sin cabecera/footer de sitio editorial ni navegación hacia contenido heredado.
 
@@ -10,7 +10,11 @@ La forma procedural y su dirección cromática aprobadas se mantienen. La interf
 - La escena permanece montada al cambiar de modo. Los controles no bloquean la navegación ni la lectura.
 
 ## Criterios
-Preservar la pieza aprobada (shader y renderer intactos), composición y jerarquía propias, controles nativos y teclado, foco, tacto, reflow y reduced motion. Validar de forma independiente renderizado GPU, fluidez y percepción antes de declarar excelencia. No añadir dependencias solo por novedad.
+Preservar la identidad de la pieza aprobada, permitiendo evolución medida del shader y renderer, composición y jerarquía propias, controles nativos y teclado, foco, tacto, reflow y reduced motion. Validar de forma independiente renderizado GPU, fluidez y percepción antes de declarar excelencia. No añadir dependencias solo por novedad.
 
 ## Evolución
 Nuevos materiales, escenas, narrativa y paradigmas de interacción entran como capacidades del lienzo, no como páginas desconectadas. La documentación histórica queda en GitHub.
+
+## Movimiento
+
+El espacio visual se extiende fuera del marco de una demo. La interfaz y la escena transitan juntas; cada gesto tiene respuesta física. El movimiento ambiental puede detenerse y respeta la preferencia del sistema. La navegación no depende de la animación. Ver docs/research/04-CONTINUIDAD.md.
