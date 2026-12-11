@@ -56,6 +56,9 @@ export function createRenderer(canvas: HTMLCanvasElement): Renderer | null {
       const optics = opticalProfile(frame.material);
       gl.uniform4f(uniforms.optics,optics.roughness,optics.metallic,optics.iridescence,optics.coat);
       gl.drawArrays(gl.TRIANGLES,0,3);
+      canvas.dataset.renderedScene=frame.scene.toFixed(3);
+      canvas.dataset.renderedMaterial=frame.material.toFixed(3);
+      canvas.dataset.renderedForm=frame.form.toFixed(3);
       return true;
     },
     dispose(){gl.deleteBuffer(buffer);gl.deleteProgram(program);}

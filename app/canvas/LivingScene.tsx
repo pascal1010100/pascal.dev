@@ -3,13 +3,15 @@ import { useEffect, useRef, useState } from "react";
 import FoldPrint from "../laboratorio/FoldPrint";
 import Atmosphere from "./Atmosphere";
 import { createRenderer } from "./renderer";
-import type { Renderer } from "./renderer";
+import type { Renderer, SceneFrame } from "./renderer";
+type FieldRenderer = { draw: (frame: SceneFrame, now: number) => boolean; dispose: () => void };
 import { createMotion, stepMotion, isSettled } from "./motion";
 import type { MotionTarget } from "./motion";
 import styles from "./canvas.module.css";
 
 export default function LivingScene({ frame, ambient }: { frame: MotionTarget; ambient: boolean }) {
   const canvas = useRef<HTMLCanvasElement>(null);
+  const fieldCanvas = useRef<HTMLCanvasElement>(null);
   const target = useRef(frame);
   const atmosphere = useRef(ambient);
   const request = useRef<() => void>(() => {});
@@ -20,6 +22,7 @@ export default function LivingScene({ frame, ambient }: { frame: MotionTarget; a
     const el = canvas.current;
     if (!el) return;
     let renderer: Renderer | null = null;
+    let field: FieldRenderer | null = null;
     let raf = 0, active = true, visible = true, lost = false;
     let current = createMotion(target.current);
     let previous = 0, lastDraw = 0, time = 0, lastReady = false;
@@ -39,7 +42,9 @@ export default function LivingScene({ frame, ambient }: { frame: MotionTarget; a
       if (moving) time = (time + dt) % (Math.PI * 200);
       const settled = isSettled(current, next);
       try {
-        const ok = renderer.draw({ scene: current.scene.value, material: current.material.value, form: current.form.value, camera: current.camera.value, zoom: current.zoom.value, x: current.x.value, y: current.y.value, time: reduced.matches ? 0 : time, quality: moving ? .55 : 1 });
+        const sample = { scene: current.scene.value, material: current.material.value, form: current.form.value, camera: current.camera.value, zoom: current.zoom.value, x: current.x.value, y: current.y.value, time: reduced.matches ? 0 : time, quality: moving ? .55 : 1 };
+        const ok = renderer.draw(sample);
+        if(field&&!field.draw(sample,now))field=null;
         report(ok);
         if (!ok) { stop(); return; }
       } catch { report(false); stop(); return; }
@@ -62,6 +67,15 @@ export default function LivingScene({ frame, ambient }: { frame: MotionTarget; a
     el.addEventListener("webglcontextlost", onLost);
     el.addEventListener("webglcontextrestored", onRestore);
     if (renderer) queue();
+    const fieldElement=fieldCanvas.current;
+    if(fieldElement&&Reflect.get(navigator,"gpu")){
+      import("./gpuField").then(async({createGpuField})=>{
+        if(!active)return;
+        const next=await createGpuField(fieldElement,()=>{field=null;});
+        if(!active){next?.dispose();return;}
+        field=next;queue();
+      }).catch(()=>{});
+    }
     return () => {
       active = false; stop(); request.current = () => {};
       resize?.disconnect(); intersection?.disconnect();
@@ -70,13 +84,14 @@ export default function LivingScene({ frame, ambient }: { frame: MotionTarget; a
       reduced.removeEventListener("change", queue);
       el.removeEventListener("webglcontextlost", onLost);
       el.removeEventListener("webglcontextrestored", onRestore);
-      renderer?.dispose();
+      renderer?.dispose();field?.dispose();
     };
   }, [generation]);
   return <div className={styles.sceneSurface}>
     <Atmosphere/>
     <div className={styles.fallback} aria-hidden="true" hidden={ready}><FoldPrint/></div>
-    <canvas ref={canvas} aria-hidden="true" data-ready={ready}/>
+    <canvas ref={fieldCanvas} aria-hidden="true" className={styles.gpuField} data-field-ready="false"/>
+    <canvas ref={canvas} aria-hidden="true" data-main-canvas="" data-ready={ready}/>
     <span className={styles.renderLabel}>{ready ? "CAMPO PROCEDURAL / GPU" : "VISTA VECTORIAL / ALTERNATIVA"}</span>
   </div>;
 }

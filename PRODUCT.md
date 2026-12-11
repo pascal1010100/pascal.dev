@@ -46,3 +46,7 @@ Atlas espacial: previsualizar y aplicar composiciones sin perder el borrador; cr
 ## Dirección 009
 
 Presencia: sistema coordinado de ritmo, tipografía, campo atmosférico y luz, sin nuevos controles. [Investigación](docs/research/09-PRESENCIA.md).
+
+## Dirección 010
+
+Campo computacional opcional WebGPU/WGSL integrado con cámara y gesto. [Investigación](docs/research/10-CAMPO-COMPUTACIONAL.md).

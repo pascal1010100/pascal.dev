@@ -105,7 +105,7 @@ export default function LivingCanvas() {
         <div className={styles.headerActions}><span className={styles.edition}>ESTUDIO / 001</span><button type="button" className={styles.motionButton} disabled={!!reduced} aria-label={animate?"Pausar movimiento":"Activar movimiento"} title={reduced?"Movimiento reducido por el sistema":undefined} onClick={()=>setAmbient(v=>!v)}>{animate?<Pause size={16}/>:<Play size={16}/>}<span>{animate?"En movimiento":"En reposo"}</span></button><button type="button" ref={collectionTrigger} aria-expanded={collectionOpen} aria-controls="spatial-collection" onClick={toggleCollection} className={styles.libraryButton}><Bookmark size={16} aria-hidden="true"/> Atlas <span>{variations.length.toString().padStart(2,"0")}</span></button></div>
       </header>
       <div className={styles.workspace} data-spatial-stage>
-        <div className={styles.stageIndex} aria-hidden="true">{collectionOpen?"ATLAS":scene.index}<span>{collectionOpen?" / 009":"/ 03"}</span></div>
+        <div className={styles.stageIndex} aria-hidden="true">{collectionOpen?"ATLAS":scene.index}<span>{collectionOpen?" / 010":"/ 03"}</span></div>
         {collectionOpen?<SpatialCollection entries={entries} selected={selected} onSelect={setSelected} onApply={applyComposition} onClose={closeCollection} onSave={save} onDelete={id=>{if(selected==="personal:"+id)setSelected(null);store(variations.filter(v=>v.id!==id));setMessage("Composición eliminada.");}} onExport={exportState} ready={storageReady} storageOk={storageOk} message={message} animate={animate}/>:<motion.div className={styles.statement} layout={animate?"position":false} layoutDependency={layoutKey} transition={{layout:layoutSpring}}>
           <motion.span key={scene.index} className={styles.eyebrow} initial={animate?{opacity:0,y:7}:false} animate={{opacity:1,y:0}} transition={{duration:.3}}>{scene.index} — {scene.note}</motion.span>
           <KineticTitle key={state.mode} text={state.mode==="espacio"?state.title||initialState.title:scene.title} animate={animate}/>
@@ -133,7 +133,7 @@ export default function LivingCanvas() {
         <nav aria-label="Capítulos del lienzo" className={styles.sceneNav}>{scenes.map(s=><button key={s.id} aria-pressed={state.mode===s.id} onClick={()=>select(s.id)}><span>{s.index}</span><span className={styles.chapterText}>{s.name}<small>{chapterDescriptions[s.id]}</small></span>{state.mode===s.id&&<motion.span className={styles.indicator} layoutId={animate?"active-scene":undefined} transition={layoutSpring}/>}</button>)}</nav>
         <button className={styles.reset} onClick={()=>{setCollectionOpen(false);setSelected(null);navigate("forma");setState(initialState);setMessage("");}} aria-label="Restablecer lienzo"><RotateCcw aria-hidden="true" size={17}/><span>Restablecer</span></button>
       </div>
-      <div className={styles.bottomline}><span>LABORATORIO DE APLICACIONES INMERSIVAS</span><span>009 — PRESENCIA</span></div>
+      <div className={styles.bottomline}><span>LABORATORIO DE APLICACIONES INMERSIVAS</span><span>010 — CAMPO COMPUTACIONAL</span></div>
     </section>
     <dialog className={styles.dialog} ref={dialog} aria-labelledby="panel-title" onCancel={e=>{e.preventDefault();closePanel();}} onClose={()=>{setPanel(null);panelTrigger.current?.focus();}} onClick={e=>{if(e.target===e.currentTarget)closePanel();}}>
       <div className={styles.panelInner}>

@@ -38,3 +38,7 @@ La colección habita el escenario, reemplaza el modal de variaciones y mantiene 
 ## Presencia 009
 
 Un campo de luz y contornos acompaña la cámara, la tipografía entra por palabras y la interfaz se reduce a lo necesario. [Protocolo](docs/research/09-PRESENCIA.md).
+
+## Campo computacional 010
+
+Un plano de partículas generado en GPU amplía la atmósfera sin añadir controles ni sustituir la escultura. Alternativa progresiva según capacidad del dispositivo.

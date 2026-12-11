@@ -305,3 +305,7 @@
 .lightField{width:100%}
 .toolRail .materials button{font-size:.78rem}
 }
+
+/* 010 — WebGPU is an optional depth plane behind the raymarched sculpture. */
+.sceneSurface .gpuField{visibility:hidden;opacity:.86;pointer-events:none}
+.sceneSurface .gpuField[data-field-ready=true]{visibility:visible}
