@@ -9,6 +9,7 @@ uniform vec2 uGesture;
 uniform float uScene;
 uniform float uMaterial;
 uniform float uTime;
+uniform vec4 uOptics;
 mat2 rot(float a){float s=sin(a),c=cos(a);return mat2(c,-s,s,c);}
 vec3 orient(vec3 p){
   p.xz=rot(-.35+uGesture.x*.52+uScene*.22+.17*sin(uTime*.7))*p.xz;
@@ -30,6 +31,37 @@ vec3 normalAt(vec3 p){
   vec2 e=vec2(.0025,0.);
   return normalize(vec3(field(p+e.xyy)-field(p-e.xyy),field(p+e.yxy)-field(p-e.yxy),field(p+e.yyx)-field(p-e.yyx)));
 }
+
+// Procedural studio lights: analytical directional lobes, no HDR texture.
+vec3 studio(vec3 r, float roughness){
+  float blur=mix(38.,3.,roughness);
+  float key=pow(max(dot(r,normalize(vec3(-.72,.63,.72))),0.),blur);
+  float strip=pow(max(dot(r,normalize(vec3(.82,.18,.54))),0.),blur*.55);
+  float edge=pow(max(dot(r,normalize(vec3(.1,-.7,-.8))),0.),blur*.42);
+  return vec3(.075,.105,.11)+vec3(1.15,1.05,.85)*key+vec3(.30,.57,.75)*strip+vec3(.75,.31,.18)*edge;
+}
+vec3 fresnel(vec3 f0,float cosTheta){
+  return f0+(1.-f0)*pow(1.-clamp(cosTheta,0.,1.),5.);
+}
+float ggx(float nh,float roughness){
+  float a=roughness*roughness;
+  float a2=a*a;
+  float d=nh*nh*(a2-1.)+1.;
+  return a2/max(3.14159265*d*d,.00001);
+}
+float visibility(float nv,float nl,float roughness){
+  float k=(roughness+1.)*(roughness+1.)*.125;
+  return (nv/(nv*(1.-k)+k))*(nl/(nl*(1.-k)+k));
+}
+vec3 illuminate(vec3 n,vec3 v,vec3 l,vec3 radiance,vec3 base,vec3 f0,float roughness,float metallic){
+  vec3 h=normalize(v+l);
+  float nv=max(dot(n,v),.001),nl=max(dot(n,l),0.),nh=max(dot(n,h),0.);
+  vec3 f=fresnel(f0,max(dot(v,h),0.));
+  vec3 diffuse=(1.-f)*(1.-metallic)*base/3.14159265;
+  vec3 spec=f*ggx(nh,roughness)*visibility(nv,nl,roughness)/max(4.*nv*nl,.001);
+  return (diffuse+spec)*radiance*nl;
+}
+
 void main(){
   vec2 uv=(gl_FragCoord.xy-.5*uResolution)/min(uResolution.x,uResolution.y);
   vec3 ro=vec3(0.,0.,3.9),rd=normalize(vec3(uv*2.6,-2.65));
@@ -44,20 +76,34 @@ void main(){
   vec3 p=ro+t*rd,n=normalAt(p),q=orient(p);
   float a=atan(q.y,q.x);
   vec3 light=normalize(vec3(-.65+uGesture.x*.5+.28*sin(uTime*.6),.8+.10*sin(uTime*.9),.9));
-  float diffuse=max(dot(n,light),0.);
-  float rim=pow(1.-max(dot(n,-rd),0.),2.);
-  float spec=pow(max(dot(reflect(-light,n),-rd),0.),45.);
+  vec3 v=-rd;
+  float nv=max(dot(n,v),0.);
+  float roughness=clamp(uOptics.x,.18,.85);
+  float metallic=clamp(uOptics.y,0.,1.);
+  float pearl=clamp(uOptics.z,0.,1.);
+  float coat=clamp(uOptics.w,0.,1.);
   float wave=.5+.5*sin(a*3.+q.z*4.);
   float groove=.5+.5*cos(a*92.+q.z*9.);
-  vec3 baseA=mix(vec3(.08,.28,.25),vec3(.42,.72,.60),wave);
-  vec3 baseB=mix(vec3(.27,.10,.09),vec3(.90,.47,.25),wave);
-  vec3 baseC=mix(vec3(.25,.23,.41),vec3(.85,.80,.94),wave);
+  vec3 baseA=mix(vec3(.055,.23,.18),vec3(.29,.58,.43),wave);
+  vec3 baseB=mix(vec3(.34,.10,.045),vec3(.86,.42,.19),wave);
+  vec3 baseC=mix(vec3(.31,.31,.46),vec3(.79,.74,.89),wave);
   vec3 base=mix(mix(baseA,baseB,clamp(uMaterial,0.,1.)),baseC,clamp(uMaterial-1.,0.,1.));
-  vec3 col=base*(.22+.88*diffuse)*(.86+.14*groove);
-  col+=vec3(.88,.91,.82)*spec*.72;
-  col+=mix(base,vec3(.72,.90,.88),.6)*rim*.35;
-  col+=.028*max(dot(n,vec3(0.,-1.,0.)),0.);
-  col=pow(max(col,vec3(0.)),vec3(.85));
+  base*=.88+.12*groove;
+  // Stylised angle-dependent interference, not a spectral thin-film solver.
+  vec3 film=.5+.5*cos(6.2831853*(vec3(.03,.36,.69)+nv*.78+wave*.08));
+  vec3 f0=mix(vec3(.045),base,metallic);
+  f0=mix(f0,mix(vec3(.06),film,.42),pearl);
+  vec3 reflection=reflect(rd,n);
+  vec3 f=fresnel(f0,nv);
+  vec3 col=base*(1.-metallic)*(.15+.16*max(n.y,0.));
+  col+=illuminate(n,v,light,vec3(2.8,2.55,2.25),base,f0,roughness,metallic);
+  col+=illuminate(n,v,normalize(vec3(.8,-.15,.65)),vec3(.55,.83,1.1),base,f0,roughness,metallic);
+  col+=studio(reflection,roughness)*f*(.72+.5*metallic);
+  col+=studio(reflection,.17)*fresnel(vec3(.04),nv)*coat*.65;
+  col+=film*pearl*pow(1.-nv,1.6)*.18;
+  // Soft display mapping and gamma for the procedural linear-light palette.
+  col=col/(col+vec3(.65));
+  col=pow(max(col,vec3(0.)),vec3(1./2.2));
   gl_FragColor=vec4(col,1.);
 }
 `;

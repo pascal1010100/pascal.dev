@@ -1,13 +1,13 @@
 export const scenes = [
   { id: "forma", index: "01", name: "Forma", title: "La forma no es fija.", description: "Un organismo digital cambia de perspectiva con tu gesto.", note: "Geometría procedural · percepción" },
-  { id: "materia", index: "02", name: "Materia", title: "La luz define la materia.", description: "Una misma estructura adquiere otra identidad cuando cambia su superficie.", note: "GLSL · luz y color" },
+  { id: "materia", index: "02", name: "Materia", title: "La luz define la materia.", description: "Una misma estructura adquiere otra identidad cuando cambia su superficie.", note: "GLSL · materialidad óptica" },
   { id: "espacio", index: "03", name: "Espacio", title: "El contenido habita el espacio.", description: "Transforma el lienzo en una interfaz funcional sin abandonar su lenguaje visual.", note: "Composición · continuidad" },
 ] as const;
 export type SceneId = typeof scenes[number]["id"];
 export const materials = [
-  { id: "mineral", name: "Mineral", color: "#9dc8b5" },
-  { id: "cobre", name: "Cobre", color: "#d99a72" },
-  { id: "perla", name: "Perla", color: "#e1d9ed" },
+  { id: "mineral", name: "Mineral", color: "#9dc8b5", character: "Difusión mineral · reflejo suave" },
+  { id: "cobre", name: "Cobre", color: "#d99a72", character: "Conductor · reflejos cálidos y concentrados" },
+  { id: "perla", name: "Perla", color: "#e1d9ed", character: "Interferencia cromática · brillo angular" },
 ] as const;
 export type MaterialId = typeof materials[number]["id"];
 export function sceneIndex(id: SceneId) { return scenes.findIndex(s => s.id === id); }

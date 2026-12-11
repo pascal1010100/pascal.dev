@@ -18,3 +18,7 @@ Nuevos materiales, escenas, narrativa y paradigmas de interacción entran como c
 ## Movimiento
 
 El espacio visual se extiende fuera del marco de una demo. La interfaz y la escena transitan juntas; cada gesto tiene respuesta física. El movimiento ambiental puede detenerse y respeta la preferencia del sistema. La navegación no depende de la animación. Ver docs/research/04-CONTINUIDAD.md.
+
+## Materialidad 005
+
+Mineral, Cobre y Perla definen respuesta a la luz y ambiente, no solo color. El acabado comparte el movimiento físico y no introduce otra escena. [Protocolo](docs/research/05-MATERIALIDAD.md).

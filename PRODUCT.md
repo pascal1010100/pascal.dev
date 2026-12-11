@@ -26,3 +26,7 @@ Continuidad y personalidad artística, interacción significativa, utilidad, ada
 ## Dirección 004
 
 El movimiento es parte de la arquitectura de experiencia: escena persistente, coreografía interrumpible, materialidad temporal y composición dinámica. Ver [investigación](docs/research/04-CONTINUIDAD.md).
+
+## Dirección 005
+
+Materialidad óptica diferenciada e iluminación procedural como capacidades del mismo lienzo. [Investigación](docs/research/05-MATERIALIDAD.md).

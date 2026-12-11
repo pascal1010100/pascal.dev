@@ -1,4 +1,5 @@
 import { vertexSource, fragmentSource } from "./shader";
+import { opticalProfile } from "./optics";
 
 export type SceneFrame = { scene: number; material: number; x: number; y: number; time: number; quality: number };
 export type Renderer = { draw: (frame: SceneFrame) => boolean; dispose: () => void };
@@ -27,7 +28,7 @@ export function createRenderer(canvas: HTMLCanvasElement): Renderer | null {
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,3,-1,-1,3]), gl.STATIC_DRAW);
   const position=gl.getAttribLocation(program,"aPosition");
   gl.enableVertexAttribArray(position); gl.vertexAttribPointer(position,2,gl.FLOAT,false,0,0);
-  const uniforms = { resolution: gl.getUniformLocation(program,"uResolution"), gesture: gl.getUniformLocation(program,"uGesture"), scene: gl.getUniformLocation(program,"uScene"), material: gl.getUniformLocation(program,"uMaterial"), time: gl.getUniformLocation(program,"uTime") };
+  const uniforms = { resolution: gl.getUniformLocation(program,"uResolution"), gesture: gl.getUniformLocation(program,"uGesture"), scene: gl.getUniformLocation(program,"uScene"), material: gl.getUniformLocation(program,"uMaterial"), time: gl.getUniformLocation(program,"uTime"), optics: gl.getUniformLocation(program,"uOptics") };
   return {
     draw(frame) {
       if (gl.isContextLost()) return false;
@@ -44,6 +45,8 @@ export function createRenderer(canvas: HTMLCanvasElement): Renderer | null {
       gl.uniform1f(uniforms.scene,frame.scene);
       gl.uniform1f(uniforms.material,Math.max(0,Math.min(2,frame.material)));
       gl.uniform1f(uniforms.time,frame.time);
+      const optics = opticalProfile(frame.material);
+      gl.uniform4f(uniforms.optics,optics.roughness,optics.metallic,optics.iridescence,optics.coat);
       gl.drawArrays(gl.TRIANGLES,0,3);
       return true;
     },
