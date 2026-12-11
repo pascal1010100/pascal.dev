@@ -1,0 +1,3 @@
+import {test} from "node:test";import assert from "node:assert/strict";import {membranePoint,finishes,limitTension} from "../app/membrane/geometry.js";
+test("La membrana cierra sus dos costuras",()=>{for(const t of [0,.5,1])for(const u of [0,.27,.85,1]){const a=membranePoint(u,0,t),b=membranePoint(u,1,t);assert.ok(a.every((v,i)=>Math.abs(v-b[i])<1e-10));const c=membranePoint(0,u,t),d=membranePoint(1,u,t);assert.ok(c.every((v,i)=>Math.abs(v-d[i])<1e-10));}});
+test("La tensión cambia la geometría y los perfiles son válidos",()=>{assert.notDeepEqual(membranePoint(.24,.3,0),membranePoint(.24,.3,1));assert.equal(limitTension(5),1);assert.equal(limitTension(NaN),0);assert.equal(finishes.length,3);assert.ok(finishes.every(f=>f.transmission>0&&f.transmission<=1&&f.ior>1));});

@@ -50,3 +50,7 @@ Presencia: sistema coordinado de ritmo, tipografía, campo atmosférico y luz, s
 ## Dirección 010
 
 Campo computacional opcional WebGPU/WGSL integrado con cámara y gesto. [Investigación](docs/research/10-CAMPO-COMPUTACIONAL.md).
+
+## 011
+
+La portada se convierte en Membrana translúcida; /lienzo conserva la experiencia previa. [Investigación](docs/research/11-MEMBRANA.md).

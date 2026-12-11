@@ -42,3 +42,7 @@ Un campo de luz y contornos acompaña la cámara, la tipografía entra por palab
 ## Campo computacional 010
 
 Un plano de partículas generado en GPU amplía la atmósfera sin añadir controles ni sustituir la escultura. Alternativa progresiva según capacidad del dispositivo.
+
+## 011
+
+Cámara óptica de luz fría, malla translúcida, líneas físicas de fondo y controles contextuales. La diferencia visual debe comprobarse en navegador.
