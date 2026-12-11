@@ -30,3 +30,7 @@ El movimiento es parte de la arquitectura de experiencia: escena persistente, co
 ## Dirección 005
 
 Materialidad óptica diferenciada e iluminación procedural como capacidades del mismo lienzo. [Investigación](docs/research/05-MATERIALIDAD.md).
+
+## Dirección 006
+
+Metamorfosis de campos implícitos con forma, materia y espacio independientes dentro de una escena persistente. [Investigación](docs/research/06-METAMORFOSIS.md).

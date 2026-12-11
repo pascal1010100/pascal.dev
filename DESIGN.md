@@ -22,3 +22,7 @@ El espacio visual se extiende fuera del marco de una demo. La interfaz y la esce
 ## Materialidad 005
 
 Mineral, Cobre y Perla definen respuesta a la luz y ambiente, no solo color. El acabado comparte el movimiento físico y no introduce otra escena. [Protocolo](docs/research/05-MATERIALIDAD.md).
+
+## Metamorfosis 006
+
+El lienzo permite pasar de Pliegue a Núcleo y Membrana con movimiento físico y lente contextual. Conservar composición y controles; no imponer recorrido. Ver [protocolo](docs/research/06-METAMORFOSIS.md).

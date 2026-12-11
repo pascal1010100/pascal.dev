@@ -24,6 +24,17 @@ try {
   assert.equal(new Set([mineral.hash,copper.hash,pearl.hash]).size,3);
   console.log('Pixels:',JSON.stringify([mineral,copper,pearl]));
   console.log("PASS: shader WebGL inicializado y cambios visibles de material");
+  await page.getByRole("button",{name:/01 Forma/}).click();
+  await page.getByRole("button",{name:"Pliegue",exact:true}).click();
+  await page.waitForTimeout(500);const fold=await pixels();
+  await page.getByRole("button",{name:"Núcleo",exact:true}).click();
+  await page.waitForTimeout(500);const core=await pixels();
+  await page.getByRole("button",{name:"Membrana",exact:true}).click();
+  await page.waitForTimeout(500);const ribbon=await pixels();
+  assert.ok([fold,core,ribbon].every(p=>p.opaque>1000&&p.error===0),JSON.stringify([fold,core,ribbon]));
+  assert.equal(new Set([fold.hash,core.hash,ribbon.hash]).size,3);
+  assert.equal(new Set([fold.opaque,core.opaque,ribbon.opaque]).size,3);
+  console.log("PASS: tres geometrías con siluetas y píxeles distintos",JSON.stringify([fold,core,ribbon]));
   await page.getByRole("button",{name:/03 Espacio/}).click();
   await page.getByRole("button",{name:"Inmersiva",exact:true}).click();
   await page.getByRole("button",{name:"Editar contenido"}).click();

@@ -20,8 +20,16 @@ export const compositions = [
   { id: "editorial", name: "Editorial", description: "La lectura ocupa el plano principal." },
 ] as const;
 export type CompositionId = typeof compositions[number]["id"];
-export type CanvasState = { mode: SceneId; material: MaterialId; x: number; y: number; composition: CompositionId; title: string; description: string };
-export const initialState: CanvasState = { mode: "forma", material: "mineral", x: 0, y: 0, composition: "split", title: "El contenido habita el espacio.", description: "Una identidad visual que cambia con la función de la aplicación." };
+export const forms = [
+  { id: "fold", name: "Pliegue", description: "Una cinta cerrada, plegada sobre sí misma." },
+  { id: "core", name: "Núcleo", description: "Un volumen orgánico de lóbulos entrelazados." },
+  { id: "ribbon", name: "Membrana", description: "Una superficie alargada de tensión y torsión." },
+] as const;
+export type FormId = typeof forms[number]["id"];
+export function formIndex(id: FormId) { return forms.findIndex(f => f.id === id); }
+
+export type CanvasState = { mode: SceneId; material: MaterialId; form: FormId; x: number; y: number; composition: CompositionId; title: string; description: string };
+export const initialState: CanvasState = { mode: "forma", material: "mineral", form: "fold", x: 0, y: 0, composition: "split", title: "El contenido habita el espacio.", description: "Una identidad visual que cambia con la función de la aplicación." };
 export type Variation = { id: string; name: string; state: CanvasState };
 export const storageKey = "pascal.living-canvas.variations.v1";
 
@@ -29,8 +37,9 @@ export function parseState(input: unknown): CanvasState | null {
   if (!input || typeof input !== "object") return null;
   const s = input as Partial<CanvasState>;
   if (!scenes.some(v => v.id === s.mode) || !materials.some(v => v.id === s.material) || !compositions.some(v => v.id === s.composition)) return null;
+  if (s.form !== undefined && !forms.some(f => f.id === s.form)) return null;
   if (typeof s.x !== "number" || !Number.isFinite(s.x) || typeof s.y !== "number" || !Number.isFinite(s.y) || typeof s.title !== "string" || typeof s.description !== "string") return null;
-  return { mode: s.mode!, material: s.material!, composition: s.composition!, x: clampInput(s.x), y: clampInput(s.y), title: s.title.slice(0, 80), description: s.description.slice(0, 240) };
+  return { mode: s.mode!, material: s.material!, form: s.form ?? 'fold', composition: s.composition!, x: clampInput(s.x), y: clampInput(s.y), title: s.title.slice(0, 80), description: s.description.slice(0, 240) };
 }
 
 export function parseVariations(input: unknown): Variation[] {

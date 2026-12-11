@@ -20,6 +20,6 @@ test("Cambiar el destino conserva la velocidad y permite interrumpir",()=>{
  assert.deepEqual(current,{value:-1,velocity:0});
 });
 test("Modo reducido o pausado salta al destino sin interpolación",()=>{
- const from={scene:0,material:0,x:0,y:0},to={scene:2,material:1,x:.5,y:-.5};
+ const from={scene:0,material:0,x:0,y:0,form:0},to={scene:2,material:1,x:.5,y:-.5,form:2};
  assert.ok(isSettled(stepMotion(createMotion(from),to,.016,true),to));
 });

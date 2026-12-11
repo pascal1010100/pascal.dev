@@ -38,7 +38,7 @@ export default function LivingScene({ frame, ambient }: { frame: MotionTarget; a
       if (moving) time = (time + dt) % (Math.PI * 200);
       const settled = isSettled(current, next);
       try {
-        const ok = renderer.draw({ scene: current.scene.value, material: current.material.value, x: current.x.value, y: current.y.value, time: reduced.matches ? 0 : time, quality: moving ? .55 : 1 });
+        const ok = renderer.draw({ scene: current.scene.value, material: current.material.value, form: current.form.value, x: current.x.value, y: current.y.value, time: reduced.matches ? 0 : time, quality: moving ? .55 : 1 });
         report(ok);
         if (!ok) { stop(); return; }
       } catch { report(false); stop(); return; }

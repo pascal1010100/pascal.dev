@@ -11,14 +11,14 @@ export function springStep(axis: Axis, target: number, seconds: number, frequenc
   return { value, velocity };
 }
 export const layoutSpring = { type: "spring", stiffness: 155, damping: 25, mass: .9 } as const;
-export const motionKeys = ["scene", "material", "x", "y"] as const;
+export const motionKeys = ["scene", "material", "x", "y", "form"] as const;
 export type MotionKey = typeof motionKeys[number];
 export type MotionTarget = Record<MotionKey, number>;
 export function createMotion(target: MotionTarget): Record<MotionKey, Axis> {
-  return { scene: { value: target.scene, velocity: 0 }, material: { value: target.material, velocity: 0 }, x: { value: target.x, velocity: 0 }, y: { value: target.y, velocity: 0 } };
+  return { scene: { value: target.scene, velocity: 0 }, material: { value: target.material, velocity: 0 }, x: { value: target.x, velocity: 0 }, y: { value: target.y, velocity: 0 }, form: { value: target.form, velocity: 0 } };
 }
 export function stepMotion(current: Record<MotionKey, Axis>, target: MotionTarget, dt: number, instant: boolean) {
-  return Object.fromEntries(motionKeys.map(key => [key, instant ? { value: target[key], velocity: 0 } : springStep(current[key], target[key], dt, key === "scene" ? 9 : key === "material" ? 10 : 15)])) as Record<MotionKey, Axis>;
+  return Object.fromEntries(motionKeys.map(key => [key, instant ? { value: target[key], velocity: 0 } : springStep(current[key], target[key], dt, key === "form" ? 6.5 : key === "scene" ? 9 : key === "material" ? 10 : 15)])) as Record<MotionKey, Axis>;
 }
 export function isSettled(current: Record<MotionKey, Axis>, target: MotionTarget) {
   return motionKeys.every(key => current[key].value === target[key] && current[key].velocity === 0);

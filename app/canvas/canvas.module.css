@@ -154,3 +154,14 @@
 .materialCharacter{display:block;flex-basis:100%;font-size:.78rem;line-height:1.5;color:var(--muted);padding-top:.4rem}
 .canvasRoot[data-mode=materia] .sceneSurface{filter:drop-shadow(0 18px 28px rgba(0,0,0,.17))}
 .canvasRoot[data-mode=materia] .halo{opacity:.2}
+
+/* 006: the form is a persistent spatial object, not an independent card. */
+.formControls{display:grid;gap:.35rem;width:100%}
+.formControls .materials{gap:.4rem;margin:0}
+.formControls .materials button{padding:.6rem .7rem;gap:.4rem}
+.formControls .materials button svg{flex-shrink:0}
+.formControls .next{justify-self:start;margin-top:.45rem}
+.canvasRoot[data-form=core] .halo{border-style:solid;width:min(71%,29rem)}
+.canvasRoot[data-form=ribbon] .halo{width:min(92%,37rem);border-radius:50%;aspect-ratio:1.5}
+.halo{transition:width .65s cubic-bezier(.22,1,.36,1),aspect-ratio .65s,opacity .4s}
+@media(max-width:760px){.formControls .materials button{font-size:.77rem;padding:.5rem .6rem}.formControls .materials button svg{width:17px}}

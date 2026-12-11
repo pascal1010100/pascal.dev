@@ -10,6 +10,7 @@ uniform float uScene;
 uniform float uMaterial;
 uniform float uTime;
 uniform vec4 uOptics;
+uniform float uForm;
 mat2 rot(float a){float s=sin(a),c=cos(a);return mat2(c,-s,s,c);}
 vec3 orient(vec3 p){
   p.xz=rot(-.35+uGesture.x*.52+uScene*.22+.17*sin(uTime*.7))*p.xz;
@@ -17,8 +18,7 @@ vec3 orient(vec3 p){
   p.xy=rot(-.32+uScene*.22)*p.xy;
   return p;
 }
-float field(vec3 p){
-  p=orient(p);
+float foldField(vec3 p){
   float a=atan(p.y,p.x);
   float r=length(p.xy);
   float wave=3.*a+.25+uScene*.75+.19*sin(uTime*.6);
@@ -26,6 +26,34 @@ float field(vec3 p){
   q=rot(a*1.5+.55+uScene*.4)*q;
   float flute=.012*sin(42.*a+5.*q.x)*sin(13.*q.y);
   return (length(q/vec2(1.,.39))-.40+flute)*.39;
+}
+float coreField(vec3 p){
+  vec3 q=p/vec3(1.,.94,.87);
+  float r=length(q);
+  vec3 d=q/max(r,.0001);
+  float lobes=.19*(sin(d.x*5.+d.z*2.)*sin(d.y*5.-d.x*2.)+.35*cos(d.z*7.+d.y*3.));
+  float texture=.009*sin(d.x*75.+d.y*18.)*cos(d.z*48.);
+  return (r-(.82+lobes+texture))*.54;
+}
+float membraneField(vec3 p){
+  // An elongated, twisted closed ribbon, with a thinner cross-section.
+  vec3 q=p/vec3(1.34,.76,1.);
+  float a=atan(q.y,q.x),r=length(q.xy);
+  vec2 section=vec2(r-(.78+.12*cos(2.*a)),q.z-.24*sin(2.*a+.4));
+  section=rot(2.*a+.35)*section;
+  return (length(section/vec2(1.,.22))-.43+.012*sin(37.*a))* .17;
+}
+float field(vec3 p){
+  p=orient(p);
+  float f=clamp(uForm,0.,2.);
+  if(f<.0001)return foldField(p);
+  if(f>1.9999)return membraneField(p);
+  if(abs(f-1.)<.0001)return coreField(p);
+  float k=fract(f);
+  float a=f<1.?foldField(p):coreField(p);
+  float b=f<1.?coreField(p):membraneField(p);
+  float blend=k*k*(3.-2.*k);
+  return mix(a,b,blend)-.045*4.*blend*(1.-blend);
 }
 vec3 normalAt(vec3 p){
   vec2 e=vec2(.0025,0.);
@@ -64,9 +92,10 @@ vec3 illuminate(vec3 n,vec3 v,vec3 l,vec3 radiance,vec3 base,vec3 f0,float rough
 
 void main(){
   vec2 uv=(gl_FragCoord.xy-.5*uResolution)/min(uResolution.x,uResolution.y);
-  vec3 ro=vec3(0.,0.,3.9),rd=normalize(vec3(uv*2.6,-2.65));
+  float lens=mix(2.6,2.35,sin(clamp(uForm,0.,2.)*1.5707963));
+  vec3 ro=vec3(0.,0.,3.9),rd=normalize(vec3(uv*lens,-2.65));
   float t=0.; bool hit=false;
-  for(int i=0;i<88;i++){
+  for(int i=0;i<112;i++){
     float d=field(ro+rd*t);
     if(d<.0025){hit=true;break;}
     t+=max(.004,d*.85);

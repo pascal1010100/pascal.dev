@@ -3,14 +3,21 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowDownRight, Bookmark, Check, Download, Pause, Play, Pencil, RotateCcw, X } from "lucide-react";
 import LivingScene from "./LivingScene";
-import { motion, MotionConfig, useReducedMotion } from "framer-motion";
+import { motion, MotionConfig } from "framer-motion";
 import { layoutSpring } from "./motion";
-import { clampInput, compositions, initialState, materials, materialIndex, parseVariations, sceneIndex, scenes, storageKey } from "./model";
+import { clampInput, compositions, forms, formIndex, initialState, materials, materialIndex, parseVariations, sceneIndex, scenes, storageKey } from "./model";
 import type { CanvasState, SceneId, Variation } from "./model";
 import styles from "./canvas.module.css";
 
 export default function LivingCanvas() {
-  const reduced = useReducedMotion();
+  // Identical SSR / first client render, then subscribe to system preference.
+  const [reduced, setReduced] = useState(false);
+  useEffect(() => {
+    const query=window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update=()=>setReduced(query.matches);
+    update();query.addEventListener("change",update);
+    return ()=>query.removeEventListener("change",update);
+  },[]);
   const [ambient, setAmbient] = useState(true);
   const [state, setState] = useState<CanvasState>(initialState);
   const [variations, setVariations] = useState<Variation[]>([]);
@@ -37,7 +44,7 @@ export default function LivingCanvas() {
   const scene = scenes[sceneIndex(state.mode)];
   const layoutKey = state.mode + "/" + state.composition;
   const animate = ambient && !reduced;
-  const frame = { scene: sceneIndex(state.mode), material: materialIndex(state.material), x: state.x, y: state.y };
+  const frame = { scene: sceneIndex(state.mode), material: materialIndex(state.material), form: formIndex(state.form), x: state.x, y: state.y };
 
   function store(next: Variation[]) {
     setVariations(next);
@@ -52,7 +59,7 @@ export default function LivingCanvas() {
     setName(""); setMessage(persisted ? "Variación guardada en este dispositivo." : "Variación disponible en esta sesión; no se pudo guardar localmente.");
   }
   function exportState() {
-    const blob = new Blob([JSON.stringify({ version: 1, ...state }, null, 2)], { type: "application/json" });
+    const blob = new Blob([JSON.stringify({ version: 2, ...state }, null, 2)], { type: "application/json" });
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url; link.download = "pascal-canvas.json"; link.click();
@@ -68,18 +75,22 @@ export default function LivingCanvas() {
     patch({ x: clampInput((clientX-r.left)/r.width*2-1), y: clampInput(1-(clientY-r.top)/r.height*2) });
   }
 
-  return <MotionConfig reducedMotion="user"><div data-living-canvas data-motion={animate?"live":"still"} className={styles.canvasRoot} data-mode={state.mode} data-material={state.material} data-composition={state.composition}>
+  return <MotionConfig reducedMotion="user"><div data-living-canvas data-motion={animate?"live":"still"} className={styles.canvasRoot} data-mode={state.mode} data-material={state.material} data-composition={state.composition} data-form={state.form}>
     <section className={styles.shell} aria-label="Laboratorio de aplicaciones inmersivas Pascal.dev">
       <header className={styles.topline}>
         <div className={styles.brand}><span className={styles.signal}/><span>Pascal<span className={styles.brandDot}>.</span>dev</span><span className={styles.brandSub}> / LAB</span></div>
-        <div className={styles.headerActions}><span className={styles.edition}>LIENZO 001 / MATERIA</span><button type="button" className={styles.motionButton} disabled={!!reduced} aria-label={animate?"Pausar movimiento":"Activar movimiento"} title={reduced?"Movimiento reducido por el sistema":undefined} onClick={()=>setAmbient(v=>!v)}>{animate?<Pause size={16}/>:<Play size={16}/>}<span>{animate?"En movimiento":"En reposo"}</span></button><button type="button" onClick={e=>openPanel("saved",e.currentTarget)} className={styles.libraryButton}><Bookmark size={16} aria-hidden="true"/> Variaciones <span>{variations.length.toString().padStart(2,"0")}</span></button></div>
+        <div className={styles.headerActions}><span className={styles.edition}>LIENZO 001 / METAMORFOSIS</span><button type="button" className={styles.motionButton} disabled={!!reduced} aria-label={animate?"Pausar movimiento":"Activar movimiento"} title={reduced?"Movimiento reducido por el sistema":undefined} onClick={()=>setAmbient(v=>!v)}>{animate?<Pause size={16}/>:<Play size={16}/>}<span>{animate?"En movimiento":"En reposo"}</span></button><button type="button" onClick={e=>openPanel("saved",e.currentTarget)} className={styles.libraryButton}><Bookmark size={16} aria-hidden="true"/> Variaciones <span>{variations.length.toString().padStart(2,"0")}</span></button></div>
       </header>
       <div className={styles.workspace}>
         <motion.div className={styles.statement} layout={animate?"position":false} layoutDependency={layoutKey} transition={{layout:layoutSpring}}>
           <motion.span key={scene.index} className={styles.eyebrow} initial={animate?{opacity:0,y:7}:false} animate={{opacity:1,y:0}} transition={{duration:.3}}>{scene.index} — {scene.note}</motion.span>
           <motion.h1 key={state.mode} initial={animate?{opacity:0,y:26}:false} animate={{opacity:1,y:0}} transition={{duration:.55,ease:[.22,1,.36,1]}}>{state.mode==="espacio"?state.title||initialState.title:scene.title}</motion.h1>
           <motion.p key={state.mode+"-description"} initial={animate?{opacity:0,y:12}:false} animate={{opacity:1,y:0}} transition={{duration:.45,delay:animate ? .06 : 0,ease:[.22,1,.36,1]}}>{state.mode==="espacio"?state.description||initialState.description:scene.description}</motion.p>
-          {state.mode==="forma"&&<button className={styles.next} onClick={()=>select("materia")}>Transformar la materia <ArrowDownRight size={20} aria-hidden="true"/></button>}
+          {state.mode==="forma"&&<div className={styles.formControls}>
+            <fieldset className={styles.materials}><legend>Geometría</legend>{forms.map((f,i)=><button key={f.id} type="button" aria-pressed={state.form===f.id} onClick={()=>patch({form:f.id})}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">{i===0?<path d="M12 3C18 1 23 10 19 16S6 24 4 15 6 4 12 3ZM12 8C8 8 8 15 12 16S17 10 12 8Z"/>:i===1?<path d="M12 3C19 0 23 9 19 13C23 20 14 23 10 19C3 23 0 14 5 10C2 3 8 1 12 3Z"/>:<path d="M2 12C4 3 18 2 22 10C24 18 8 22 2 12ZM7 12C8 7 17 7 17 12S10 17 7 12Z"/>}</svg>{f.name}</button>)}</fieldset>
+            <span className={styles.materialCharacter} aria-live="polite">{forms[formIndex(state.form)].description}</span>
+            <button className={styles.next} onClick={()=>select("materia")}>Transformar la materia <ArrowDownRight size={20} aria-hidden="true"/></button>
+          </div>}
           {state.mode==="materia"&&<fieldset className={styles.materials}><legend>Superficie óptica</legend>{materials.map(m=><button key={m.id} type="button" aria-pressed={state.material===m.id} onClick={()=>patch({material:m.id})}><span style={{background:m.color}} aria-hidden="true"/>{m.name}</button>)}<span className={styles.materialCharacter} aria-live="polite">{materials[materialIndex(state.material)].character}</span></fieldset>}
           {state.mode==="espacio"&&<div className={styles.compositionControls}><fieldset className={styles.materials}><legend>Composición</legend>{compositions.map(c=><button key={c.id} type="button" aria-pressed={state.composition===c.id} onClick={()=>patch({composition:c.id})}>{c.name}</button>)}</fieldset><button type="button" className={styles.next} onClick={e=>openPanel("edit",e.currentTarget)}><Pencil size={16} aria-hidden="true"/> Editar contenido</button></div>}
         </motion.div>
@@ -96,7 +107,7 @@ export default function LivingCanvas() {
         <nav aria-label="Herramientas del lienzo" className={styles.sceneNav}>{scenes.map(s=><button key={s.id} aria-pressed={state.mode===s.id} onClick={()=>select(s.id)}><span>{s.index}</span>{s.name}{state.mode===s.id&&<motion.span className={styles.indicator} layoutId={animate?"active-scene":undefined} transition={layoutSpring}/>}</button>)}</nav>
         <button className={styles.reset} onClick={()=>{setState(initialState);setMessage("");}} aria-label="Restablecer lienzo"><RotateCcw aria-hidden="true" size={17}/><span>Restablecer</span></button>
       </div>
-      <div className={styles.bottomline}><span>LABORATORIO DE APLICACIONES INMERSIVAS</span><span>005 — MATERIA Y LUZ</span></div>
+      <div className={styles.bottomline}><span>LABORATORIO DE APLICACIONES INMERSIVAS</span><span>006 — METAMORFOSIS</span></div>
     </section>
     <dialog className={styles.dialog} ref={dialog} aria-labelledby="panel-title" onCancel={e=>{e.preventDefault();closePanel();}} onClose={()=>{setPanel(null);panelTrigger.current?.focus();}} onClick={e=>{if(e.target===e.currentTarget)closePanel();}}>
       <div className={styles.panelInner}>
@@ -112,7 +123,7 @@ export default function LivingCanvas() {
           <button type="button" className={styles.primaryButton} onClick={save} disabled={!storageReady||variations.length>=24}><Bookmark size={17} aria-hidden="true"/> Guardar estado actual</button>
           <button type="button" className={styles.secondaryButton} onClick={exportState}><Download size={17} aria-hidden="true"/> Exportar configuración JSON</button>
           {!storageOk&&<p>El almacenamiento local no está disponible. Las variaciones de esta sesión pueden perderse al cerrar.</p>}
-          {variations.length===0?<p className={styles.empty}>Aún no hay variaciones guardadas.</p>:<ul className={styles.savedList}>{variations.map(v=><li key={v.id}><button type="button" className={styles.restore} onClick={()=>{setState({...v.state});closePanel();}}><strong>{v.name}</strong><small>{v.state.material} · {v.state.composition}</small></button><button type="button" className={styles.delete} aria-label={"Eliminar "+v.name} onClick={()=>{store(variations.filter(item=>item.id!==v.id));setMessage("Variación eliminada.");}}><X size={17}/></button></li>)}</ul>}
+          {variations.length===0?<p className={styles.empty}>Aún no hay variaciones guardadas.</p>:<ul className={styles.savedList}>{variations.map(v=><li key={v.id}><button type="button" className={styles.restore} onClick={()=>{setState({...v.state});closePanel();}}><strong>{v.name}</strong><small>{v.state.form} · {v.state.material} · {v.state.composition}</small></button><button type="button" className={styles.delete} aria-label={"Eliminar "+v.name} onClick={()=>{store(variations.filter(item=>item.id!==v.id));setMessage("Variación eliminada.");}}><X size={17}/></button></li>)}</ul>}
         </div>}
         <p className={styles.panelMessage} role="status">{message}</p>
       </div>
