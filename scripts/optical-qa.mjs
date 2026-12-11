@@ -9,7 +9,7 @@ try{
  const page=await browser.newPage({viewport:{width:1280,height:800},reducedMotion:"reduce"});
  const errors=[];page.on("pageerror",e=>errors.push(e.message));
  await page.addInitScript(()=>Object.defineProperty(navigator,"gpu",{value:undefined,configurable:true}));
- await page.goto(process.env.LAB_URL||"http://127.0.0.1:3000",{waitUntil:"domcontentloaded"});
+ await page.goto((process.env.LAB_URL||"http://127.0.0.1:3000")+"/optica",{waitUntil:"domcontentloaded"});
  const c=page.locator("canvas[data-optical-canvas][data-ready=true]");
  await c.waitFor({timeout:60000});
  assert.equal(await page.locator("[data-optical-stage]").getAttribute("data-backend"),"WebGL 2");

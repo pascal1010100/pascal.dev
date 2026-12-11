@@ -9,7 +9,7 @@ import { createMotion, stepMotion, isSettled } from "./motion";
 import type { MotionTarget } from "./motion";
 import styles from "./canvas.module.css";
 
-export default function LivingScene({ frame, ambient }: { frame: MotionTarget; ambient: boolean }) {
+export default function LivingScene({ frame, ambient, origin = false }: { frame: MotionTarget; ambient: boolean; origin?: boolean }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const fieldCanvas = useRef<HTMLCanvasElement>(null);
   const target = useRef(frame);
@@ -53,7 +53,7 @@ export default function LivingScene({ frame, ambient }: { frame: MotionTarget; a
     };
     const queue = () => { if (active && visible && !lost && !document.hidden && !raf) raf = requestAnimationFrame(draw); };
     request.current = queue;
-    try { renderer = createRenderer(el); } catch { renderer = null; }
+    try { renderer = createRenderer(el, origin); } catch { renderer = null; }
     const resize = typeof ResizeObserver !== "undefined" ? new ResizeObserver(queue) : null;
     resize?.observe(el);
     const intersection = typeof IntersectionObserver !== "undefined" ? new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; if (visible) queue(); else stop(); }) : null;
@@ -68,7 +68,7 @@ export default function LivingScene({ frame, ambient }: { frame: MotionTarget; a
     el.addEventListener("webglcontextrestored", onRestore);
     if (renderer) queue();
     const fieldElement=fieldCanvas.current;
-    if(fieldElement&&Reflect.get(navigator,"gpu")){
+    if(!origin&&fieldElement&&Reflect.get(navigator,"gpu")){
       import("./gpuField").then(async({createGpuField})=>{
         if(!active)return;
         const next=await createGpuField(fieldElement,()=>{field=null;});
@@ -86,7 +86,7 @@ export default function LivingScene({ frame, ambient }: { frame: MotionTarget; a
       el.removeEventListener("webglcontextrestored", onRestore);
       renderer?.dispose();field?.dispose();
     };
-  }, [generation]);
+  }, [generation,origin]);
   return <div className={styles.sceneSurface}>
     <Atmosphere/>
     <div className={styles.fallback} aria-hidden="true" hidden={ready}><FoldPrint/></div>

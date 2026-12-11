@@ -1,2 +1,2 @@
 import LivingCanvas from "./canvas/LivingCanvas";
-export default function Home(){return <LivingCanvas optical/>;}
+export default function Home(){return <LivingCanvas origin/>;}

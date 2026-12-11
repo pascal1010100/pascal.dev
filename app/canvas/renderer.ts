@@ -4,7 +4,7 @@ import { opticalProfile } from "./optics";
 export type SceneFrame = { scene: number; material: number; form: number; camera: number; zoom: number; x: number; y: number; time: number; quality: number };
 export type Renderer = { draw: (frame: SceneFrame) => boolean; dispose: () => void };
 
-export function createRenderer(canvas: HTMLCanvasElement): Renderer | null {
+export function createRenderer(canvas: HTMLCanvasElement, origin = false): Renderer | null {
   const gl = canvas.getContext("webgl", { alpha: true, antialias: false, premultipliedAlpha: false, depth: false, powerPreference: "low-power" });
   if (!gl) return null;
   const compile = (type: number, source: string) => {
@@ -28,7 +28,7 @@ export function createRenderer(canvas: HTMLCanvasElement): Renderer | null {
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,3,-1,-1,3]), gl.STATIC_DRAW);
   const position=gl.getAttribLocation(program,"aPosition");
   gl.enableVertexAttribArray(position); gl.vertexAttribPointer(position,2,gl.FLOAT,false,0,0);
-  const uniforms = { resolution: gl.getUniformLocation(program,"uResolution"), gesture: gl.getUniformLocation(program,"uGesture"), scene: gl.getUniformLocation(program,"uScene"), material: gl.getUniformLocation(program,"uMaterial"), time: gl.getUniformLocation(program,"uTime"), optics: gl.getUniformLocation(program,"uOptics"), form: gl.getUniformLocation(program,"uForm"), camera: gl.getUniformLocation(program,"uCamera") };
+  const uniforms = { resolution: gl.getUniformLocation(program,"uResolution"), gesture: gl.getUniformLocation(program,"uGesture"), scene: gl.getUniformLocation(program,"uScene"), material: gl.getUniformLocation(program,"uMaterial"), time: gl.getUniformLocation(program,"uTime"), optics: gl.getUniformLocation(program,"uOptics"), form: gl.getUniformLocation(program,"uForm"), camera: gl.getUniformLocation(program,"uCamera"), origin: gl.getUniformLocation(program,"uOrigin") };
   return {
     draw(frame) {
       if (gl.isContextLost()) return false;
@@ -49,7 +49,7 @@ export function createRenderer(canvas: HTMLCanvasElement): Renderer | null {
       const compact=window.matchMedia('(max-width: 900px)').matches;
       const center=compact ? .5 : Math.max(.25,Math.min(.75,frame.camera));
       const zoom=compact ? Math.min(1.05,frame.zoom) : Math.max(.85,Math.min(1.4,frame.zoom));
-      gl.uniform2f(uniforms.camera,center,zoom);
+      gl.uniform2f(uniforms.camera,center,zoom);gl.uniform1f(uniforms.origin,origin?1:0);
       // The ambient light and projected field use the same camera as the object.
       canvas.parentElement?.style.setProperty("--stage-camera",(center*100).toFixed(2)+"%");
       canvas.parentElement?.style.setProperty("--field-zoom",zoom.toFixed(3));

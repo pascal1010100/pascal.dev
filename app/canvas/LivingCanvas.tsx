@@ -11,12 +11,12 @@ import SpatialCollection from "./SpatialCollection";
 import { collectionEntries, previewState } from "./collection";
 import { motion, MotionConfig } from "framer-motion";
 import { layoutSpring } from "./motion";
-import { cameraFor, chapterFromHash, chapterDescriptions } from "./spatial";
+import { cameraFor, originCameraFor, chapterFromHash, chapterDescriptions } from "./spatial";
 import { clampInput, compositions, forms, formIndex, initialState, materials, materialIndex, parseVariations, sceneIndex, scenes, storageKey } from "./model";
 import type { CanvasState, SceneId, Variation } from "./model";
 import styles from "./canvas.module.css";
 
-export default function LivingCanvas({optical=false}:{optical?:boolean}) {
+export default function LivingCanvas({optical=false,origin=false}:{optical?:boolean;origin?:boolean}) {
   // Identical SSR / first client render, then subscribe to system preference.
   const [reduced, setReduced] = useState(false);
   const [motionReady,setMotionReady]=useState(false);
@@ -64,7 +64,7 @@ export default function LivingCanvas({optical=false}:{optical?:boolean}) {
   const animate = motionReady && ambient && !reduced;
   const entries=collectionEntries(variations);
   const displayed=collectionOpen?previewState(state,entries,selected):state;
-  const frame = { scene: sceneIndex(displayed.mode), material: materialIndex(displayed.material), form: formIndex(displayed.form), ...(collectionOpen?{camera:.74,zoom:1.03}:cameraFor(state.mode,state.composition)), x: displayed.x, y: displayed.y };
+  const frame = { scene: sceneIndex(displayed.mode), material: materialIndex(displayed.material), form: formIndex(displayed.form), ...(collectionOpen?{camera:.74,zoom:1.03}:(origin?originCameraFor:cameraFor)(state.mode,state.composition)), x: displayed.x, y: displayed.y };
   useEffect(()=>{if(collectionOpen)document.getElementById("collection-title")?.focus({preventScroll:true});},[collectionOpen]);
   function closeCollection(){setCollectionOpen(false);setSelected(null);collectionTrigger.current?.focus();}
   function applyComposition(){if(!selected)return;navigate(displayed.mode);setState({...displayed});closeCollection();}
@@ -111,11 +111,11 @@ export default function LivingCanvas({optical=false}:{optical?:boolean}) {
           {state.mode==="espacio"&&<div className={styles.compositionControls}><fieldset className={styles.materials}><legend>Composición</legend>{compositions.map(c=><button key={c.id} type="button" aria-pressed={state.composition===c.id} onClick={()=>patch({composition:c.id})}>{c.name}</button>)}</fieldset><button type="button" className={styles.next} onClick={e=>openPanel("edit",e.currentTarget)}><Pencil size={16} aria-hidden="true"/> Editar contenido</button></div>}
           </motion.div>
   );
-  return <MotionConfig reducedMotion="user"><div data-living-canvas data-engine={optical?"optical":"field"} data-motion={animate?"live":"still"} className={styles.canvasRoot} data-mode={state.mode} data-material={displayed.material} data-composition={state.composition} data-form={displayed.form} data-collection={collectionOpen?"open":"closed"}>
+  return <MotionConfig reducedMotion="user"><div data-living-canvas data-engine={origin?"origin":optical?"optical":"field"} data-motion={animate?"live":"still"} className={styles.canvasRoot} data-mode={state.mode} data-material={displayed.material} data-composition={state.composition} data-form={displayed.form} data-collection={collectionOpen?"open":"closed"}>
     <section className={styles.shell} aria-label="Laboratorio de aplicaciones inmersivas Pascal.dev">
       <header className={styles.topline}>
         <div className={styles.brand}><span className={styles.signal}/><span>Pascal<span className={styles.brandDot}>.</span>dev</span><span className={styles.brandSub}> / LAB</span></div>
-        <div className={styles.headerActions}><span className={styles.edition}>{optical?"ESTUDIO / 013":"ESTUDIO / 001"}</span>{optical&&<Link href="/lienzo" className={styles.compareLink}>Campo original</Link>}<button type="button" className={styles.motionButton} disabled={!!reduced} aria-label={animate?"Pausar movimiento":"Activar movimiento"} title={reduced?"Movimiento reducido por el sistema":undefined} onClick={()=>setAmbient(v=>!v)}>{animate?<Pause size={16}/>:<Play size={16}/>}<span>{animate?"En movimiento":"En reposo"}</span></button><button type="button" ref={collectionTrigger} aria-expanded={collectionOpen} aria-controls="spatial-collection" onClick={toggleCollection} className={styles.libraryButton}><Bookmark size={16} aria-hidden="true"/> Atlas <span>{variations.length.toString().padStart(2,"0")}</span></button></div>
+        <div className={styles.headerActions}><span className={styles.edition}>{origin?"ESTUDIO / ORIGEN":optical?"ESTUDIO / 013":"ESTUDIO / 001"}</span>{optical&&<Link href="/lienzo" className={styles.compareLink}>Campo original</Link>}<button type="button" className={styles.motionButton} disabled={!!reduced} aria-label={animate?"Pausar movimiento":"Activar movimiento"} title={reduced?"Movimiento reducido por el sistema":undefined} onClick={()=>setAmbient(v=>!v)}>{animate?<Pause size={16}/>:<Play size={16}/>}<span>{animate?"En movimiento":"En reposo"}</span></button><button type="button" ref={collectionTrigger} aria-expanded={collectionOpen} aria-controls="spatial-collection" onClick={toggleCollection} className={styles.libraryButton}><Bookmark size={16} aria-hidden="true"/> Atlas <span>{variations.length.toString().padStart(2,"0")}</span></button></div>
       </header>
       <div className={styles.workspace} data-spatial-stage>
         <div className={styles.stageIndex} aria-hidden="true">{collectionOpen?"ATLAS":scene.index}<span>{collectionOpen?(optical?" / 013":" / 010"):"/ 03"}</span></div>
@@ -123,23 +123,23 @@ export default function LivingCanvas({optical=false}:{optical?:boolean}) {
           <motion.span key={scene.index} className={styles.eyebrow} initial={animate?{opacity:0,y:7}:false} animate={{opacity:1,y:0}} transition={{duration:.3}}>{scene.index} — {optical&&state.mode==="materia"?"TSL · transmisión y luz":scene.note}</motion.span>
           <KineticTitle key={state.mode} text={state.mode==="espacio"?state.title||initialState.title:scene.title} animate={animate}/>
           <motion.p key={state.mode+"-description"} initial={animate?{opacity:0,y:12}:false} animate={{opacity:1,y:0}} transition={{duration:animate ? .55 : 0,delay:animate ? choreography.descriptionDelay : 0,ease:[.22,1,.36,1]}}>{state.mode==="espacio"?state.description||initialState.description:scene.description}</motion.p>
-          {!optical&&controls}
+          {!optical&&!origin&&controls}
         </motion.div>}
         <div className={styles.visual} role="group" aria-label={collectionOpen?"Vista previa de la composición":"Escultura interactiva; usa las flechas para orientar"} tabIndex={collectionOpen?-1:0}
           onPointerMove={e=>{if(e.pointerType!=="mouse"&&e.buttons===0)return;point(e.clientX,e.clientY,e.currentTarget);}}
           onPointerDown={e=>{if(e.isPrimary)point(e.clientX,e.clientY,e.currentTarget);}}
           onKeyDown={e=>{if(collectionOpen)return;if(!["ArrowLeft","ArrowRight","ArrowUp","ArrowDown","Home"].includes(e.key))return;e.preventDefault();if(e.key==="Home")patch({x:0,y:0});else setState(g=>({...g,x:clampInput(g.x+(e.key==="ArrowRight"?.15:e.key==="ArrowLeft"?-.15:0)),y:clampInput(g.y+(e.key==="ArrowUp"?.15:e.key==="ArrowDown"?-.15:0))}));}}>
           <span className={styles.axis} aria-hidden="true">+</span><span className={styles.axisEnd} aria-hidden="true">+</span>
-          {optical?<OpticalScene frame={frame} ambient={ambient&&!panel}/>:<LivingScene frame={frame} ambient={ambient&&!panel}/>}
+          {optical?<OpticalScene frame={frame} ambient={ambient&&!panel}/>:<LivingScene frame={frame} ambient={ambient&&!panel} origin={origin}/>}
           <div className={styles.visualHint}>{collectionOpen?(selected?"VISTA PREVIA / SIN APLICAR":"COMPOSICIÓN ACTUAL"):"Cursor · tacto · flechas"}</div>
         </div>
-        {optical&&!collectionOpen&&<div className={styles.opticalTools}>{controls}</div>}
+        {(optical||origin)&&!collectionOpen&&<div className={styles.opticalTools}>{controls}</div>}
       </div>
       <div className={styles.dock}>
         <nav aria-label="Capítulos del lienzo" className={styles.sceneNav}>{scenes.map(s=><button key={s.id} aria-pressed={state.mode===s.id} onClick={()=>select(s.id)}><span>{s.index}</span><span className={styles.chapterText}>{s.name}<small>{chapterDescriptions[s.id]}</small></span>{state.mode===s.id&&<motion.span className={styles.indicator} layoutId={animate?"active-scene":undefined} transition={layoutSpring}/>}</button>)}</nav>
         <button className={styles.reset} onClick={()=>{setCollectionOpen(false);setSelected(null);navigate("forma");setState(initialState);setMessage("");}} aria-label="Restablecer lienzo"><RotateCcw aria-hidden="true" size={17}/><span>Restablecer</span></button>
       </div>
-      <div className={styles.bottomline}><span>LABORATORIO DE APLICACIONES INMERSIVAS</span><span>{optical?"013 — CONTINUIDAD SENSORIAL":"010 — CAMPO COMPUTACIONAL"}</span></div>
+      <div className={styles.bottomline}><span>LABORATORIO DE APLICACIONES INMERSIVAS</span><span>{origin?"014 — ORIGEN":optical?"013 — CONTINUIDAD SENSORIAL":"010 — CAMPO COMPUTACIONAL"}</span></div>
     </section>
     <dialog className={styles.dialog} ref={dialog} aria-labelledby="panel-title" onCancel={e=>{e.preventDefault();closePanel();}} onClose={()=>{setPanel(null);panelTrigger.current?.focus();}} onClick={e=>{if(e.target===e.currentTarget)closePanel();}}>
       <div className={styles.panelInner}>

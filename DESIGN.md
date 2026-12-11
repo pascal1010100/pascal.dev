@@ -54,3 +54,7 @@ La materialidad transmisiva se integra en el lienzo existente. Trayectorias trid
 ## 013 — Continuidad sensorial
 
 Refinamiento a partir de capturas 012: coherencia de atmósfera, jerarquía, gestos y composición móvil. [Investigación](docs/research/13-CONTINUIDAD-SENSORIAL.md).
+
+## 014 — Origen
+
+013 rechazada como dirección artística. Recuperar superficie procedural 001, arte centrado y controles periféricos. Conservar 010 en /lienzo, 011 en /membrana y 013 en /optica; no activar campo GPU extra en 014. Validación artística pendiente.

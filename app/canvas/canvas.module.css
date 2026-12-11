@@ -367,3 +367,60 @@
 .canvasRoot[data-engine=optical] .compareLink{font-size:.6rem;min-height:40px}
 .canvasRoot[data-engine=optical] .bottomline{font-size:.53rem}
 }
+
+/* 014 — Origin. A quiet perimeter around the procedural work. */
+.canvasRoot[data-engine=origin]{--ground:#101a17;--ink:#e6ebdf;--muted:#b0c3b7;--rule:#3b5549;--accent:#c2eeb0;--wash:#315748;--surface:#21392c;background:var(--ground)}
+.canvasRoot[data-engine=origin][data-material=cobre]{--ground:#211918;--ink:#f0e4d9;--muted:#cab4a6;--rule:#574034;--accent:#f0bf98;--wash:#69443a;--surface:#37261f}
+.canvasRoot[data-engine=origin][data-material=perla]{--ground:#1b1c29;--ink:#efedf7;--muted:#c0bed0;--rule:#454759;--accent:#e0ccec;--wash:#4c476d;--surface:#302e45}
+.canvasRoot[data-engine=origin] .shell{max-width:none;padding:clamp(1rem,2.3vw,2.3rem);gap:.65rem;min-height:100svh;overflow:clip}
+.canvasRoot[data-engine=origin] .topline{border:0;z-index:5}
+.canvasRoot[data-engine=origin] .headerActions button{border:0}
+.canvasRoot[data-engine=origin] .visual{border:0;background:none!important}
+.canvasRoot[data-engine=origin] .stageIndex,.canvasRoot[data-engine=origin] .groundPlane{display:none}
+.canvasRoot[data-engine=origin] .contourField{opacity:.23}
+.canvasRoot[data-engine=origin] .lightField{width:100%;opacity:.65;background:radial-gradient(ellipse at center,var(--wash),transparent 67%)}
+.canvasRoot[data-engine=origin] .statement>p{font-size:.92rem;max-width:29ch;line-height:1.6}
+.canvasRoot[data-engine=origin] .kineticTitle{font-variation-settings:"wght" 515;letter-spacing:-.06em!important}
+.canvasRoot[data-engine=origin] .toolRail fieldset{border:0;padding:0}
+.canvasRoot[data-engine=origin] .toolRail .materials{gap:.25rem}
+.canvasRoot[data-engine=origin] .toolRail .materials button{border:0;border-radius:4px;min-height:44px;padding:.45rem .6rem}
+.canvasRoot[data-engine=origin] .toolRail .materials button[aria-pressed=true]{background:var(--surface);color:var(--accent)}
+.canvasRoot[data-engine=origin] .toolRail .materialCharacter{font-size:.72rem}
+.canvasRoot[data-engine=origin] .next{font-size:.75rem}
+.canvasRoot[data-engine=origin] .dock{border:0;z-index:4;align-items:center}
+.canvasRoot[data-engine=origin] .sceneNav{flex:0 1 31rem;gap:.25rem;padding:.25rem;background:var(--ground);border:1px solid var(--rule);border-radius:999px}
+.canvasRoot[data-engine=origin] .sceneNav button{border:0;border-radius:999px;min-height:48px;justify-content:center;padding:.5rem .65rem;font-size:.86rem}
+.canvasRoot[data-engine=origin] .sceneNav button[aria-pressed=true]{background:var(--surface);color:var(--accent)}
+.canvasRoot[data-engine=origin] .sceneNav button[aria-pressed=true] .indicator{border:0;background:none}
+.canvasRoot[data-engine=origin] .chapterText small{display:none}
+.canvasRoot[data-engine=origin] .renderLabel{left:0;right:auto;top:auto;bottom:0;font-size:.6rem}
+.canvasRoot[data-engine=origin] .visualHint{right:0;top:auto;bottom:0;max-width:none;font-size:.63rem}
+@media(min-width:901px){
+.canvasRoot[data-engine=origin] .workspace,.canvasRoot[data-engine=origin][data-mode=espacio][data-composition] .workspace{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:0;min-height:clamp(33rem,72vh,60rem)}
+.canvasRoot[data-engine=origin] .visual,.canvasRoot[data-engine=origin][data-mode=espacio][data-composition] .visual{position:absolute;inset:0;min-height:100%;max-height:none;aspect-ratio:auto;grid-column:1/-1;grid-row:1/-1;overflow:visible}
+.canvasRoot[data-engine=origin] .statement,.canvasRoot[data-engine=origin][data-mode=espacio][data-composition] .statement{grid-column:1;grid-row:2;align-self:end;max-width:20rem;margin:0;padding:0 0 2.5rem;gap:.75rem;background:none;border:0;z-index:3;text-shadow:0 2px 16px var(--ground)}
+.canvasRoot[data-engine=origin] .statement h1,.canvasRoot[data-engine=origin][data-mode=espacio][data-composition] .statement h1{font-size:clamp(2rem,3.3vw,3.7rem);line-height:1.02!important;max-width:13ch}
+.canvasRoot[data-engine=origin] .opticalTools{grid-column:3;grid-row:2;align-self:end;padding:0 0 2.5rem;max-width:19rem;justify-self:end;text-shadow:0 2px 10px var(--ground);pointer-events:none}
+.canvasRoot[data-engine=origin] .opticalTools :is(button,input,fieldset){pointer-events:auto}
+.canvasRoot[data-engine=origin][data-mode=espacio][data-composition=editorial] .statement{grid-column:3}
+.canvasRoot[data-engine=origin][data-mode=espacio][data-composition=editorial] .opticalTools{grid-column:3;grid-row:1;align-self:center;justify-self:start}
+.canvasRoot[data-engine=origin][data-mode=espacio][data-composition=immersive] .statement{grid-column:1;grid-row:1;align-self:center}
+.canvasRoot[data-engine=origin][data-collection=open] .workspace{grid-template-columns:minmax(0,.42fr) minmax(0,.58fr)}
+.canvasRoot[data-engine=origin][data-collection=open] .collectionStage{grid-column:1;grid-row:1/-1;background:none;max-width:32rem}
+.canvasRoot[data-engine=origin] .dock{justify-content:center;position:relative}
+.canvasRoot[data-engine=origin] .reset{position:absolute;right:0;font-size:.75rem}
+}
+@media(max-width:900px){
+.canvasRoot[data-engine=origin] .workspace,.canvasRoot[data-engine=origin][data-mode=espacio][data-composition] .workspace{grid-template-columns:1fr;grid-template-rows:auto auto auto;min-height:0;gap:.45rem}
+.canvasRoot[data-engine=origin] .visual,.canvasRoot[data-engine=origin][data-mode=espacio][data-composition] .visual{grid-column:1;grid-row:1;min-height:16rem;max-height:43svh;aspect-ratio:1.12;position:relative;inset:auto}
+.canvasRoot[data-engine=origin] .statement,.canvasRoot[data-engine=origin][data-mode=espacio][data-composition] .statement{grid-column:1;grid-row:2;gap:.6rem;max-width:none;margin:0;padding:.25rem 0;background:none;border:0}
+.canvasRoot[data-engine=origin] .statement h1,.canvasRoot[data-engine=origin][data-mode=espacio][data-composition] .statement h1{font-size:clamp(1.9rem,8vw,3.4rem);max-width:18ch}
+.canvasRoot[data-engine=origin] .opticalTools{grid-column:1;grid-row:3;padding-bottom:.25rem}
+.canvasRoot[data-engine=origin][data-collection=open] .collectionStage{grid-row:2}
+.canvasRoot[data-engine=origin] .sceneNav{flex:1;min-width:0}
+.canvasRoot[data-engine=origin] .sceneNav button{padding:.5rem .3rem;font-size:.76rem;gap:.25rem;min-height:44px}
+.canvasRoot[data-engine=origin] .reset{min-width:44px;justify-content:center;padding:0}
+.canvasRoot[data-engine=origin] .reset span{display:none}
+.canvasRoot[data-engine=origin] .headerActions{gap:.2rem;flex-wrap:wrap}
+.canvasRoot[data-engine=origin] .renderLabel,.canvasRoot[data-engine=origin] .visualHint{font-size:.55rem}
+}
