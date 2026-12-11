@@ -78,7 +78,7 @@ export default function LivingCanvas() {
         <motion.div className={styles.statement} layout={animate?"position":false} layoutDependency={layoutKey} transition={{layout:layoutSpring}}>
           <motion.span key={scene.index} className={styles.eyebrow} initial={animate?{opacity:0,y:7}:false} animate={{opacity:1,y:0}} transition={{duration:.3}}>{scene.index} — {scene.note}</motion.span>
           <motion.h1 key={state.mode} initial={animate?{opacity:0,y:26}:false} animate={{opacity:1,y:0}} transition={{duration:.55,ease:[.22,1,.36,1]}}>{state.mode==="espacio"?state.title||initialState.title:scene.title}</motion.h1>
-          <motion.p key={state.mode+"-description"} initial={animate?{opacity:0,y:12}:false} animate={{opacity:1,y:0}} transition={{duration:.45,delay:animate?.06:0,ease:[.22,1,.36,1]}}>{state.mode==="espacio"?state.description||initialState.description:scene.description}</motion.p>
+          <motion.p key={state.mode+"-description"} initial={animate?{opacity:0,y:12}:false} animate={{opacity:1,y:0}} transition={{duration:.45,delay:animate ? .06 : 0,ease:[.22,1,.36,1]}}>{state.mode==="espacio"?state.description||initialState.description:scene.description}</motion.p>
           {state.mode==="forma"&&<button className={styles.next} onClick={()=>select("materia")}>Transformar la materia <ArrowDownRight size={20} aria-hidden="true"/></button>}
           {state.mode==="materia"&&<fieldset className={styles.materials}><legend>Acabado</legend>{materials.map(m=><button key={m.id} type="button" aria-pressed={state.material===m.id} onClick={()=>patch({material:m.id})}><span style={{background:m.color}} aria-hidden="true"/>{m.name}</button>)}</fieldset>}
           {state.mode==="espacio"&&<div className={styles.compositionControls}><fieldset className={styles.materials}><legend>Composición</legend>{compositions.map(c=><button key={c.id} type="button" aria-pressed={state.composition===c.id} onClick={()=>patch({composition:c.id})}>{c.name}</button>)}</fieldset><button type="button" className={styles.next} onClick={e=>openPanel("edit",e.currentTarget)}><Pencil size={16} aria-hidden="true"/> Editar contenido</button></div>}
@@ -118,4 +118,4 @@ export default function LivingCanvas() {
       </div>
     </dialog>
   </div></MotionConfig>;
-
+}
