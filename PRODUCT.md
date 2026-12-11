@@ -1,4 +1,4 @@
-# Producto
+# Producto — Pascal.dev, laboratorio de ingeniería creativa
 
 <!-- impeccable:product-schema 1 -->
 
@@ -6,17 +6,43 @@
 
 web
 
-## Público y propósito
+## Propósito y visión
 
-Este proyecto es un laboratorio creativo de Pascal.dev para construir experiencias digitales sorprendentes y explorar lo que permiten las técnicas y herramientas del equipo. Cada experimento parte de una pregunta y la convierte en algo que se puede tocar, manipular o recorrer. La experiencia va primero. La explicación, el código y la evidencia ayudan a entender lo que descubrimos después.
+Un espacio independiente de investigación, aprendizaje y desarrollo creativo de Pascal.dev. Convergen arte, ciencia, diseño, tecnología e ingeniería para comprender cómo las experiencias digitales transforman la percepción, la comprensión y la interacción humana.
 
-## Capacidades y alcance
+Convertir curiosidad en conocimiento, conocimiento en creación y creación en capacidades propias. El laboratorio explora lo que todavía podemos llegar a hacer; el portafolio profesional, en otro repositorio, demuestra lo que sabemos hacer.
 
-- El blog y el catálogo de estrategias son material heredado. Sus rutas siguen disponibles mientras se explora la nueva experiencia del laboratorio.
-- Cada pieza puede tener su propia dirección artística y su propio medio. La navegación, el acceso por teclado y la documentación dan continuidad entre experimentos.
-- Los experimentos enseñan un mecanismo y separan las observaciones de las hipótesis. Los ejemplos ficticios se identifican como tales.
-- El rediseño se prueba primero en local. El portafolio publicado vive en otro repositorio.
+## Público y utilidad
 
-## Evidencia disponible
+- Primero, nosotros como estudio: aprender haciendo, comprender fundamentos, comparar mecanismos, documentar hallazgos y mejorar nuestra práctica.
+- Después, diseñadores, desarrolladores y personas curiosas: experimentar directamente y acceder a explicaciones y código comprensibles.
+- Para Pascal.dev: transferir técnicas verificadas a productos y clientes cuando resuelvan una necesidad real, sin uniformar sus identidades ni experimentar en producción.
 
-El repositorio contiene dos colecciones MDX en `content/blog` y `content/estrategias`. Las cifras promocionales y las afirmaciones de resultados requieren evidencia antes de reutilizarse.
+## Esencia
+
+Curiosidad, experimentación, originalidad, precisión, sensibilidad humana y evolución acumulativa. Una pregunta dirige la investigación; la tecnología es un medio, no el objetivo. La experiencia va primero en una obra; la explicación y la evidencia permiten comprenderla después.
+
+## Nivel de exigencia
+
+Aspirar a un estudio independiente de investigación y desarrollo digital: excelencia artística, profundidad tecnológica y experiencia humana. No confundir complejidad, novedad, cantidad de librerías ni espectacularidad con calidad. Una pieza debe tener intención, comportamiento coherente, accesibilidad y evidencia proporcionada a sus afirmaciones.
+
+## Arquitectura de producto
+
+Cuatro espacios complementarios, como dirección acordada, todavía no como rutas implementadas:
+
+- Experiencias: obras curadas con intención y lenguaje visual propios.
+- Playground: controles y prototipos para aislar variables, aprender y comparar técnicas.
+- Investigación: preguntas, fundamentos, observaciones, resultados y límites.
+- Ingeniería: código, arquitectura, pruebas, rendimiento y patrones candidatos a transferencia.
+
+Una investigación puede generar varios resultados relacionados; no duplicar el conocimiento ni convertir todas las obras en paneles técnicos.
+
+## Alcance actual
+
+Se conserva la portada, Pliegue, Contrapeso y el archivo editorial. Los experimentos comparten acceso, documentación y continuidad, pero no una estética obligatoria. El blog y las estrategias son material heredado; cifras promocionales y resultados requieren evidencia antes de reutilizarse. No presentar ejemplos ficticios como resultados reales.
+
+El desarrollo puede realizarse en la nube con GitHub, CI y previews de Vercel; el entorno local es opcional. No fusionar ni publicar en producción sin autorización explícita.
+
+## Éxito y evolución
+
+La etapa actual es experimentación con transición a investigación sistemática. Se progresa por evidencia y no por fechas, cantidad de piezas o herramientas instaladas. Ver [modelo de investigación y madurez](docs/RESEARCH-MODEL.md) y [contrato de experimentos](docs/EXPERIMENT-CONTRACT.md).
