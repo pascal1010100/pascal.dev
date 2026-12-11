@@ -20,7 +20,7 @@ export async function GET() {
     <priority>1.0</priority>
   </url>
   
-  ${['/laboratorio', '/laboratorio/contrapeso', '/archivo'].map(path => `<url><loc>${BASE_URL}${path}</loc></url>`).join('')}
+  ${['/laboratorio', '/laboratorio/estudio', '/laboratorio/contrapeso', '/archivo'].map(path => `<url><loc>${BASE_URL}${path}</loc></url>`).join('')}
 
   <!-- Blog index -->
   <url>

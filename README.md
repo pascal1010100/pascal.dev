@@ -17,9 +17,10 @@ Investigación independiente donde arte, ciencia, diseño, tecnología e ingenie
 | / | Portada e índice de experimentos |
 | /laboratorio | Pliegue. Compara color por fibra y luz rasante sobre la misma geometría |
 | /laboratorio/contrapeso | Contrapeso. Desplaza el énfasis de una frase con tipografía variable |
+| /laboratorio/estudio | Estudio 01: geometría, SVG y Canvas 2D |
 | /archivo | Mesa de pruebas, guías, estrategias y recursos de la etapa editorial |
 
-Experiencias, playground, investigación e ingeniería son la dirección futura, no cuatro secciones ya construidas.
+El primer playground combina investigación e ingeniería en /laboratorio/estudio. La arquitectura completa de cuatro espacios sigue en evolución.
 
 ## Trabajo en la nube y entorno opcional local
 

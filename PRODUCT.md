@@ -28,7 +28,7 @@ Aspirar a un estudio independiente de investigación y desarrollo digital: excel
 
 ## Arquitectura de producto
 
-Cuatro espacios complementarios, como dirección acordada, todavía no como rutas implementadas:
+Cuatro espacios complementarios, como dirección acordada; el primer playground se encuentra en /laboratorio/estudio, sin implementar aún cuatro secciones completas:
 
 - Experiencias: obras curadas con intención y lenguaje visual propios.
 - Playground: controles y prototipos para aislar variables, aprender y comparar técnicas.

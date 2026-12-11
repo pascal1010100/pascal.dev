@@ -41,3 +41,7 @@ No implementar cuatro aplicaciones separadas por defecto. Mantener navegación, 
 ## Criterios antes de aprobar un cambio visual
 
 Definir intención, alcance, estados y criterio de éxito; elegir el mecanismo mínimo suficiente; comparar con el punto de partida en reposo y movimiento; revisar dispositivos, reflow, foco, tacto, accesibilidad y fallback; medir el coste cuando aplique. Registrar evidencia, defectos y límites. No rediseñar la portada ni cambiar identidades sin una decisión de alcance explícita.
+
+## Estudio 01
+
+Playground independiente en /laboratorio/estudio: dos vistas equivalentes, parámetros compartidos, estética técnica contenida en verde oscuro y explicación del mecanismo. La obra original conserva su dirección. Protocolo: [01 — Pliegue](docs/research/01-PLIEGUE.md).
