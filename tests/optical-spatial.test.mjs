@@ -1,0 +1,3 @@
+import {test} from "node:test";import assert from "node:assert/strict";import {spatialPoint,cameraOffset} from "../app/membrane/spatialGeometry.js";
+test("La misma topología cierra durante toda la metamorfosis",()=>{for(const f of [0,.5,1,1.5,2])for(const u of [0,.31,.8,1]){const a=spatialPoint(u,0,f),b=spatialPoint(u,1,f);assert.ok(a.every((v,i)=>Number.isFinite(v)&&Math.abs(v-b[i])<1e-9));const c=spatialPoint(0,u,f),d=spatialPoint(1,u,f);assert.ok(c.every((v,i)=>Math.abs(v-d[i])<1e-9));}});
+test("Cámara contextual y formas diferentes",()=>{assert.equal(cameraOffset(.5,1,6.8),0);assert.ok(cameraOffset(.7,1.8,6.8)>0);assert.ok(cameraOffset(.3,1.8,6.8)<0);assert.notDeepEqual(spatialPoint(.2,.3,0),spatialPoint(.2,.3,2));});

@@ -54,3 +54,7 @@ Campo computacional opcional WebGPU/WGSL integrado con cámara y gesto. [Investi
 ## 011
 
 La portada se convierte en Membrana translúcida; /lienzo conserva la experiencia previa. [Investigación](docs/research/11-MEMBRANA.md).
+
+## 012
+
+Recuperar la aplicación espacial completa como portada. Un único motor óptico activo, escena continua, metamorfosis, cámara contextual y Atlas. /lienzo conserva 010; /membrana conserva 011. [Investigación](docs/research/12-SIMBIOSIS-OPTICA.md).

@@ -18,3 +18,5 @@ corepack pnpm dev
 ```
 
 Baseline aprobado: 079f3186257cd2084ec44ced69698fd31795e211. No merge ni producción sin autorización.
+
+012: portada óptica integrada; /lienzo conserva 010 y /membrana conserva 011. Configuraciones siguen en almacenamiento local.

@@ -1,2 +1,2 @@
-import Membrane from "./membrane/Membrane";
-export default function Home(){return <Membrane/>;}
+import LivingCanvas from "./canvas/LivingCanvas";
+export default function Home(){return <LivingCanvas optical/>;}

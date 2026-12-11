@@ -9,7 +9,7 @@ try{
  const page=await browser.newPage({viewport:{width:1280,height:800},reducedMotion:"reduce"});
  const errors=[];page.on("pageerror",e=>errors.push(e.message));
  await page.addInitScript(()=>Object.defineProperty(navigator,"gpu",{value:undefined,configurable:true}));
- await page.goto(process.env.LAB_URL||"http://127.0.0.1:3000",{waitUntil:"domcontentloaded"});
+ await page.goto((process.env.LAB_URL||"http://127.0.0.1:3000")+"/membrana",{waitUntil:"domcontentloaded"});
  await page.locator("canvas[data-membrane][data-ready=true]").waitFor({timeout:60000});
  assert.equal(await page.locator("[data-membrane-experience]").getAttribute("data-backend"),"WebGL 2");
  const canvas=page.locator("canvas[data-membrane]");

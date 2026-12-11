@@ -46,3 +46,7 @@ Un plano de partículas generado en GPU amplía la atmósfera sin añadir contro
 ## 011
 
 Cámara óptica de luz fría, malla translúcida, líneas físicas de fondo y controles contextuales. La diferencia visual debe comprobarse en navegador.
+
+## 012 — Simbiosis óptica
+
+La materialidad transmisiva se integra en el lienzo existente. Trayectorias tridimensionales detrás del objeto, luz contextual y cámara compartida. La navegación, contenido y Atlas permanecen integrados; no un nuevo hero independiente.

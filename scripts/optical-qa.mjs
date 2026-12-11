@@ -1,0 +1,36 @@
+import {createRequire} from "node:module";
+import assert from "node:assert/strict";
+import {mkdirSync} from "node:fs";
+mkdirSync("lab-captures",{recursive:true});
+const require=createRequire(import.meta.url);
+const {chromium}=require(process.env.LAB_PLAYWRIGHT||"playwright");
+const browser=await chromium.launch({headless:true,args:["--no-sandbox","--use-angle=swiftshader","--enable-unsafe-swiftshader"]});
+try{
+ const page=await browser.newPage({viewport:{width:1280,height:800},reducedMotion:"reduce"});
+ const errors=[];page.on("pageerror",e=>errors.push(e.message));
+ await page.addInitScript(()=>Object.defineProperty(navigator,"gpu",{value:undefined,configurable:true}));
+ await page.goto(process.env.LAB_URL||"http://127.0.0.1:3000",{waitUntil:"domcontentloaded"});
+ const c=page.locator("canvas[data-optical-canvas][data-ready=true]");
+ await c.waitFor({timeout:60000});
+ assert.equal(await page.locator("[data-optical-stage]").getAttribute("data-backend"),"WebGL 2");
+ const handle=await c.elementHandle();
+ const wait=async(k,v)=>page.waitForFunction(([k,v])=>document.querySelector("[data-optical-canvas]")?.getAttribute("data-rendered-"+k)===v,[k,v.toFixed(3)],{timeout:30000});
+ await page.screenshot({path:"lab-captures/012-forma.png",fullPage:true});
+ const first=await c.screenshot();
+ await page.getByRole("button",{name:"Núcleo",exact:true}).click();await wait("form",1);
+ assert.notDeepEqual(await c.screenshot(),first);
+ await page.getByRole("button",{name:/02 Materia/}).click();await wait("scene",1);
+ await page.getByRole("button",{name:"Perla",exact:true}).click();await wait("material",2);
+ await page.screenshot({path:"lab-captures/012-materia.png",fullPage:true});
+ await page.getByRole("button",{name:/03 Espacio/}).click();await wait("scene",2);
+ await page.getByRole("button",{name:"Editorial",exact:true}).click();
+ await page.getByRole("button",{name:/Atlas/}).click();
+ await page.getByRole("button",{name:/Umbral/}).click();await wait("form",2);
+ assert.equal(await handle.evaluate(x=>x===document.querySelector("[data-optical-canvas]")),true);
+ await page.getByRole("button",{name:"Cerrar atlas"}).click();await wait("form",1);
+ await page.setViewportSize({width:390,height:844});
+ await page.screenshot({path:"lab-captures/012-mobile.png",fullPage:true});
+ assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+ assert.deepEqual(errors,[]);
+ console.log("PASS: optical WebGL2, morph, material, spatial chapters, atlas reversible, canvas persistent, mobile");
+}finally{await browser.close();}
