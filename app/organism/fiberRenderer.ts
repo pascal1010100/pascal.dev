@@ -18,7 +18,8 @@ void main(){
  float time=uTime*.12;
  float angle=l*1.256637+.34+form*.28;
  float x=t*3.12-1.46;
- float pinch=exp(-pow((t-.37)*4.1,2.));
+ float d=(t-.37)*4.1;
+ float pinch=exp(-d*d);
  float spread=.09+.63*(1.-pinch)+.16*form;
  float twist=2.4*t+angle+.27*sin(t*6.+time);
  float ripple=.035*sin(t*35.+s*17.+l*2.+time*2.)+.016*sin(t*67.+s*37.+seed*5.);
@@ -44,9 +45,9 @@ void main(){
  float alpha=(.075+.095*ridge+.035*pinch)*fade*(.62+.38*seed)*(.78+.22*z);
  // The same fabric opens a quiet reading region, not a separate card.
  float textSide=mix(1.,-1.,closeup);
- float quiet=smoothstep(.05,.9,p.x*textSide)*smoothstep(.85,.15,abs(p.y+.02));
+ float quiet=smoothstep(.05,.9,p.x*textSide)*(1.-smoothstep(.15,.85,abs(p.y+.02)));
  alpha*=1.-quiet*.84;
- alpha*=1.-atlas*.68*smoothstep(-.25,.75,p.x)*smoothstep(.9,.1,abs(p.y));
+ alpha*=1.-atlas*.68*smoothstep(-.25,.75,p.x)*(1.-smoothstep(.1,.9,abs(p.y)));
  vInk=vec4(color,clamp(alpha,0.,.35));
 }`;
 const frag=`precision mediump float;varying vec4 vInk;void main(){gl_FragColor=vInk;}`;
