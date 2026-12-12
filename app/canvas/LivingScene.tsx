@@ -26,12 +26,16 @@ export default function LivingScene({ frame, ambient, origin = false }: { frame:
     let raf = 0, active = true, visible = true, lost = false;
     let current = createMotion(target.current);
     let previous = 0, lastDraw = 0, time = 0, lastReady = false;
+    // A context recreation must not expose the previous canvas as ready.
+    setReady(false);
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     const stop = () => { cancelAnimationFrame(raf); raf = 0; previous = 0; lastDraw = 0; };
     const report = (value: boolean) => { if (value !== lastReady) { lastReady = value; setReady(value); } };
     const draw = (now: number) => {
       raf = 0;
       if (!active || !visible || lost || document.hidden || !renderer) return;
+      // A temporary zero-size layout is not a GPU failure. Resize/visibility observers will request the latest frame.
+      if (!el.clientWidth || !el.clientHeight) return;
       const next = target.current;
       const moving = atmosphere.current && !reduced.matches;
       const interval = moving ? 1000 / 30 : 0;
@@ -56,8 +60,10 @@ export default function LivingScene({ frame, ambient, origin = false }: { frame:
     try { renderer = createRenderer(el, origin); } catch { renderer = null; }
     const resize = typeof ResizeObserver !== "undefined" ? new ResizeObserver(queue) : null;
     resize?.observe(el);
+    if(el.parentElement)resize?.observe(el.parentElement);
     const intersection = typeof IntersectionObserver !== "undefined" ? new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; if (visible) queue(); else stop(); }) : null;
-    intersection?.observe(el);
+    const visibilityTarget=origin ? (el.closest("[data-spatial-stage]") || el) : el;
+    intersection?.observe(visibilityTarget);
     const visibility = () => { if (document.hidden) stop(); else queue(); };
     const onLost = (e: Event) => { e.preventDefault(); lost = true; stop(); report(false); };
     const onRestore = () => setGeneration(g => g + 1);

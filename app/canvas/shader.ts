@@ -115,6 +115,17 @@ void main(){
   float coat=clamp(uOptics.w,0.,1.);
   float wave=.5+.5*sin(a*3.+q.z*4.);
   float groove=.5+.5*cos(a*92.+q.z*9.);
+  if(uOrigin>.5){
+    vec3 a0=mix(vec3(.08,.28,.25),vec3(.42,.72,.60),wave);
+    vec3 a1=mix(vec3(.27,.10,.09),vec3(.90,.47,.25),wave);
+    vec3 a2=mix(vec3(.25,.23,.41),vec3(.85,.80,.94),wave);
+    vec3 pigment=mix(mix(a0,a1,clamp(uMaterial,0.,1.)),a2,clamp(uMaterial-1.,0.,1.));
+    vec3 original=pigment*(.22+.88*max(dot(n,light),0.))*(.86+.14*groove);
+    original+=vec3(.88,.91,.82)*pow(max(dot(reflect(-light,n),v),0.),45.)*.72;
+    original+=mix(pigment,vec3(.72,.90,.88),.6)*pow(1.-nv,2.)*.35;
+    original+=.028*max(dot(n,vec3(0.,-1.,0.)),0.);
+    gl_FragColor=vec4(pow(max(original,vec3(0.)),vec3(.85)),1.);return;
+  }
   vec3 baseA=mix(vec3(.055,.23,.18),vec3(.29,.58,.43),wave);
   vec3 baseB=mix(vec3(.34,.10,.045),vec3(.86,.42,.19),wave);
   vec3 baseC=mix(vec3(.31,.31,.46),vec3(.79,.74,.89),wave);
@@ -136,17 +147,6 @@ void main(){
   col+=film*pearl*pow(1.-nv,1.6)*.18;
   float rim=pow(1.-nv,2.6)*max(dot(n,normalize(vec3(.7,.35,-.6))),0.);
   col+=rim*mix(vec3(.24,.52,.42),base,.35)*.40;
-  if(uOrigin>.5){
-    vec3 a0=mix(vec3(.08,.28,.25),vec3(.42,.72,.60),wave);
-    vec3 a1=mix(vec3(.27,.10,.09),vec3(.90,.47,.25),wave);
-    vec3 a2=mix(vec3(.25,.23,.41),vec3(.85,.80,.94),wave);
-    vec3 pigment=mix(mix(a0,a1,clamp(uMaterial,0.,1.)),a2,clamp(uMaterial-1.,0.,1.));
-    vec3 original=pigment*(.22+.88*max(dot(n,light),0.))*(.86+.14*groove);
-    original+=vec3(.88,.91,.82)*pow(max(dot(reflect(-light,n),v),0.),45.)*.72;
-    original+=mix(pigment,vec3(.72,.90,.88),.6)*pow(1.-nv,2.)*.35;
-    original+=.028*max(dot(n,vec3(0.,-1.,0.)),0.);
-    gl_FragColor=vec4(pow(max(original,vec3(0.)),vec3(.85)),1.);return;
-  }
   // Soft display mapping and gamma for the procedural linear-light palette.
   col=col/(col+vec3(.65));
   col=pow(max(col,vec3(0.)),vec3(1./2.2));

@@ -12,17 +12,21 @@ try{
  const canvas=root.locator("[data-main-canvas][data-ready=true]");
  await canvas.waitFor({timeout:60000});
  const original=await canvas.elementHandle();
- const wait=async(k,v)=>page.waitForFunction(([k,v])=>document.querySelector("[data-main-canvas]")?.getAttribute("data-rendered-"+k)===v,[k,v.toFixed(3)],{timeout:30000});
+ const wait=async(k,v)=>{
+   try{await canvas.scrollIntoViewIfNeeded();await page.waitForFunction(([k,v])=>document.querySelector("[data-main-canvas]")?.getAttribute("data-rendered-"+k)===v,[k,v.toFixed(3)],{timeout:30000});}
+   catch(error){console.error("FRAME DIAGNOSTIC",JSON.stringify(await page.evaluate(()=>{const c=document.querySelector("[data-main-canvas]"),r=c?.getBoundingClientRect(),root=document.querySelector("[data-engine=origin]");return {root:{...root?.dataset},canvas:{...c?.dataset},rect:r?.toJSON(),width:c?.clientWidth,height:c?.clientHeight,scrollY,innerHeight,hidden:document.hidden,hash:location.hash};})));await page.screenshot({path:"lab-captures/014-failure.png",fullPage:true});throw error;}
+ };
+ const chapter=async(name,scene)=>{const button=root.getByRole("button",{name});await button.click();await page.waitForFunction(mode=>document.querySelector("[data-engine=origin]")?.getAttribute("data-mode")===mode,["forma","materia","espacio"][scene]);assert.equal(await button.getAttribute("aria-pressed"),"true");await wait("scene",scene);};
  assert.equal(await root.locator("[data-field-ready]").getAttribute("data-field-ready"),"false");
  await page.screenshot({path:"lab-captures/014-forma.png",fullPage:true});
  const pixels=await canvas.screenshot();
  await root.getByRole("button",{name:"Núcleo",exact:true}).click();await wait("form",1);
  assert.notDeepEqual(await canvas.screenshot(),pixels);
- await root.getByRole("button",{name:/02 Materia/}).click();await wait("scene",1);
+ await chapter(/02 Materia/,1);
  await root.getByRole("button",{name:"Perla",exact:true}).click();await wait("material",2);
  await page.screenshot({path:"lab-captures/014-materia.png",fullPage:true});
- await root.getByRole("button",{name:/03 Espacio/}).click();await wait("scene",2);
- await root.getByRole("button",{name:"Editorial",exact:true}).click();
+ await chapter(/03 Espacio/,2);
+ await root.getByRole("button",{name:"Editorial",exact:true}).click();await wait("camera",.30);
  await root.getByRole("button",{name:/Atlas/}).click();
  await root.getByRole("button",{name:/Umbral/}).click();await wait("form",2);
  assert.equal(await original.evaluate(c=>c===document.querySelector("[data-main-canvas]")),true);

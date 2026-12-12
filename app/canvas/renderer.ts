@@ -59,6 +59,9 @@ export function createRenderer(canvas: HTMLCanvasElement, origin = false): Rende
       canvas.dataset.renderedScene=frame.scene.toFixed(3);
       canvas.dataset.renderedMaterial=frame.material.toFixed(3);
       canvas.dataset.renderedForm=frame.form.toFixed(3);
+      canvas.dataset.renderedCamera=center.toFixed(3);
+      canvas.dataset.renderedX=frame.x.toFixed(3);
+      canvas.dataset.renderedTime=frame.time.toFixed(4);
       return true;
     },
     dispose(){gl.deleteBuffer(buffer);gl.deleteProgram(program);}
