@@ -66,3 +66,7 @@ Priorizar percepción, continuidad y fluidez sobre incorporación de nuevas tecn
 ## 014 — Origen
 
 013 rechazada como dirección artística. Recuperar sombreado original 001, escena centrada, contenido y herramientas periféricos. Conservar las investigaciones anteriores. La aprobación artística requiere revisión humana.
+
+## 015 — Organismo espacial
+
+Prototipo aislado del storyboard aprobado para evaluación, no dirección artística certificada. /origen conserva 014.

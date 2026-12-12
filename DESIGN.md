@@ -58,3 +58,7 @@ Refinamiento a partir de capturas 012: coherencia de atmósfera, jerarquía, ges
 ## 014 — Origen
 
 013 rechazada como dirección artística. Recuperar superficie procedural 001, arte centrado y controles periféricos. Conservar 010 en /lienzo, 011 en /membrana y 013 en /optica; no activar campo GPU extra en 014. Validación artística pendiente.
+
+## 015
+
+Campo fibroso de profundidad procedural y espacios negativos; navegación superior y contenido contextual. Ver [protocolo](docs/research/15-ORGANISMO.md).
