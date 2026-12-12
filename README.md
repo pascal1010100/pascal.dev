@@ -1,32 +1,15 @@
-# Pascal.dev · Laboratorio de ingeniería creativa
+# Pascal.dev · Laboratorio de aplicaciones inmersivas
 
-Investigación independiente donde arte, ciencia, diseño, tecnología e ingeniería convergen. Aprender construyendo, comprender mecanismos, comparar alternativas y transformar descubrimientos en capacidades propias de Pascal.dev.
+Un lienzo digital vivo de arte computacional y aplicaciones inmersivas.
+
+## Aplicación
+La ruta / concentra Forma, Materia, Espacio y Variaciones. Guarda configuraciones en el navegador y exporta JSON. No requiere cuenta ni backend. El código anterior permanece en Git; las rutas editoriales se redirigen de forma temporal al lienzo.
 
 ## Documentación
+[Producto](PRODUCT.md) · [Diseño](DESIGN.md) · [Instrucciones](AGENTS.md) · [Historia del lienzo](docs/LIVING-CANVAS.md) · [Modelo de investigación](docs/RESEARCH-MODEL.md)
 
-- [PRODUCT.md](PRODUCT.md): propósito, esencia, público y alcance.
-- [DESIGN.md](DESIGN.md): dirección artística y contratos de experiencia.
-- [Modelo de investigación](docs/RESEARCH-MODEL.md): disciplinas, evolución y prioridades.
-- [Contrato de experimentos](docs/EXPERIMENT-CONTRACT.md): ficha, pruebas y evidencia.
-- [AGENTS.md](AGENTS.md): instrucciones operativas.
-
-## Rutas actuales
-
-| Ruta | Experiencia |
-| --- | --- |
-| / | Portada e índice de experimentos |
-| /laboratorio | Pliegue. Compara color por fibra y luz rasante sobre la misma geometría |
-| /laboratorio/contrapeso | Contrapeso. Desplaza el énfasis de una frase con tipografía variable |
-| /laboratorio/estudio | Estudio 01: geometría, SVG y Canvas 2D |
-| /archivo | Mesa de pruebas, guías, estrategias y recursos de la etapa editorial |
-
-El primer playground combina investigación e ingeniería en /laboratorio/estudio. La arquitectura completa de cuatro espacios sigue en evolución.
-
-## Trabajo en la nube y entorno opcional local
-
-GitHub es la base versionada; GitHub Actions verifica cambios y Vercel genera previews de ramas. Usar el commit exacto para la evaluación y no publicar en producción sin autorización. El portafolio vive en otro repositorio.
-
-Node.js 24.x y pnpm 10.18.2 (declarado en package.json). Usar solo pnpm.
+## Desarrollo
+Node 24.x y pnpm 10.18.2. GitHub Actions y Vercel Preview.
 
 ```sh
 corepack pnpm install --frozen-lockfile
@@ -34,4 +17,8 @@ corepack pnpm check
 corepack pnpm dev
 ```
 
-En Rex, si se usa localmente, separar Desarrollo y Calidad. Comprobar recorrido, teclado, tacto, reflow y movimiento reducido. La ruta /contacto es heredada y no tiene servicio de envío activo; no usarla para captar datos reales.
+Baseline aprobado: 079f3186257cd2084ec44ced69698fd31795e211. No merge ni producción sin autorización.
+
+012: portada óptica integrada; /lienzo conserva 010 y /membrana conserva 011. Configuraciones siguen en almacenamiento local.
+
+014: portada Origen. Referencia conservada en archive/origen-014-baseline. [Estudio artístico y estabilización](docs/research/ART-DIRECTION-RESEARCH.md).

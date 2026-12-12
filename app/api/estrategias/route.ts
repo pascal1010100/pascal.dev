@@ -1,6 +1,1 @@
-import { NextResponse } from "next/server";
-import { getAllStrategies } from "@/lib/mdx";
-
-export async function GET() {
-  return NextResponse.json(getAllStrategies());
-}
+export async function GET(){return Response.json({error:"Este recurso pertenece a una etapa anterior del proyecto."},{status:410});}

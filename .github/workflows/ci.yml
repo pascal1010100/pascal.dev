@@ -12,7 +12,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   quality:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -27,3 +27,25 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm check
+      - name: Browser QA (software WebGL)
+        env:
+          LAB_PLAYWRIGHT: ${{ runner.temp }}/lab-browser/node_modules/playwright
+        run: |
+          npm install --prefix "$RUNNER_TEMP/lab-browser" --no-save --no-audit --no-fund playwright@1.56.1
+          "$RUNNER_TEMP/lab-browser/node_modules/.bin/playwright" install --with-deps chromium
+          pnpm start --hostname 127.0.0.1 >/tmp/lab-server.log 2>&1 &
+          SERVER=$!
+          trap 'kill "$SERVER" 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:3000/ >/dev/null && break; sleep 1; done
+          node scripts/origin-qa.mjs
+          node scripts/optical-qa.mjs
+          node scripts/membrane-qa.mjs
+          node scripts/browser-qa.mjs
+      - name: Preserve visual QA captures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: immersive-lab-captures
+          path: lab-captures/
+          if-no-files-found: ignore
+          retention-days: 7

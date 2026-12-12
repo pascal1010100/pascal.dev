@@ -1,47 +1,60 @@
-# Dirección artística — Laboratorio Pascal.dev
+# Laboratorio de aplicaciones inmersivas — dirección 004
 
-## Intención
+La forma procedural y su dirección cromática aprobadas se mantienen. La interfaz completa comparte sus estados y ocupa el viewport como un espacio de creación. Sin cabecera/footer de sitio editorial ni navegación hacia contenido heredado.
 
-El visitante debe poder descubrir, percibir, explorar y comprender. La belleza surge de una relación coherente entre idea, forma, comportamiento y materialidad. La excelencia no depende de una estética oscura, futurista, editorial o de una técnica determinada. Cada obra tiene libertad artística dentro de un marco común de calidad.
+## Composición
+- Marca integrada y ligera; una escena persistente, una declaración legible, una barra de herramientas.
+- Forma y Materia conservan la relación entre gesto, escultura y acabado.
+- Espacio cambia la función y distribución: Equilibrio, Inmersiva, Editorial. El contenido es editable en un panel contextual.
+- Variaciones es una herramienta secundaria que guarda estados reales; no una galería de ejemplos ficticios.
+- La escena permanece montada al cambiar de modo. Los controles no bloquean la navegación ni la lectura.
 
-## Principios de diseño
+## Criterios
+Preservar la identidad de la pieza aprobada, permitiendo evolución medida del shader y renderer, composición y jerarquía propias, controles nativos y teclado, foco, tacto, reflow y reduced motion. Validar de forma independiente renderizado GPU, fluidez y percepción antes de declarar excelencia. No añadir dependencias solo por novedad.
 
-- Originalidad: partir de una pregunta propia y traducirla a una gramática visual; las referencias informan, no se copian.
-- Intención: forma, tipografía, color, profundidad, luz, textura y movimiento deben aportar percepción, significado o interacción.
-- Composición: jerarquía, proporción, ritmo, contraste, espacio negativo y legibilidad antes de añadir complejidad.
-- Materialidad y comportamiento: definir qué parece ser la pieza, cómo responde, cuándo permanece quieta y cómo se recupera de una interrupción.
-- Narrativa: orientar, permitir acceso directo y ofrecer continuidad sin bloquear navegación o imponer movimiento.
-- Sensibilidad humana: teclado, tacto, foco, lectura, ergonomía, movimiento reducido y alternativas estáticas cuando correspondan.
-- Refinamiento: evaluar tanto en reposo como en movimiento, en navegador y tamaños reales. No dar por verificado lo que solo se ha descrito.
+## Evolución
+Nuevos materiales, escenas, narrativa y paradigmas de interacción entran como capacidades del lienzo, no como páginas desconectadas. La documentación histórica queda en GitHub.
 
-## Cuatro experiencias de uso (dirección futura)
+## Movimiento
 
-| Espacio | Carácter y criterio |
-| --- | --- |
-| Experiencias | La obra es protagonista. Interacción expresiva, controles imprescindibles, explicación accesible después. |
-| Playground | Herramienta de aprendizaje: controles precisos, unidades, valores iniciales, restablecimiento, comparaciones equivalentes y límites claros. |
-| Investigación | Lectura y comprensión; preguntas, diagramas, resultados, fuentes y distinción entre hipótesis y evidencia. |
-| Ingeniería | Referencias técnicas reproducibles, código, pruebas y métricas contextualizadas. |
+El espacio visual se extiende fuera del marco de una demo. La interfaz y la escena transitan juntas; cada gesto tiene respuesta física. El movimiento ambiental puede detenerse y respeta la preferencia del sistema. La navegación no depende de la animación. Ver docs/research/04-CONTINUIDAD.md.
 
-No implementar cuatro aplicaciones separadas por defecto. Mantener navegación, acceso profundo y relación entre la obra y su investigación. No saturar las piezas artísticas de controles técnicos.
+## Materialidad 005
 
-## Sistema actual que se conserva
+Mineral, Cobre y Perla definen respuesta a la luz y ambiente, no solo color. El acabado comparte el movimiento físico y no introduce otra escena. [Protocolo](docs/research/05-MATERIALIDAD.md).
 
-- Índice y navegación en grafito, texto claro y acento verde para acciones. Geist se usa en el nombre, los títulos y los controles.
-- El índice abre con una pieza real y continúa con preguntas que enlazan a cada experimento. Las miniaturas proceden de las piezas.
-- Las obras tienen identidad propia. Comparten navegación, enlaces directos, feedback de foco, controles nativos, notas y una versión en reposo.
-- Lectura y orden de foco siguen el mismo orden visual. En móvil se recompone el contenido en una columna.
+## Metamorfosis 006
 
-## Piezas existentes
+El lienzo permite pasar de Pliegue a Núcleo y Membrana con movimiento físico y lente contextual. Conservar composición y controles; no imponer recorrido. Ver [protocolo](docs/research/06-METAMORFOSIS.md).
 
-- **Pliegue** mantiene una geometría de 66 curvas y permite comparar color por fibra con luz rasante. Canvas 2D dibuja en respuesta a entradas y resize. Un SVG derivado de la geometría muestra la pieza antes del primer dibujo o cuando Canvas falla.
-- **Contrapeso** explora el peso de Geist mediante una frase legible y un foco tipográfico desplazable. Las posiciones de Forma, Guía y Mirada se pueden recuperar directamente. Con movimiento reducido, los pesos se actualizan de inmediato.
-- **Mesa de pruebas** se conserva en el archivo con la portada y el diagrama de la etapa editorial.
+## Arquitectura espacial 007
 
-## Criterios antes de aprobar un cambio visual
+La escena ocupa el espacio de trabajo; la cámara reencuadra con la función. Capítulos navegables con historial y acceso directo. En móvil se conserva flujo natural y escena centrada. [Protocolo](docs/research/07-ARQUITECTURA-ESPACIAL.md).
 
-Definir intención, alcance, estados y criterio de éxito; elegir el mecanismo mínimo suficiente; comparar con el punto de partida en reposo y movimiento; revisar dispositivos, reflow, foco, tacto, accesibilidad y fallback; medir el coste cuando aplique. Registrar evidencia, defectos y límites. No rediseñar la portada ni cambiar identidades sin una decisión de alcance explícita.
+## Atlas 008
 
-## Estudio 01
+La colección habita el escenario, reemplaza el modal de variaciones y mantiene un único canvas. Vista previa reversible y composición aplicada son estados distintos. [Protocolo](docs/research/08-ATLAS.md).
 
-Playground independiente en /laboratorio/estudio: dos vistas equivalentes, parámetros compartidos, estética técnica contenida en verde oscuro y explicación del mecanismo. La obra original conserva su dirección. Protocolo: [01 — Pliegue](docs/research/01-PLIEGUE.md).
+## Presencia 009
+
+Un campo de luz y contornos acompaña la cámara, la tipografía entra por palabras y la interfaz se reduce a lo necesario. [Protocolo](docs/research/09-PRESENCIA.md).
+
+## Campo computacional 010
+
+Un plano de partículas generado en GPU amplía la atmósfera sin añadir controles ni sustituir la escultura. Alternativa progresiva según capacidad del dispositivo.
+
+## 011
+
+Cámara óptica de luz fría, malla translúcida, líneas físicas de fondo y controles contextuales. La diferencia visual debe comprobarse en navegador.
+
+## 012 — Simbiosis óptica
+
+La materialidad transmisiva se integra en el lienzo existente. Trayectorias tridimensionales detrás del objeto, luz contextual y cámara compartida. La navegación, contenido y Atlas permanecen integrados; no un nuevo hero independiente.
+
+## 013 — Continuidad sensorial
+
+Refinamiento a partir de capturas 012: coherencia de atmósfera, jerarquía, gestos y composición móvil. [Investigación](docs/research/13-CONTINUIDAD-SENSORIAL.md).
+
+## 014 — Origen
+
+013 rechazada como dirección artística. Recuperar superficie procedural 001, arte centrado y controles periféricos. Conservar 010 en /lienzo, 011 en /membrana y 013 en /optica; no activar campo GPU extra en 014. Validación artística pendiente.

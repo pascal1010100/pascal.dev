@@ -2,6 +2,9 @@
 const nextConfig = {
   output: 'standalone',
   reactStrictMode: true,
+  async redirects() {
+    return ['archivo', 'blog', 'estrategias', 'recursos', 'laboratorio', 'buscar', 'contacto', 'acerca-de'].map(path => ({ source: '/' + path + '/:path*', destination: '/', permanent: false }));
+  },
   experimental: {
     serverActions: {}, // ← CORREGIDO AQUÍ
   },
