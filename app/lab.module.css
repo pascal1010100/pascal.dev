@@ -1,0 +1,294 @@
+.surface, .masthead, .footer {
+  --ground: #10151b;
+  --ink: #eef2ef;
+  --muted: #b8c3c8;
+  --line: #46515a;
+  --signal: #c7f66c;
+  background: var(--ground);
+  color: var(--ink);
+}
+
+.masthead, .footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem max(1rem, calc((100vw - 95rem) / 2), 4vw);
+  font-size: .9rem;
+}
+
+.masthead {
+  min-height: 4rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.wordmark {
+  font-size: clamp(1.18rem, 2.4vw, 1.6rem);
+  font-weight: 810;
+  letter-spacing: -.04em;
+  white-space: nowrap;
+}
+
+.wordmark span, .intro h1 span {
+  color: var(--signal);
+}
+
+.masthead nav {
+  display: flex;
+  gap: clamp(.85rem, 3vw, 2rem);
+  align-items: center;
+}
+
+.masthead nav a, .footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+.footer {
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+}
+
+.masthead a:hover, .footer a:hover, .action:hover {
+  text-decoration: underline;
+  text-underline-offset: .3em;
+}
+
+.skip {
+  position: absolute;
+  inset-inline-start: 1rem;
+  top: .75rem;
+  z-index: 100;
+  background: #c7f66c;
+  color: #10151b;
+  padding: .65rem 1rem;
+  transform: translateY(-180%);
+}
+
+.skip:focus {
+  transform: none;
+}
+
+.surface a:focus-visible, .masthead a:focus-visible, .footer a:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 4px;
+}
+
+.hero, .collection, .archive {
+  padding-inline: max(1rem, calc((100vw - 95rem) / 2), 4vw);
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+  padding-top: clamp(1.5rem, 5vw, 5rem);
+  padding-bottom: clamp(2rem, 6vw, 6rem);
+  gap: clamp(1.25rem, 5vw, 5rem);
+}
+
+.intro {
+  display: grid;
+  align-content: space-between;
+  min-width: 0;
+  gap: clamp(1.5rem, 5vw, 5rem);
+  padding-block: .5rem;
+}
+
+.intro h1, .archive h1 {
+  letter-spacing: -.055em;
+  line-height: .91;
+  font-size: clamp(3rem, 7.5vw, 8.2rem);
+  font-weight: 790;
+}
+
+.intro p, .archive > p {
+  max-width: 35ch;
+  line-height: 1.45;
+  color: var(--muted);
+  font-size: clamp(1.07rem, 1.9vw, 1.45rem);
+}
+
+.action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  gap: .55rem;
+  margin-top: .8rem;
+  color: var(--signal);
+  font-weight: 700;
+}
+
+.feature {
+  min-width: 0;
+  display: grid;
+  align-content: space-between;
+  background: #1b161b;
+  border: 1px solid #65534d;
+  color: #f5e6ce;
+}
+
+.featureArt {
+  --print-ink: #f5c892;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  min-height: 0;
+  aspect-ratio: 1.55;
+  background: radial-gradient(ellipse at 52% 49%, #45313a, transparent 72%);
+}
+
+.featureArt svg {
+  width: 100%;
+  height: 100%;
+  transition: scale 300ms ease-out;
+}
+
+.feature:hover svg {
+  scale: 1.035;
+}
+
+.featureCaption {
+  border-top: 1px solid #65534d;
+  padding: clamp(.85rem, 2vw, 1.55rem);
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 1rem;
+}
+
+.featureCaption h2 {
+  font-size: clamp(1.7rem, 3.2vw, 3rem);
+  line-height: 1;
+  font-weight: 755;
+  letter-spacing: -.035em;
+}
+
+.featureCaption p {
+  margin-top: .45rem;
+  color: #e2cbb2;
+}
+
+.collection {
+  padding-top: clamp(1.65rem, 4vw, 4rem);
+  padding-bottom: clamp(2rem, 6vw, 6rem);
+  border-top: 1px solid var(--line);
+}
+
+.collection > h2, .archiveList h2 {
+  font-size: clamp(1.75rem, 3.4vw, 3.4rem);
+  line-height: 1;
+  letter-spacing: -.035em;
+  font-weight: 760;
+}
+
+.catalog, .archiveList {
+  margin-top: clamp(1.35rem, 3vw, 2.5rem);
+}
+
+.catalog li, .archiveList li {
+  border-top: 1px solid var(--line);
+}
+
+.catalog li:last-child, .archiveList li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.entry, .archiveList a {
+  display: grid;
+  grid-template-columns: minmax(6rem, .26fr) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(.75rem, 2.7vw, 2.5rem);
+  padding-block: clamp(.7rem, 1.35vw, 1.35rem);
+}
+
+.entry:hover h3, .archiveList a:hover h2 {
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+
+.entry h3 {
+  font-size: clamp(1.3rem, 2.35vw, 2.35rem);
+  font-weight: 740;
+  line-height: 1.05;
+  letter-spacing: -.03em;
+}
+
+.entry p, .archiveList p {
+  color: var(--muted);
+  margin-top: .4rem;
+  line-height: 1.45;
+}
+
+.foldThumb, .typeThumb {
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  aspect-ratio: 1.85;
+  display: grid;
+  place-items: center;
+}
+
+.foldThumb {
+  background: #2e242d;
+}
+
+.foldThumb svg {
+  width: 92%;
+  height: 100%;
+}
+
+.typeThumb {
+  background: #f2e8ab;
+  color: #252315;
+  display: flex;
+  justify-content: center;
+  font-size: clamp(.65rem, 2vw, 1.7rem);
+  font-weight: 350;
+  letter-spacing: -.08em;
+}
+
+.typeThumb strong {
+  font-weight: 900;
+}
+
+.archive {
+  min-height: 70vh;
+  padding-block: clamp(2rem, 6vw, 6rem);
+}
+
+.archive > p {
+  margin-top: 1rem;
+}
+
+.archiveList a {
+  grid-template-columns: 1fr auto;
+}
+
+@media (max-width: 51rem) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .intro {
+    gap: 1.3rem;
+  }
+
+  .intro h1 {
+    font-size: clamp(2.95rem, 11vw, 6rem);
+  }
+
+  .featureArt {
+    aspect-ratio: 1.65;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .featureArt svg {
+    transition: none;
+  }
+
+  .feature:hover svg {
+    scale: none;
+  }
+}

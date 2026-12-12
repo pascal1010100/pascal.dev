@@ -1,13 +1,13 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
-import { blogPosts } from '@/data/blog';
+import { getAllBlogPosts } from '@/lib/mdx';
 
 interface ArchiveEntry {
   year: number;
   months: {
     month: number;
     monthName: string;
-    posts: typeof blogPosts;
+    posts: ReturnType<typeof getAllBlogPosts>;
   }[];
 }
 
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 
 export default function ArchivePage() {
   // Group posts by year and month
-  const archiveData = blogPosts.reduce<ArchiveEntry[]>((acc, post) => {
+  const archiveData = getAllBlogPosts().reduce<ArchiveEntry[]>((acc, post) => {
     const postDate = new Date(post.date);
     const year = postDate.getFullYear();
     const month = postDate.getMonth();

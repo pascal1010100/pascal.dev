@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { Clock, MessageSquare } from 'lucide-react';
+import { Clock } from 'lucide-react';
 import { BlogPost } from '@/types/blog';
 
 interface BlogCardProps {
@@ -11,7 +11,7 @@ export function BlogCard({ post }: BlogCardProps) {
   return (
     <article className="group relative flex flex-col space-y-4 rounded-2xl border border-gray-800 bg-gradient-to-br from-gray-900/50 to-gray-800/30 p-6 transition-all hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10">
       <div className="absolute -inset-1 rounded-xl bg-gradient-to-r from-primary/20 via-purple-500/20 to-blue-500/20 opacity-0 blur-sm transition-all group-hover:opacity-100" />
-      
+
       <div className="relative aspect-video overflow-hidden rounded-lg">
         <Image
           src={post.image}
@@ -53,8 +53,17 @@ export function BlogCard({ post }: BlogCardProps) {
             </span>
             <span className="text-gray-600">•</span>
             <span className="flex items-center text-muted-foreground">
-              <MessageSquare className="mr-1 h-4 w-4" />
-              0 comentarios
+              <div className="flex items-center gap-2">
+                <div className="relative h-5 w-5 overflow-hidden rounded-full">
+                  <Image
+                    src={post.authorAvatar || (typeof post.author === 'object' ? post.author.avatar : "/images/team/pascal.jpg")}
+                    alt="Author"
+                    fill
+                    className="object-cover"
+                  />
+                </div>
+                <span>{typeof post.author === 'string' ? post.author : post.author.name}</span>
+              </div>
             </span>
           </div>
         </div>

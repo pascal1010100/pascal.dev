@@ -1,0 +1,126 @@
+.study {
+  --boundary: #5d5945;
+  --ground: #232119;
+  --ink: #f8edbd;
+  color: var(--ink);
+  background: var(--ground);
+  min-height: calc(100svh - 9rem);
+  padding: clamp(1rem, 5vw, 5rem);
+}
+
+.study header > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  text-decoration: underline;
+  text-underline-offset: .26em;
+}
+
+.study h1 {
+  font-size: clamp(2.65rem, 8vw, 7.5rem);
+  font-weight: 810;
+  letter-spacing: -.047em;
+  line-height: .94;
+}
+
+.study header p {
+  max-width: 43ch;
+  margin-top: .95rem;
+  font-size: clamp(1.05rem, 1.9vw, 1.35rem);
+}
+
+.panel {
+  margin-block: clamp(1.5rem, 5vw, 4rem);
+}
+
+.specimen {
+  min-height: clamp(13rem, min(36vw, 35svh), 26rem);
+  padding: clamp(.85rem, 4vw, 4rem);
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  align-items: baseline;
+  column-gap: .22em;
+  row-gap: .12em;
+  background: #f2e8ab;
+  color: #252315;
+  font-size: clamp(2.1rem, 8vw, 8rem);
+  line-height: .93;
+  letter-spacing: -.045em;
+}
+
+.specimen span {
+  transition: font-weight 120ms ease-out;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .8rem 2rem;
+  align-items: end;
+  padding-block: .85rem;
+  border-bottom: 1px solid var(--boundary);
+}
+
+.controls label {
+  display: grid;
+  flex: 1 1 16rem;
+  max-width: 34rem;
+}
+
+.controls input {
+  width: 100%;
+  min-height: 2.75rem;
+  accent-color: #f2e8ab;
+}
+
+.controls div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+}
+
+.controls button {
+  min-height: 2.75rem;
+  padding-inline: .65rem;
+  border: 1px solid var(--boundary);
+}
+
+.controls button[aria-pressed="true"] {
+  color: #252315;
+  background: #f2e8ab;
+}
+
+.study :is(a, button, input):focus-visible {
+  outline: 2px solid #f2e8ab;
+  outline-offset: 4px;
+}
+
+.note {
+  display: grid;
+  grid-template-columns: 1fr minmax(12rem, 25rem);
+  gap: .75rem 2rem;
+}
+
+.note h2 {
+  font-size: clamp(1.65rem, 4vw, 3.6rem);
+  font-weight: 740;
+  line-height: 1.04;
+  letter-spacing: -.035em;
+}
+
+.note p {
+  color: #e1d5a1;
+}
+
+@media (max-width: 42rem) {
+  .note {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .specimen span {
+    transition: none;
+  }
+}

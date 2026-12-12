@@ -4,7 +4,7 @@ import { Card, CardHeader, CardTitle, CardContent, CardFooter } from '@/componen
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { ArrowRight, Zap, DollarSign, Clock, CheckCircle, BookOpen, ShoppingCart, Star, TrendingUp, Settings, FileText } from 'lucide-react';
-import { Estrategia } from '../../types/estrategia';
+import { StrategyMetadata } from '@/lib/mdx';
 
 // Mapeo de categorías a iconos y colores
 const categoryIcons: Record<string, { icon: React.ReactNode; color: string }> = {
@@ -22,15 +22,15 @@ const renderDifficultyStars = (level: string) => {
     'Intermedio': 2,
     'Avanzado': 3
   };
-  
+
   const starCount = levels[level as keyof typeof levels] || 1;
-  
+
   return (
     <div className="flex items-center">
       {[...Array(3)].map((_, i) => (
-        <Star 
-          key={i} 
-          className={`h-3 w-3 ${i < starCount ? 'fill-yellow-400 text-yellow-400' : 'text-gray-300'}`} 
+        <Star
+          key={i}
+          className={`h-3 w-3 ${i < starCount ? 'fill-yellow-400 text-yellow-400' : 'text-gray-300'}`}
         />
       ))}
       <span className="text-xs text-muted-foreground ml-1">{level}</span>
@@ -39,12 +39,12 @@ const renderDifficultyStars = (level: string) => {
 };
 
 interface StrategyCardProps {
-  estrategia: Estrategia;
+  estrategia: StrategyMetadata;
 }
 
 export function StrategyCard({ estrategia }: StrategyCardProps) {
   const categoryInfo = categoryIcons[estrategia.category || 'default'] || categoryIcons.default;
-  
+
   return (
     <Card className="h-full overflow-hidden transition-all duration-300 hover:shadow-lg flex flex-col group border border-border/50 hover:border-primary/20">
       <Link href={`/estrategias/${estrategia.slug}`} className="block h-full">
@@ -56,7 +56,7 @@ export function StrategyCard({ estrategia }: StrategyCardProps) {
             fill
             className="object-cover group-hover:scale-105 transition-transform duration-500"
           />
-          
+
           {/* Badge de categoría */}
           <div className="absolute top-4 left-4 z-20 flex items-center space-x-2">
             <span className={`inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium ${categoryInfo.color}`}>
@@ -64,14 +64,14 @@ export function StrategyCard({ estrategia }: StrategyCardProps) {
               <span className="ml-1">{estrategia.category}</span>
             </span>
           </div>
-          
+
           {/* Nivel de dificultad */}
           {estrategia.difficulty && (
             <div className="absolute bottom-4 left-4 z-20">
               {renderDifficultyStars(estrategia.difficulty)}
             </div>
           )}
-          
+
           {/* Modelo de precios */}
           {estrategia.pricingStrategy && (
             <div className="absolute top-4 right-4 z-20">
@@ -82,11 +82,11 @@ export function StrategyCard({ estrategia }: StrategyCardProps) {
             </div>
           )}
         </div>
-        
+
         <CardHeader className="pb-3 relative">
           {/* Línea decorativa */}
           <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary to-secondary opacity-0 group-hover:opacity-100 transition-opacity" />
-          
+
           <CardTitle className="text-xl font-bold line-clamp-2 group-hover:text-primary transition-colors">
             {estrategia.title}
           </CardTitle>
@@ -125,9 +125,9 @@ export function StrategyCard({ estrategia }: StrategyCardProps) {
               </h4>
               <div className="flex flex-wrap gap-1.5">
                 {estrategia.automationTools.slice(0, 4).map((tool, i) => (
-                  <Badge 
-                    key={i} 
-                    variant="outline" 
+                  <Badge
+                    key={i}
+                    variant="outline"
                     className="text-xs px-2 py-0.5 bg-background/50 backdrop-blur-sm border-border/30 group-hover:border-primary/30 transition-colors"
                   >
                     {tool}
@@ -163,7 +163,7 @@ export function StrategyCard({ estrategia }: StrategyCardProps) {
           <div className="flex items-center text-xs text-muted-foreground group-hover:text-foreground transition-colors">
             <Clock className="h-3.5 w-3.5 mr-1.5" />
             {estrategia.readTime || '5 min'} de lectura
-            
+
             {estrategia.difficulty && (
               <>
                 <span className="mx-2 text-border">•</span>
@@ -173,10 +173,10 @@ export function StrategyCard({ estrategia }: StrategyCardProps) {
               </>
             )}
           </div>
-          
-          <Button 
-            variant="ghost" 
-            size="sm" 
+
+          <Button
+            variant="ghost"
+            size="sm"
             className="text-primary group/button px-2.5 py-1.5 h-auto text-sm font-medium bg-background/50 backdrop-blur-sm border border-border/30 group-hover:border-primary/50 rounded-lg transition-all duration-300 hover:bg-primary/10 hover:shadow-sm hover:shadow-primary/10"
           >
             Ver estrategia

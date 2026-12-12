@@ -1,10 +1,8 @@
 "use client";
 
-import { Mail, Github, Twitter, Linkedin, Send, Box, Search, MessageSquare, FileText, Code, Zap, ChevronRight } from "lucide-react";
+import { Mail, Github, Twitter, Linkedin, Box, Search, MessageSquare, FileText, Zap, ChevronRight } from "lucide-react";
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { TrustBadges } from "@/components/ui/trust-badges";
+import { Input, TrustBadges } from "@/components/ui";
 import { cn } from "@/lib/utils";
 
 const navigation = {
@@ -13,21 +11,15 @@ const navigation = {
     { name: 'Estrategias', href: '/estrategias', icon: Zap },
     { name: 'Recursos', href: '/recursos', icon: FileText },
     { name: 'Blog', href: '/blog', icon: MessageSquare },
-    { name: 'Tutoriales', href: '/tutoriales', icon: Code },
   ],
   resources: [
-    { name: 'Documentación', href: '/docs' },
-    { name: 'Guías', href: '/guias' },
-    { name: 'Plantillas', href: '/plantillas' },
-    { name: 'Herramientas', href: '/herramientas' },
-    { name: 'Comunidad', href: '/comunidad' },
+    { name: 'Todos los Recursos', href: '/recursos' },
+    { name: 'Estrategias', href: '/estrategias' },
+    { name: 'Blog', href: '/blog' },
   ],
   company: [
-    { name: 'Sobre Mí', href: '/sobre-mi' },
-    { name: 'Proyectos', href: '/proyectos' },
-    { name: 'Testimonios', href: '/testimonios' },
+    { name: 'Acerca de', href: '/acerca-de' },
     { name: 'Contacto', href: '/contacto' },
-    { name: 'Prensa', href: '/prensa' },
   ],
   social: [
     {
@@ -38,13 +30,13 @@ const navigation = {
     },
     {
       name: 'GitHub',
-      href: 'https://github.com/tuusuario',
+      href: 'https://github.com/pascal-dev-real', // Updated placeholder
       icon: Github,
-      username: 'github.com/tuusuario',
+      username: 'github.com/pascal-dev',
     },
     {
       name: 'LinkedIn',
-      href: 'https://linkedin.com',
+      href: 'https://linkedin.com/in/pascaldev',
       icon: Linkedin,
       username: 'in/pascaldev',
     },
@@ -58,8 +50,6 @@ const navigation = {
   legal: [
     { name: 'Términos de Servicio', href: '/terminos' },
     { name: 'Política de Privacidad', href: '/privacidad' },
-    { name: 'Política de Cookies', href: '/cookies' },
-    { name: 'Aviso Legal', href: '/aviso-legal' },
   ],
 };
 
@@ -70,8 +60,8 @@ interface FooterLinkProps {
 }
 
 const FooterLink = ({ href, children, className = '' }: FooterLinkProps) => (
-  <Link 
-    href={href} 
+  <Link
+    href={href}
     className={cn(
       "text-sm text-muted-foreground hover:text-foreground transition-colors flex items-center gap-1.5 group",
       className
@@ -85,35 +75,7 @@ const FooterLink = ({ href, children, className = '' }: FooterLinkProps) => (
 export default function Footer() {
   return (
     <footer className="border-t bg-background/80 backdrop-blur-sm mt-24">
-      {/* Sección de suscripción */}
-      <div className="bg-gradient-to-r from-primary/5 to-primary/10 py-12">
-        <div className="container px-4 mx-auto">
-          <div className="max-w-4xl mx-auto text-center">
-            <h2 className="text-2xl md:text-3xl font-bold tracking-tight mb-4">
-              ¿Listo para llevar tus habilidades al siguiente nivel?
-            </h2>
-            <p className="text-muted-foreground max-w-2xl mx-auto mb-8">
-              Suscríbete a mi newsletter y recibe contenido exclusivo, estrategias avanzadas y recursos gratuitos directamente en tu bandeja de entrada.
-            </p>
-            <form className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
-              <Input
-                type="email"
-                placeholder="tu@email.com"
-                className="flex-1 min-w-0 bg-background/80 backdrop-blur-sm"
-                aria-label="Dirección de correo electrónico"
-                required
-              />
-              <Button type="submit" className="gap-2 font-medium">
-                Suscribirse
-                <Send className="w-4 h-4" />
-              </Button>
-            </form>
-            <p className="text-xs text-muted-foreground mt-3">
-              Respetamos tu privacidad. Cancelar la suscripción en cualquier momento.
-            </p>
-          </div>
-        </div>
-      </div>
+
 
       {/* Sección principal del footer */}
       <div className="container px-4 py-16 mx-auto">
@@ -127,7 +89,7 @@ export default function Footer() {
             <p className="text-sm text-muted-foreground leading-relaxed">
               Estrategias avanzadas de monetización con tecnología e IA para emprendedores y nómadas digitales. Aprende a crear ingresos pasivos y vive la libertad financiera.
             </p>
-            
+
             {/* Buscador */}
             <div className="relative">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
@@ -206,8 +168,8 @@ export default function Footer() {
           <p>© {new Date().getFullYear()} pascal.dev. Todos los derechos reservados.</p>
           <div className="flex flex-wrap justify-center gap-4 mt-4 md:mt-0">
             {navigation.legal.map((item) => (
-              <Link 
-                key={item.name} 
+              <Link
+                key={item.name}
                 href={item.href}
                 className="hover:text-foreground transition-colors text-xs"
               >

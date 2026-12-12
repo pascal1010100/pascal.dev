@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
-import { estrategias } from "@/data/estrategias";
+import { getAllStrategies } from "@/lib/mdx";
 
 export async function GET() {
-  return NextResponse.json(estrategias);
+  return NextResponse.json(getAllStrategies());
 }

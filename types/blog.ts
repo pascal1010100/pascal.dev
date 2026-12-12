@@ -2,16 +2,17 @@ export interface BlogPost {
   slug: string;
   title: string;
   description: string;
-  content: string;
+  content?: string;
   image: string;
   date: string;
   category: string;
-  tags: string[];
-  readTime: string;
-  author: {
+  tags?: string[];
+  readTime?: string;
+  author: string | {
     name: string;
     avatar: string;
   };
+  authorAvatar?: string;
 }
 
 export interface Category {
