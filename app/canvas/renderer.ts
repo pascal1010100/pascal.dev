@@ -1,10 +1,11 @@
 import { vertexSource, fragmentSource } from "./shader";
 import { opticalProfile } from "./optics";
+import {studyFragmentSource} from "../estudio-forma/studyShader";
 
 export type SceneFrame = { scene: number; material: number; form: number; camera: number; zoom: number; x: number; y: number; time: number; quality: number };
 export type Renderer = { draw: (frame: SceneFrame) => boolean; dispose: () => void };
 
-export function createRenderer(canvas: HTMLCanvasElement, origin = false): Renderer | null {
+export function createRenderer(canvas: HTMLCanvasElement, origin = false, study = false): Renderer | null {
   const gl = canvas.getContext("webgl", { alpha: true, antialias: false, premultipliedAlpha: false, depth: false, powerPreference: "low-power" });
   if (!gl) return null;
   const compile = (type: number, source: string) => {
@@ -14,7 +15,7 @@ export function createRenderer(canvas: HTMLCanvasElement, origin = false): Rende
     if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) { gl.deleteShader(s); return null; }
     return s;
   };
-  const vertex = compile(gl.VERTEX_SHADER, vertexSource), fragment = compile(gl.FRAGMENT_SHADER, fragmentSource);
+  const vertex = compile(gl.VERTEX_SHADER, vertexSource), fragment = compile(gl.FRAGMENT_SHADER, study ? studyFragmentSource : fragmentSource);
   if (!vertex || !fragment) { if(vertex)gl.deleteShader(vertex); if(fragment)gl.deleteShader(fragment); return null; }
   const program = gl.createProgram();
   if (!program) { gl.deleteShader(vertex); gl.deleteShader(fragment); return null; }

@@ -37,11 +37,13 @@ jobs:
           SERVER=$!
           trap 'kill "$SERVER" 2>/dev/null || true' EXIT
           for i in $(seq 1 30); do curl -fsS http://127.0.0.1:3000/ >/dev/null && break; sleep 1; done
-          node scripts/organism-qa.mjs
+          node scripts/browser-qa.mjs
+          node scripts/study-qa.mjs
           # Legacy Origen retains a known independent failure; its exact result remains visible in the main engineering branch.
           node scripts/optical-qa.mjs
           node scripts/membrane-qa.mjs
-          node scripts/browser-qa.mjs
+          # Known experimental failure remains a separate, explicit check after stable routes.
+          node scripts/organism-qa.mjs
       - name: Preserve visual QA captures
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

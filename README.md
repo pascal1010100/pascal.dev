@@ -24,3 +24,5 @@ Baseline aprobado: 079f3186257cd2084ec44ced69698fd31795e211. No merge ni producc
 014: portada Origen. Referencia conservada en archive/origen-014-baseline. [Estudio artístico y estabilización](docs/research/ART-DIRECTION-RESEARCH.md).
 
 015: rama experimental de Organismo espacial; /origen conserva 014. No merge.
+
+Restauración: / y /lienzo usan motor 010; /organismo conserva 016 no validado; /estudio-forma es un estudio aislado de superficie, no una evolución aprobada. La prueba experimental se conserva explícitamente al final de CI.

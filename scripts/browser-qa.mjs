@@ -11,7 +11,7 @@ try {
   // Preserve the GPU buffer only for pixel validation in this test.
   await page.addInitScript(() => { const original=HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext=function(type,options){return original.call(this,type,type==="webgl"?{...options,preserveDrawingBuffer:true}:options);}; });
   await page.addInitScript(()=>Object.defineProperty(navigator,"gpu",{value:undefined,configurable:true}));
-  await page.goto((process.env.LAB_URL || "http://127.0.0.1:3000")+"/lienzo",{waitUntil:"domcontentloaded",timeout:30000});
+  await page.goto((process.env.LAB_URL || "http://127.0.0.1:3000"),{waitUntil:"domcontentloaded",timeout:30000});
   await page.locator("canvas[data-ready=true]").waitFor({state:"visible",timeout:20000});
   assert.equal(await page.locator("[data-field-ready]").getAttribute("data-field-ready"),"false");
   console.log("PASS: alternativa sin WebGPU");
@@ -111,7 +111,7 @@ const gpuBrowser=await chromium.launch({headless:true,args:["--no-sandbox","--en
 try{
  const page=await gpuBrowser.newPage({viewport:{width:1280,height:800},reducedMotion:"reduce"});
  const errors=[];page.on("pageerror",e=>errors.push(e.message));
- await page.goto((process.env.LAB_URL || "http://127.0.0.1:3000")+"/lienzo",{waitUntil:"domcontentloaded"});
+ await page.goto((process.env.LAB_URL || "http://127.0.0.1:3000"),{waitUntil:"domcontentloaded"});
  const supported=await page.evaluate(async()=>{try{return !!(await navigator.gpu?.requestAdapter({powerPreference:"low-power"}));}catch{return false;}});
  if(!supported){console.log("SKIP: runner sin adaptador WebGPU; alternativa WebGL comprobada");}
  else{
