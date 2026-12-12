@@ -9,16 +9,20 @@ try{
  await page.goto(process.env.LAB_URL||"http://127.0.0.1:3000");
  const c=page.locator("[data-fiber-canvas][data-ready=true]");await c.waitFor({timeout:60000});const handle=await c.elementHandle();
  const wait=(key,value)=>page.waitForFunction(([k,v])=>document.querySelector("[data-fiber-canvas]")?.dataset[k]===v,[key,value.toFixed(3)],{timeout:30000});
- const before=await c.screenshot();await page.screenshot({path:"lab-captures/015-forma.png",fullPage:true});
+ assert.ok(Number(await c.getAttribute("data-depth"))>0);
+ assert.equal(Number(await c.getAttribute("data-triangles")),57344);
+ const before=await c.screenshot();await page.screenshot({path:"lab-captures/016-forma.png",fullPage:true});
+ await page.getByRole("group",{name:/Campo de fibras interactivo/}).focus();await page.keyboard.press("ArrowRight");await wait("x",.15);assert.notDeepEqual(await c.screenshot(),before);
+ await page.keyboard.press("Home");await wait("x",0);
  await page.getByRole("button",{name:"Núcleo",exact:true}).click();await wait("form",1);assert.notDeepEqual(await c.screenshot(),before);
  await page.getByRole("button",{name:"Materia",exact:true}).click();await wait("scene",1);
- await page.getByRole("button",{name:"Cobre",exact:true}).click();await wait("material",1);await page.screenshot({path:"lab-captures/015-materia.png",fullPage:true});
- await page.getByRole("button",{name:"Espacio",exact:true}).click();await wait("scene",2);await page.screenshot({path:"lab-captures/015-espacio.png",fullPage:true});
+ await page.getByRole("button",{name:"Cobre",exact:true}).click();await wait("material",1);await page.screenshot({path:"lab-captures/016-materia.png",fullPage:true});
+ await page.getByRole("button",{name:"Espacio",exact:true}).click();await wait("scene",2);await page.screenshot({path:"lab-captures/016-espacio.png",fullPage:true});
  await page.getByRole("button",{name:/Atlas/}).click();await wait("atlas",1);
- await page.getByRole("button",{name:/Umbral/}).click();await wait("form",2);await page.screenshot({path:"lab-captures/015-atlas.png",fullPage:true});
+ await page.getByRole("button",{name:/Umbral/}).click();await wait("form",2);await page.screenshot({path:"lab-captures/016-atlas.png",fullPage:true});
  assert.equal(await handle.evaluate(x=>x===document.querySelector("[data-fiber-canvas]")),true);
  await page.getByRole("button",{name:"Cerrar atlas"}).click();await wait("atlas",0);await wait("form",1);
- for(const width of [390,320]){await page.setViewportSize({width,height:844});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));if(width===390)await page.screenshot({path:"lab-captures/015-mobile.png",fullPage:true});}
+ for(const width of [390,320]){await page.setViewportSize({width,height:844});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));if(width===390)await page.screenshot({path:"lab-captures/016-mobile.png",fullPage:true});}
  assert.deepEqual(errors,[]);
  console.log("PASS: organism scene, material, atlas, persistent canvas, mobile");
 }finally{await browser.close();}

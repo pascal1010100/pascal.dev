@@ -1,0 +1,2 @@
+import {test} from "node:test";import assert from "node:assert/strict";import {membraneMesh} from "../app/organism/fiberGeometry.js";
+test("Indexed membrane has connected triangles within bounds",()=>{const {vertices,indices}=membraneMesh();assert.equal(vertices.length/3,4*113*65);assert.equal(indices.length/3,4*112*64*2);assert.ok(indices.every(i=>i<vertices.length/3));assert.ok(vertices.every(Number.isFinite));assert.throws(()=>membraneMesh(10,100,100),RangeError);});

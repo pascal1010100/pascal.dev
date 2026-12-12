@@ -142,7 +142,7 @@ export default function LivingCanvas({optical=false,origin=false,organism=false}
         {!organism&&<nav aria-label="Capítulos del lienzo" className={styles.sceneNav}>{scenes.map(s=><button key={s.id} aria-pressed={state.mode===s.id} onClick={()=>select(s.id)}><span>{s.index}</span><span className={styles.chapterText}>{s.name}<small>{chapterDescriptions[s.id]}</small></span>{state.mode===s.id&&<motion.span className={styles.indicator} layoutId={animate?"active-scene":undefined} transition={layoutSpring}/>}</button>)}</nav>}
         <button className={styles.reset} onClick={()=>{setCollectionOpen(false);setSelected(null);navigate("forma");setState(initialState);setMessage("");}} aria-label="Restablecer lienzo"><RotateCcw aria-hidden="true" size={17}/><span>Restablecer</span></button>
       </div>
-      <div className={styles.bottomline}><span>LABORATORIO DE APLICACIONES INMERSIVAS</span><span>{organism?"015 — ORGANISMO ESPACIAL":origin?"014 — ORIGEN":optical?"013 — CONTINUIDAD SENSORIAL":"010 — CAMPO COMPUTACIONAL"}</span></div>
+      <div className={styles.bottomline}><span>LABORATORIO DE APLICACIONES INMERSIVAS</span><span>{organism?"016 — TEJIDO VOLUMÉTRICO":origin?"014 — ORIGEN":optical?"013 — CONTINUIDAD SENSORIAL":"010 — CAMPO COMPUTACIONAL"}</span></div>
     </section>
     <dialog className={styles.dialog} ref={dialog} aria-labelledby="panel-title" onCancel={e=>{e.preventDefault();closePanel();}} onClose={()=>{setPanel(null);panelTrigger.current?.focus();}} onClick={e=>{if(e.target===e.currentTarget)closePanel();}}>
       <div className={styles.panelInner}>

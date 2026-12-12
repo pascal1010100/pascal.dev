@@ -1,82 +1,116 @@
-import {fiberVertices,fiberBudget} from "./fiberGeometry";
+import {membraneMesh,fiberBudget} from "./fiberGeometry";
 import type {MotionTarget} from "../canvas/motion";
 type Frame=MotionTarget&{atlas:number;time:number;quality:number};
 const vert=`
 precision highp float;
-attribute vec4 aFiber;
-uniform vec4 uState;
-uniform vec4 uView;
-uniform float uTime;
-uniform float uAspect;
-varying vec4 vInk;
+attribute vec3 aSurface;
+uniform vec4 uState,uView;
+uniform float uTime,uAspect;
+varying vec3 vPosition,vNormal;
+varying vec2 vUV;
+varying float vLayer;
 mat2 rot(float a){float c=cos(a),s=sin(a);return mat2(c,-s,s,c);}
-void main(){
- float t=aFiber.x,s=aFiber.y,l=aFiber.z,seed=aFiber.w;
- float scene=uState.x,form=uState.y,material=uState.z,atlas=uState.w;
- float closeup=smoothstep(0.,1.,scene)*(1.-smoothstep(1.,2.,scene));
+vec3 surface(vec2 uv,float layer){
+ float t=uv.x,s=uv.y*2.-1.,scene=uState.x,form=uState.y;
+ float macro=smoothstep(0.,1.,scene)*(1.-smoothstep(1.,2.,scene));
  float space=smoothstep(1.,2.,scene);
- float time=uTime*.12;
- float angle=l*1.256637+.34+form*.28;
- float x=t*3.12-1.46;
- float d=(t-.37)*4.1;
- float pinch=exp(-d*d);
- float spread=.09+.63*(1.-pinch)+.16*form;
- float twist=2.4*t+angle+.27*sin(t*6.+time);
- float ripple=.035*sin(t*35.+s*17.+l*2.+time*2.)+.016*sin(t*67.+s*37.+seed*5.);
- float y=.32*sin(6.1*t+angle)+.23*sin(3.2*t-angle)+s*spread*cos(twist)+ripple;
- float z=.25*sin(5.*t+angle)+s*spread*sin(twist)*.72;
- // Spread open for a text-bearing negative space; magnify fiber detail in Materia.
- y+=space*(.45+.12*sin(t*4.))*sin(angle);
- vec2 p=rot(.21*sin(angle)+.18*form+.075*uView.z)*vec2(x,y);
- p.x+=.16*sin(angle)+uView.z*.13*(1.-pinch);
- p.y+=uView.w*.15+.045*sin(time+angle+t*5.);
- z+=.12*uView.w*sin(t*5.);
- float perspective=1./(1.12-z*.28);
- p*=perspective*(1.+closeup*.31)*(1.+(uView.y-1.)*.22);
- p.x+=(uView.x-.5)*.55;
- p.y*=clamp(uAspect*.86,.88,1.36);
- gl_Position=vec4(p,0.,1.);
- vec3 mineral=mix(vec3(.14,.31,.23),vec3(.78,.86,.67),.5+.5*sin(t*5.+angle));
- vec3 copper=mix(vec3(.23,.13,.085),vec3(.94,.65,.39),.5+.5*sin(t*5.+angle));
- vec3 pearl=mix(vec3(.23,.25,.39),vec3(.83,.80,.90),.5+.5*sin(t*5.+angle));
- vec3 color=mix(mix(mineral,copper,clamp(material,0.,1.)),pearl,clamp(material-1.,0.,1.));
- float ridge=pow(.5+.5*cos(twist+s*2.1),4.);
- float fade=1.-smoothstep(.44,1.06,abs(s))*.75;
- float alpha=(.075+.095*ridge+.035*pinch)*fade*(.62+.38*seed)*(.78+.22*z);
- // The same fabric opens a quiet reading region, not a separate card.
- float textSide=mix(1.,-1.,closeup);
- float quiet=smoothstep(.05,.9,p.x*textSide)*(1.-smoothstep(.15,.85,abs(p.y+.02)));
- alpha*=1.-quiet*.84;
- alpha*=1.-atlas*.68*smoothstep(-.25,.75,p.x)*(1.-smoothstep(.1,.9,abs(p.y)));
- vInk=vec4(color,clamp(alpha,0.,.35));
+ float clock=uTime*.17;
+ float a=layer*1.19+.3+form*.3;
+ float center=-.38+layer*.16;
+ float x=mix(-3.7,3.5,t);
+ float neck=exp(-pow(abs(t-.34)*5.,2.));
+ float width=(.14+1.06*(1.-neck))*(1.+.14*form);
+ float angle=1.9*t+a+.7*sin(t*4.+clock);
+ float bend=.74*sin(t*5.2+a)+.36*sin(t*9.-a);
+ float y=center+bend+s*width*cos(angle);
+ float z=.53*cos(t*4.8+a)+s*width*sin(angle)+layer*.20;
+ float micro=.035*sin(t*42.+s*19.+a)+.018*sin(t*77.-s*33.+a);
+ y+=micro*cos(angle);z+=micro*sin(angle);
+ // The reading region opens through actual displacement, not a flat alpha overlay.
+ float side=mix(1.,-1.,macro);
+ float gate=smoothstep(.03,2.3,x*side);
+ y+=gate*(.56+space*.42+uState.w*.8)*cos(a);
+ z-=gate*(.65+uState.w*.6);
+ x+=.26*sin(a)+.24*uView.z*(1.-neck);
+ vec3 p=vec3(x,y,z);
+ p.yz=rot(.15*uView.w+.12*sin(clock+a))*p.yz;
+ p.xz=rot(.18*uView.z+.1*sin(clock))*p.xz;
+ p.xy=rot(.11*sin(a)+form*.065)*p.xy;
+ p*=1.+macro*.27+(uView.y-1.)*.15;
+ p.x+=(uView.x-.5)*1.1;
+ return p;
+}
+void main(){
+ vec2 uv=aSurface.xy;float l=aSurface.z;float e=.0015;
+ vec3 p=surface(uv,l);
+ vec3 tangent=surface(uv+vec2(e,0.),l)-surface(uv-vec2(e,0.),l);
+ vec3 bitangent=surface(uv+vec2(0.,e),l)-surface(uv-vec2(0.,e),l);
+ vNormal=normalize(cross(tangent,bitangent));vPosition=p;vUV=uv;vLayer=l;
+ float near=.2,far=30.,distance=5.2-p.z;
+ float lens=1.65;
+ gl_Position=vec4(p.x*lens/uAspect,p.y*lens,((far+near)/(far-near))*distance-2.*far*near/(far-near),distance);
 }`;
-const frag=`precision mediump float;varying vec4 vInk;void main(){gl_FragColor=vInk;}`;
+const frag=`
+precision highp float;
+uniform vec4 uState;
+varying vec3 vPosition,vNormal;
+varying vec2 vUV;
+varying float vLayer;
+float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+void main(){
+ vec3 n=normalize(vNormal);vec3 view=normalize(vec3(0.,0.,5.2)-vPosition);
+ if(dot(n,view)<0.)n=-n;
+ float m=uState.z;
+ vec3 dark=mix(mix(vec3(.055,.13,.092),vec3(.18,.09,.05),clamp(m,0.,1.)),vec3(.10,.105,.18),clamp(m-1.,0.,1.));
+ vec3 light=mix(mix(vec3(.68,.79,.58),vec3(.91,.62,.36),clamp(m,0.,1.)),vec3(.76,.74,.88),clamp(m-1.,0.,1.));
+ float warp=vUV.y*138.+2.1*sin(vUV.x*19.+vUV.y*9.+vLayer);
+ float fiber=pow(.5+.5*cos(warp*6.28318),9.);
+ float crossfiber=pow(.5+.5*cos((vUV.x*109.+3.2*sin(vUV.y*17.+vLayer))*6.28318),12.);
+ float veins=pow(.5+.5*cos((vUV.y*19.+sin(vUV.x*12.))*6.28318),11.);
+ float grain=hash(floor(vUV*vec2(520.,380.)));
+ float pattern=clamp(.16+.51*fiber+.12*crossfiber+.20*veins+.08*grain,0.,1.);
+ vec3 key=normalize(vec3(-.6,.8,1.));
+ float diffuse=max(dot(n,key),0.);
+ float rim=pow(1.-max(dot(n,view),0.),2.5);
+ float back=max(dot(-n,normalize(vec3(.6,-.1,-1.))),0.);
+ float spec=pow(max(dot(reflect(-key,n),view),0.),16.);
+ float edge=pow(abs(vUV.y*2.-1.),11.);
+ float fog=clamp((vPosition.z+1.4)/3.0,0.,1.);
+ vec3 col=mix(dark,light,pattern)*(.28+.83*diffuse);
+ col+=light*(rim*.28+back*.13+edge*.12+spec*.07);
+ col=mix(dark*.7,col,.58+.42*fog);
+ // Soft fiber edges; interiors remain depth-writing opaque surfaces.
+ float fade=1.-smoothstep(.94,1.,abs(vUV.y*2.-1.));
+ if(fade<.12)discard;
+ gl_FragColor=vec4(col,1.);
+}`;
 export function createFiberRenderer(canvas:HTMLCanvasElement){
- const gl=canvas.getContext("webgl",{alpha:true,antialias:true,premultipliedAlpha:true,depth:false,powerPreference:"low-power"});
+ const gl=canvas.getContext("webgl",{alpha:true,antialias:true,premultipliedAlpha:true,depth:true,powerPreference:"low-power"});
  if(!gl)return null;
- function compile(type:number,source:string){const g=gl!.createShader(type);if(!g)return null;gl!.shaderSource(g,source);gl!.compileShader(g);if(!gl!.getShaderParameter(g,gl!.COMPILE_STATUS)){gl!.deleteShader(g);return null;}return g;}
+ function compile(type:number,source:string){const g=gl!.createShader(type);if(!g)return null;gl!.shaderSource(g,source);if(!gl!.getShaderParameter(g,gl!.COMPILE_STATUS)){console.error(gl!.getShaderInfoLog(g));gl!.deleteShader(g);return null;}return g;}
  const v=compile(gl.VERTEX_SHADER,vert),f=compile(gl.FRAGMENT_SHADER,frag);
  if(!v||!f){if(v)gl.deleteShader(v);if(f)gl.deleteShader(f);return null;}
- const program=gl.createProgram(),buffer=gl.createBuffer();
- if(!program||!buffer){gl.deleteShader(v);gl.deleteShader(f);if(program)gl.deleteProgram(program);if(buffer)gl.deleteBuffer(buffer);return null;}
+ const program=gl.createProgram(),buffer=gl.createBuffer(),index=gl.createBuffer();
+ if(!program||!buffer||!index){gl.deleteShader(v);gl.deleteShader(f);if(program)gl.deleteProgram(program);if(buffer)gl.deleteBuffer(buffer);if(index)gl.deleteBuffer(index);return null;}
  gl.attachShader(program,v);gl.attachShader(program,f);gl.linkProgram(program);gl.deleteShader(v);gl.deleteShader(f);
- if(!gl.getProgramParameter(program,gl.LINK_STATUS)){gl.deleteProgram(program);gl.deleteBuffer(buffer);return null;}
- const data=fiberVertices();
- gl.useProgram(program);gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);
- const a=gl.getAttribLocation(program,"aFiber");gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,4,gl.FLOAT,false,0,0);
+ if(!gl.getProgramParameter(program,gl.LINK_STATUS)){gl.deleteProgram(program);gl.deleteBuffer(buffer);gl.deleteBuffer(index);return null;}
+ const mesh=membraneMesh();
+ gl.useProgram(program);gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,mesh.vertices,gl.STATIC_DRAW);
+ gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,index);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,mesh.indices,gl.STATIC_DRAW);
+ const a=gl.getAttribLocation(program,"aSurface");gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,3,gl.FLOAT,false,0,0);
  const u={state:gl.getUniformLocation(program,"uState"),view:gl.getUniformLocation(program,"uView"),time:gl.getUniformLocation(program,"uTime"),aspect:gl.getUniformLocation(program,"uAspect")};
- gl.enable(gl.BLEND);gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
+ gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.disable(gl.CULL_FACE);
  return {draw(frame:Frame){
   if(gl.isContextLost())return false;
   const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return false;
   const scale=Math.min(window.devicePixelRatio||1,1.5,Math.sqrt(fiberBudget(w)*frame.quality/(w*h)));
   const rw=Math.max(1,Math.round(w*scale)),rh=Math.max(1,Math.round(h*scale));
   if(canvas.width!==rw||canvas.height!==rh){canvas.width=rw;canvas.height=rh;}
-  gl.viewport(0,0,rw,rh);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
+  gl.viewport(0,0,rw,rh);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
   gl.useProgram(program);gl.uniform4f(u.state,frame.scene,frame.form,frame.material,frame.atlas);
   gl.uniform4f(u.view,frame.camera,frame.zoom,frame.x,frame.y);gl.uniform1f(u.time,frame.time);gl.uniform1f(u.aspect,w/h);
-  gl.drawArrays(gl.LINES,0,data.length/4);
-  canvas.dataset.scene=frame.scene.toFixed(3);canvas.dataset.material=frame.material.toFixed(3);canvas.dataset.form=frame.form.toFixed(3);canvas.dataset.atlas=frame.atlas.toFixed(3);canvas.dataset.x=frame.x.toFixed(3);canvas.dataset.time=frame.time.toFixed(3);canvas.dataset.vertices=String(data.length/4);
+  gl.drawElements(gl.TRIANGLES,mesh.indices.length,gl.UNSIGNED_SHORT,0);
+  canvas.dataset.scene=frame.scene.toFixed(3);canvas.dataset.material=frame.material.toFixed(3);canvas.dataset.form=frame.form.toFixed(3);canvas.dataset.atlas=frame.atlas.toFixed(3);canvas.dataset.x=frame.x.toFixed(3);canvas.dataset.time=frame.time.toFixed(3);canvas.dataset.vertices=String(mesh.vertices.length/3);canvas.dataset.triangles=String(mesh.indices.length/3);canvas.dataset.depth=String(gl.getParameter(gl.DEPTH_BITS));
   return true;
- },dispose(){gl.deleteBuffer(buffer);gl.deleteProgram(program);}};
+ },dispose(){gl.deleteBuffer(buffer);gl.deleteBuffer(index);gl.deleteProgram(program);}};
 }
