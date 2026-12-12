@@ -86,19 +86,20 @@ void main(){
 }`;
 export function createFiberRenderer(canvas:HTMLCanvasElement){
  const gl=canvas.getContext("webgl",{alpha:true,antialias:true,premultipliedAlpha:true,depth:true,powerPreference:"low-power"});
- if(!gl)return null;
- function compile(type:number,source:string){const g=gl!.createShader(type);if(!g)return null;gl!.shaderSource(g,source);if(!gl!.getShaderParameter(g,gl!.COMPILE_STATUS)){console.error(gl!.getShaderInfoLog(g));gl!.deleteShader(g);return null;}return g;}
+ if(!gl)throw new Error("WebGL context unavailable");
+ function compile(type:number,source:string){const g=gl!.createShader(type);if(!g)return null;gl!.shaderSource(g,source);if(!gl!.getShaderParameter(g,gl!.COMPILE_STATUS)){const message=gl!.getShaderInfoLog(g);gl!.deleteShader(g);throw new Error("Shader compilation: "+message);}return g;}
  const v=compile(gl.VERTEX_SHADER,vert),f=compile(gl.FRAGMENT_SHADER,frag);
  if(!v||!f){if(v)gl.deleteShader(v);if(f)gl.deleteShader(f);return null;}
  const program=gl.createProgram(),buffer=gl.createBuffer(),index=gl.createBuffer();
  if(!program||!buffer||!index){gl.deleteShader(v);gl.deleteShader(f);if(program)gl.deleteProgram(program);if(buffer)gl.deleteBuffer(buffer);if(index)gl.deleteBuffer(index);return null;}
  gl.attachShader(program,v);gl.attachShader(program,f);gl.linkProgram(program);gl.deleteShader(v);gl.deleteShader(f);
- if(!gl.getProgramParameter(program,gl.LINK_STATUS)){gl.deleteProgram(program);gl.deleteBuffer(buffer);gl.deleteBuffer(index);return null;}
+ if(!gl.getProgramParameter(program,gl.LINK_STATUS)){const message=gl.getProgramInfoLog(program);gl.deleteProgram(program);gl.deleteBuffer(buffer);gl.deleteBuffer(index);throw new Error("Shader link: "+message);}
  const mesh=membraneMesh();
  gl.useProgram(program);gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,mesh.vertices,gl.STATIC_DRAW);
  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,index);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,mesh.indices,gl.STATIC_DRAW);
  const a=gl.getAttribLocation(program,"aSurface");gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,3,gl.FLOAT,false,0,0);
  const u={state:gl.getUniformLocation(program,"uState"),view:gl.getUniformLocation(program,"uView"),time:gl.getUniformLocation(program,"uTime"),aspect:gl.getUniformLocation(program,"uAspect")};
+ let first=true;
  gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.disable(gl.CULL_FACE);
  return {draw(frame:Frame){
   if(gl.isContextLost())return false;
@@ -109,7 +110,9 @@ export function createFiberRenderer(canvas:HTMLCanvasElement){
   gl.viewport(0,0,rw,rh);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
   gl.useProgram(program);gl.uniform4f(u.state,frame.scene,frame.form,frame.material,frame.atlas);
   gl.uniform4f(u.view,frame.camera,frame.zoom,frame.x,frame.y);gl.uniform1f(u.time,frame.time);gl.uniform1f(u.aspect,w/h);
+  gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,index);gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,3,gl.FLOAT,false,0,0);
   gl.drawElements(gl.TRIANGLES,mesh.indices.length,gl.UNSIGNED_SHORT,0);
+  if(first){const error=gl.getError();if(error!==gl.NO_ERROR)throw new Error("WebGL draw error "+error);first=false;}
   canvas.dataset.scene=frame.scene.toFixed(3);canvas.dataset.material=frame.material.toFixed(3);canvas.dataset.form=frame.form.toFixed(3);canvas.dataset.atlas=frame.atlas.toFixed(3);canvas.dataset.x=frame.x.toFixed(3);canvas.dataset.time=frame.time.toFixed(3);canvas.dataset.vertices=String(mesh.vertices.length/3);canvas.dataset.triangles=String(mesh.indices.length/3);canvas.dataset.depth=String(gl.getParameter(gl.DEPTH_BITS));
   return true;
  },dispose(){gl.deleteBuffer(buffer);gl.deleteBuffer(index);gl.deleteProgram(program);}};

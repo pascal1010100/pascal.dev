@@ -5,9 +5,9 @@ mkdirSync("lab-captures",{recursive:true});
 const {chromium}=createRequire(import.meta.url)(process.env.LAB_PLAYWRIGHT||"playwright");
 const browser=await chromium.launch({headless:true,args:["--no-sandbox","--use-angle=swiftshader","--enable-unsafe-swiftshader"]});
 try{
- const page=await browser.newPage({viewport:{width:1280,height:800},reducedMotion:"reduce"});const errors=[];page.on("pageerror",e=>errors.push(e.message));
+ const page=await browser.newPage({viewport:{width:1280,height:800},reducedMotion:"reduce"});const errors=[];page.on("pageerror",e=>{errors.push(e.message);console.error("PAGE",e.message);});page.on("console",m=>{if(m.type()==="error")console.error("BROWSER",m.text());});
  await page.goto(process.env.LAB_URL||"http://127.0.0.1:3000");
- const c=page.locator("[data-fiber-canvas][data-ready=true]");await c.waitFor({timeout:60000});const handle=await c.elementHandle();
+ const c=page.locator("[data-fiber-canvas][data-ready=true]");try{await c.waitFor({timeout:60000});}catch(error){console.error("RENDER DIAGNOSTIC",JSON.stringify(await page.locator("[data-fiber-canvas]").evaluate(el=>({data:{...el.dataset},rect:el.getBoundingClientRect().toJSON(),hidden:document.hidden,status:el.parentElement?.dataset.renderStatus}))));await page.screenshot({path:"lab-captures/016-failure.png",fullPage:true});throw error;}const handle=await c.elementHandle();
  const wait=(key,value)=>page.waitForFunction(([k,v])=>document.querySelector("[data-fiber-canvas]")?.dataset[k]===v,[key,value.toFixed(3)],{timeout:30000});
  assert.ok(Number(await c.getAttribute("data-depth"))>0);
  assert.equal(Number(await c.getAttribute("data-triangles")),57344);
