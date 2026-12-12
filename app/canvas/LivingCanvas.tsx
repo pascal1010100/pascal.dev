@@ -92,6 +92,16 @@ export default function LivingCanvas({optical=false,origin=false,organism=false}
     setTimeout(() => URL.revokeObjectURL(url), 1000);
     setMessage("Configuración JSON exportada.");
   }
+  async function exportHTML() {
+    try {
+      const {exportPortableComposition}=await import("./exportPortable");
+      const blob=new Blob([exportPortableComposition(state)],{type:"text/html;charset=utf-8"});
+      const url=URL.createObjectURL(blob),link=document.createElement("a");
+      link.href=url;link.download="pascal-composicion.html";link.click();
+      setTimeout(()=>URL.revokeObjectURL(url),1000);
+      setMessage("Composición HTML exportada. Ábrela en tu navegador.");
+    }catch{setMessage("No se pudo exportar la composición HTML.");}
+  }
   function closePanel() { setPanel(null); panelTrigger.current?.focus(); }
   function openPanel(kind: "edit", trigger: HTMLButtonElement) { panelTrigger.current = trigger; setMessage(""); setPanel(kind); }
 
@@ -122,7 +132,7 @@ export default function LivingCanvas({optical=false,origin=false,organism=false}
       </header>
       <div className={styles.workspace} data-spatial-stage>
         <div className={styles.stageIndex} aria-hidden="true">{collectionOpen?"ATLAS":scene.index}<span>{collectionOpen?(optical?" / 013":" / 010"):"/ 03"}</span></div>
-        {collectionOpen?<SpatialCollection entries={entries} selected={selected} onSelect={setSelected} onApply={applyComposition} onClose={closeCollection} onSave={save} onDelete={id=>{if(selected==="personal:"+id)setSelected(null);store(variations.filter(v=>v.id!==id));setMessage("Composición eliminada.");}} onExport={exportState} ready={storageReady} storageOk={storageOk} message={message} animate={animate}/>:<motion.div className={styles.statement} layout={animate?"position":false} layoutDependency={layoutKey} transition={{layout:layoutSpring}}>
+        {collectionOpen?<SpatialCollection entries={entries} selected={selected} onSelect={setSelected} onApply={applyComposition} onClose={closeCollection} onSave={save} onDelete={id=>{if(selected==="personal:"+id)setSelected(null);store(variations.filter(v=>v.id!==id));setMessage("Composición eliminada.");}} onExport={exportState} onExportHTML={!optical&&!origin&&!organism?exportHTML:undefined} ready={storageReady} storageOk={storageOk} message={message} animate={animate}/>:<motion.div className={styles.statement} layout={animate?"position":false} layoutDependency={layoutKey} transition={{layout:layoutSpring}}>
           <motion.span key={scene.index} className={styles.eyebrow} initial={animate?{opacity:0,y:7}:false} animate={{opacity:1,y:0}} transition={{duration:.3}}>{scene.index} — {optical&&state.mode==="materia"?"TSL · transmisión y luz":scene.note}</motion.span>
           <KineticTitle key={state.mode} text={state.mode==="espacio"?state.title||initialState.title:organism?scene.name:scene.title} animate={animate}/>
           <motion.p key={state.mode+"-description"} initial={animate?{opacity:0,y:12}:false} animate={{opacity:1,y:0}} transition={{duration:animate ? .55 : 0,delay:animate ? choreography.descriptionDelay : 0,ease:[.22,1,.36,1]}}>{state.mode==="espacio"?state.description||initialState.description:scene.description}</motion.p>

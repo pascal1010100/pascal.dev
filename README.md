@@ -26,3 +26,5 @@ Baseline aprobado: 079f3186257cd2084ec44ced69698fd31795e211. No merge ni producc
 015: rama experimental de Organismo espacial; /origen conserva 014. No merge.
 
 Restauración: / y /lienzo usan motor 010; /organismo conserva 016 no validado; /estudio-forma es un estudio aislado de superficie, no una evolución aprobada. La prueba experimental se conserva explícitamente al final de CI.
+
+Experimento de transferencia: en Atlas, exportar la composición HTML actual permite abrir una experiencia autónoma sin servidor ni red. Mantener JSON para recuperar configuración. No es aún un paquete de producción.

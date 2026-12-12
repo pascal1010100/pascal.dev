@@ -8,7 +8,7 @@ import styles from "./canvas.module.css";
 
 type Props = {
  entries: CompositionEntry[]; selected: string | null; onSelect: (id:string)=>void; onApply:()=>void;
- onClose:()=>void; onSave:(name:string)=>void; onDelete:(id:string)=>void; onExport:()=>void;
+ onClose:()=>void; onSave:(name:string)=>void; onDelete:(id:string)=>void; onExport:()=>void; onExportHTML?:()=>void;
  ready:boolean; storageOk:boolean; message:string; animate:boolean;
 };
 export default function SpatialCollection(p:Props){
@@ -40,7 +40,8 @@ export default function SpatialCollection(p:Props){
     <label htmlFor="variation-name">Guardar la composición actual</label>
     <div><input id="variation-name" placeholder="Nombre de tu composición" value={name} maxLength={48} onChange={e=>setName(e.target.value)}/><button type="submit" disabled={!p.ready||personal.length>=24} aria-label="Guardar estado actual"><Bookmark size={18}/></button></div>
   </form>
-  <button type="button" className={styles.collectionExport} onClick={p.onExport}><Download size={15}/> Exportar composición actual</button>
+  <button type="button" className={styles.collectionExport} onClick={p.onExport}><Download size={15}/> Exportar configuración JSON</button>
+  {p.onExportHTML&&<button type="button" className={styles.collectionExport} onClick={p.onExportHTML}><Download size={15}/> Exportar experiencia HTML actual</button>}
   {!p.storageOk&&<p className={styles.collectionEmpty}>No se pudo utilizar el almacenamiento local.</p>}
   <p className={styles.collectionStatus} role="status">{p.message}</p>
  </motion.section>;

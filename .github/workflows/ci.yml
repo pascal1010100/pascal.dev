@@ -39,6 +39,7 @@ jobs:
           for i in $(seq 1 30); do curl -fsS http://127.0.0.1:3000/ >/dev/null && break; sleep 1; done
           node scripts/browser-qa.mjs
           node scripts/study-qa.mjs
+          node scripts/transfer-qa.mjs
           # Legacy Origen retains a known independent failure; its exact result remains visible in the main engineering branch.
           node scripts/optical-qa.mjs
           node scripts/membrane-qa.mjs
